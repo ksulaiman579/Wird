@@ -1,3 +1,4 @@
+import '../../shared/ui/loading_skeleton.dart';
 import 'package:flutter/material.dart';
 import 'package:wird/l10n/gen/app_localizations.dart';
 
@@ -8,12 +9,12 @@ import '../../core/adhkar/adhkar_window.dart';
 import '../../core/content/dua_search.dart';
 import '../../core/notifications/notification_providers.dart';
 import '../../shared/glass/glass.dart';
-import '../../shared/ui/corner_flourishes.dart';
 import '../adhkar/adhkar_providers.dart' show adhkarCompletedTodayProvider;
 import 'dua_category_titles.dart';
 import 'dua_group_titles.dart';
 import 'dua_providers.dart';
 import 'dua_theme_groups.dart';
+import '../../shared/ui/app_icon.dart';
 
 /// Which adhkar period ("morning"/"evening") is current right now, using
 /// today's real Fajr/Asr when a location is set (falling back to the
@@ -58,7 +59,10 @@ class _DuaCategoriesScreenState extends ConsumerState<DuaCategoriesScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Text(AppLocalizations.of(context).duasDailyAdhkar, style: textTheme.titleMedium),
+          Text(
+            AppLocalizations.of(context).duasDailyAdhkar,
+            style: textTheme.titleMedium,
+          ),
           const SizedBox(height: 8),
           periodAsync.when(
             loading: () => const _CurrentAdhkarCard(
@@ -74,7 +78,7 @@ class _DuaCategoriesScreenState extends ConsumerState<DuaCategoriesScreen> {
             controller: _searchController,
             decoration: InputDecoration(
               hintText: AppLocalizations.of(context).duasSearchHint,
-              prefixIcon: const Icon(Icons.search_rounded),
+              prefixIcon: const AppIcon(WirdSymbol.search),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(16),
               ),
@@ -83,11 +87,17 @@ class _DuaCategoriesScreenState extends ConsumerState<DuaCategoriesScreen> {
           ),
           const SizedBox(height: 16),
           if (_query.isEmpty) ...[
-            Text(AppLocalizations.of(context).duasEssential, style: textTheme.titleMedium),
+            Text(
+              AppLocalizations.of(context).duasEssential,
+              style: textTheme.titleMedium,
+            ),
             const SizedBox(height: 8),
             const _EssentialShelf(),
             const SizedBox(height: 20),
-            Text(AppLocalizations.of(context).duasByCircumstance, style: textTheme.titleMedium),
+            Text(
+              AppLocalizations.of(context).duasByCircumstance,
+              style: textTheme.titleMedium,
+            ),
             const SizedBox(height: 8),
             for (final group in duaThemeGroups)
               Padding(
@@ -97,28 +107,32 @@ class _DuaCategoriesScreenState extends ConsumerState<DuaCategoriesScreen> {
                   onTap: () => context.push('/duas/group/${group.id}'),
                   child: Stack(
                     children: [
-                      ...cornerFlourishes(context),
                       Row(
                         children: [
                           AccentIconChip(
-                              icon: _groupIcons[group.id] ??
-                                  Icons.auto_awesome_rounded),
+                            icon:
+                                _groupIcons[group.id] ??
+                                Icons.auto_awesome_rounded,
+                          ),
                           const SizedBox(width: 12),
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(duaGroupTitle(context, group.id),
-                                    overflow: TextOverflow.ellipsis),
                                 Text(
-                                  AppLocalizations.of(context).duasOccasionCount(
-                                      group.categoryIds.length),
+                                  duaGroupTitle(context, group.id),
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                                Text(
+                                  AppLocalizations.of(
+                                    context,
+                                  ).duasOccasionCount(group.categoryIds.length),
                                   style: textTheme.bodySmall,
                                 ),
                               ],
                             ),
                           ),
-                          const Icon(Icons.chevron_right_rounded),
+                          const AppIcon(WirdSymbol.chevronRight),
                         ],
                       ),
                     ],
@@ -169,7 +183,6 @@ class _EssentialShelf extends ConsumerWidget {
                   onTap: () => context.push('/duas/${c.id}'),
                   child: Stack(
                     children: [
-                      ...cornerFlourishes(context),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -205,8 +218,9 @@ class _SearchResults extends ConsumerWidget {
     final categoriesAsync = ref.watch(duaCategoriesProvider);
 
     return categoriesAsync.when(
-      loading: () => const Center(child: CircularProgressIndicator()),
-      error: (error, stack) => Text(AppLocalizations.of(context).commonFailedToLoad('$error')),
+      loading: () => const LoadingSkeleton(),
+      error: (error, stack) =>
+          Text(AppLocalizations.of(context).commonFailedToLoad('$error')),
       data: (hisnulMuslim) {
         final matches = duaSearchMatches(hisnulMuslim.categories, query);
         if (matches.isEmpty) {
@@ -228,10 +242,12 @@ class _SearchResults extends ConsumerWidget {
                   child: Row(
                     children: [
                       Expanded(
-                        child: Text(duaCategoryTitleFor(context, ref, category),
-                            overflow: TextOverflow.ellipsis),
+                        child: Text(
+                          duaCategoryTitleFor(context, ref, category),
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
-                      const Icon(Icons.chevron_right_rounded),
+                      const AppIcon(WirdSymbol.chevronRight),
                     ],
                   ),
                 ),
@@ -289,8 +305,12 @@ class _CurrentAdhkarCard extends ConsumerWidget {
                   children: [
                     Text(
                       isMorning
-                          ? AppLocalizations.of(context).exploreMorningAdhkarTitle
-                          : AppLocalizations.of(context).exploreEveningAdhkarTitle,
+                          ? AppLocalizations.of(
+                              context,
+                            ).exploreMorningAdhkarTitle
+                          : AppLocalizations.of(
+                              context,
+                            ).exploreEveningAdhkarTitle,
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                     Text(
@@ -303,9 +323,9 @@ class _CurrentAdhkarCard extends ConsumerWidget {
                 ),
               ),
               if (completed)
-                Icon(Icons.check_circle_rounded, color: scheme.primary)
+                AppIcon(WirdSymbol.check, color: scheme.primary)
               else
-                const Icon(Icons.chevron_right_rounded),
+                const AppIcon(WirdSymbol.chevronRight),
             ],
           ),
         ),

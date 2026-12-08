@@ -15,10 +15,30 @@ void main() {
 
   setUpAll(() => verifier = SchemaVerifier(GeneratedHelper()));
 
-  test('the live schema matches the v8 snapshot', () async {
-    final schema = await verifier.schemaAt(8);
+  test('the live schema matches the v9 snapshot', () async {
+    final schema = await verifier.schemaAt(9);
     final db = AppDatabase(schema.newConnection());
-    await verifier.migrateAndValidate(db, 8);
+    await verifier.migrateAndValidate(db, 9);
+    await db.close();
+  });
+
+  test('upgrading from v8 adds programme tables and keeps learning data', () async {
+    final schema = await verifier.schemaAt(8);
+    schema.rawDatabase.execute(
+      "INSERT INTO srs_items (content_type, content_key, order_index, "
+      "word_count, status, ease_factor, interval_days, repetitions, "
+      "learning_step) VALUES ('quran', 'q:1:1', 0, 4, 'learning', 2.5, 3, 2, 0)",
+    );
+    schema.rawDatabase.execute(
+      "INSERT INTO review_logs (item_id, reviewed_at, grade, interval_before, interval_after) "
+      "VALUES (1, 1700000000, 4, 1, 3)",
+    );
+    final db = AppDatabase(schema.newConnection());
+    await verifier.migrateAndValidate(db, 9);
+    final items = await db.select(db.srsItems).get();
+    expect(items.single.intervalDays, 3);
+    expect(await db.select(db.reviewLogs).get(), hasLength(1));
+    expect(await db.select(db.programmes).get(), isEmpty);
     await db.close();
   });
 
@@ -30,7 +50,7 @@ void main() {
       "learning_step) VALUES ('quran', 'q:1:1', 0, 4, 'new', 2.5, 0, 0, 0)",
     );
     final db = AppDatabase(schema.newConnection());
-    await verifier.migrateAndValidate(db, 8);
+    await verifier.migrateAndValidate(db, 9);
     expect(await db.select(db.srsItems).get(), hasLength(1));
     await db.close();
   });

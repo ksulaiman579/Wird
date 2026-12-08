@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_theme.dart';
-import 'parchment_painter.dart';
 
 /// A [Scaffold] painted over the theme's [GlassTheme.backgroundGradient],
 /// with its content width-capped and centered on wide screens.
@@ -19,7 +18,16 @@ class GlassScaffold extends StatelessWidget {
     this.floatingActionButton,
     this.maxContentWidth = 720,
     this.contentPadding = const EdgeInsets.all(16),
+    this.scrollUnderBars = false,
   });
+
+  /// For tab screens whose body is one scroll view: content scrolls under
+  /// the frosted tab bar instead of stopping above it. The scroll view must
+  /// add [bottomBarInset] to its own bottom padding.
+  final bool scrollUnderBars;
+
+  /// Bottom space a [scrollUnderBars] list needs so its last item clears the bar.
+  static double bottomBarInset(BuildContext context) => MediaQuery.paddingOf(context).bottom;
 
   final PreferredSizeWidget? appBar;
   final Widget body;
@@ -34,7 +42,6 @@ class GlassScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final glass = Theme.of(context).extension<GlassTheme>() ?? GlassTheme.light;
-    final isLight = Theme.of(context).brightness == Brightness.light;
 
     Widget content = Padding(padding: contentPadding, child: body);
     if (maxContentWidth != null) {
@@ -60,12 +67,7 @@ class GlassScaffold extends StatelessWidget {
             colors: glass.backgroundGradient,
           ),
         ),
-        child: CustomPaint(
-          painter: isLight ? const ParchmentPainter() : null,
-          // Own layer for the content, so scrolling/animating it doesn't
-          // re-record the ~460-dot parchment pattern behind it (M27.4).
-          child: RepaintBoundary(child: SafeArea(child: content)),
-        ),
+        child: RepaintBoundary(child: SafeArea(bottom: !scrollUnderBars, child: content)),
       ),
     );
   }

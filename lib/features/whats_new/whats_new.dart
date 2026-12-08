@@ -5,6 +5,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wird/l10n/gen/app_localizations.dart';
+import '../../shared/ui/app_icon.dart';
 
 const _lastSeenKey = 'whats_new_last_seen_code';
 
@@ -105,7 +106,7 @@ class _WhatsNewDialog extends StatelessWidget {
                     children: [
                       Padding(
                         padding: const EdgeInsets.only(top: 6),
-                        child: Icon(Icons.check_circle_rounded,
+                        child: AppIcon(WirdSymbol.check,
                             size: 16, color: scheme.primary),
                       ),
                       const SizedBox(width: 8),

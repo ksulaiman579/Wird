@@ -10,9 +10,7 @@ library;
 
 // Harakat and other combining marks (fathatan..sukun, superscript alef,
 // Quranic small high/low marks, end of ayah etc.).
-final _marks = RegExp(
-  '[ؐ-ًؚ-ٰٟۖ-ۜ۟-۪ۨ-ۭ࣓-ࣿ]',
-);
+final _marks = RegExp('[ؐ-ًؚ-ٰٟۖ-ۜ۟-۪ۨ-ۭ࣓-ࣿ]');
 const _tatweel = 'ـ';
 
 const Map<String, String> _fold = {

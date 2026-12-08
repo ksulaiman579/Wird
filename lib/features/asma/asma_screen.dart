@@ -1,3 +1,4 @@
+import '../../shared/ui/loading_skeleton.dart';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -8,6 +9,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../shared/glass/glass.dart';
 import '../../core/search/arabic_normalizer.dart';
+import '../../shared/ui/app_icon.dart';
+import '../../shared/ui/state_view.dart';
 
 /// One of the 99 Names of Allah (Asma ul-Husna). The Arabic, transliteration
 /// and short meaning are canonical; [explanation] is bundled commentary
@@ -19,6 +22,7 @@ class AsmaName {
     required this.transliteration,
     required this.meaning,
     required this.explanation,
+    this.translations = const {},
   });
 
   final int number;
@@ -27,13 +31,29 @@ class AsmaName {
   final String meaning;
   final String explanation;
 
+  /// lang -> {meaning, explanation}, from the round 7 sources.
+  final Map<String, Map<String, String>> translations;
+
+  /// Meaning in [lang]; English when there is none. Empty in Arabic, where
+  /// the name itself is the meaning.
+  String meaningFor(String lang) =>
+      lang == 'ar' ? '' : translations[lang]?['meaning'] ?? meaning;
+
+  String explanationFor(String lang) =>
+      lang == 'ar' ? '' : translations[lang]?['explanation'] ?? explanation;
+
   factory AsmaName.fromJson(Map<String, dynamic> json) => AsmaName(
-        number: json['number'] as int,
-        arabic: json['arabic'] as String,
-        transliteration: json['transliteration'] as String,
-        meaning: json['meaning'] as String,
-        explanation: json['explanation'] as String,
-      );
+    number: json['number'] as int,
+    arabic: json['arabic'] as String,
+    transliteration: json['transliteration'] as String,
+    meaning: json['meaning'] as String,
+    explanation: json['explanation'] as String,
+    translations: {
+      for (final e
+          in ((json['translations'] as Map<String, dynamic>?) ?? {}).entries)
+        e.key: (e.value as Map<String, dynamic>).cast<String, String>(),
+    },
+  );
 }
 
 /// Loads and caches the bundled 99-names list.
@@ -59,6 +79,9 @@ class _AsmaScreenState extends ConsumerState<AsmaScreen> {
     if (q.isEmpty) return true;
     return searchMatches(n.transliteration, q) ||
         searchMatches(n.meaning, q) ||
+        n.translations.values.any(
+          (t) => searchMatches(t['meaning'] ?? '', q),
+        ) ||
         searchMatches(n.arabic, q) ||
         n.number.toString() == q;
   }
@@ -68,21 +91,27 @@ class _AsmaScreenState extends ConsumerState<AsmaScreen> {
     final namesAsync = ref.watch(asmaNamesProvider);
 
     return GlassScaffold(
-      appBar: GlassAppBar(title: Text(AppLocalizations.of(context).namesOfAllahTitle)),
+      appBar: GlassAppBar(
+        title: Text(AppLocalizations.of(context).namesOfAllahTitle),
+      ),
       contentPadding: EdgeInsets.zero,
       body: namesAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, st) => Center(child: Text(AppLocalizations.of(context).commonFailedToLoad('$e'))),
+        loading: () => const LoadingSkeleton(),
+        error: (e, st) => StateView(
+          kind: StateKind.error,
+          message: AppLocalizations.of(context).commonFailedToLoad('$e'),
+        ),
         data: (names) {
-          final filtered =
-              names.where((n) => _matches(n, _query)).toList(growable: false);
+          final filtered = names
+              .where((n) => _matches(n, _query))
+              .toList(growable: false);
           return Column(
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
                 child: TextField(
                   decoration: InputDecoration(
-                    prefixIcon: const Icon(Icons.search_rounded),
+                    prefixIcon: const AppIcon(WirdSymbol.search),
                     hintText: AppLocalizations.of(context).asmaSearchHint,
                     border: const OutlineInputBorder(),
                     isDense: true,
@@ -92,7 +121,11 @@ class _AsmaScreenState extends ConsumerState<AsmaScreen> {
               ),
               Expanded(
                 child: filtered.isEmpty
-                    ? Center(child: Text(AppLocalizations.of(context).asmaNoMatch))
+                    ? StateView(
+                        kind: StateKind.noResults,
+                        message: AppLocalizations.of(context).asmaNoMatch,
+                        compact: true,
+                      )
                     : ListView.builder(
                         padding: const EdgeInsets.all(16),
                         itemCount: filtered.length,
@@ -116,7 +149,8 @@ class _AsmaCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final gold = theme.colorScheme.secondary;
+    final gold = theme.colorScheme.primary;
+    final lang = Localizations.localeOf(context).languageCode;
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: GlassCard(
@@ -140,13 +174,20 @@ class _AsmaCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        name.transliteration,
-                        style: theme.textTheme.titleMedium
-                            ?.copyWith(fontWeight: FontWeight.w600),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(name.meaning, style: theme.textTheme.bodySmall),
+                      // Arabic UI: the Arabic name alone, no Latin or English.
+                      if (lang != 'ar') ...[
+                        Text(
+                          name.transliteration,
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          name.meaningFor(lang),
+                          style: theme.textTheme.bodySmall,
+                        ),
+                      ],
                     ],
                   ),
                 ),
@@ -156,19 +197,21 @@ class _AsmaCard extends StatelessWidget {
                   textDirection: TextDirection.rtl,
                   style: const TextStyle(
                     fontFamily: 'UthmanicHafs',
+                    fontFamilyFallback: ['NotoNaskhArabicUI'],
                     fontSize: 26,
                   ),
                 ),
               ],
             ),
             children: [
-              Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: Text(
-                  name.explanation,
-                  style: theme.textTheme.bodyMedium?.copyWith(height: 1.5),
+              if (lang != 'ar')
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(
+                    name.explanationFor(lang),
+                    style: theme.textTheme.bodyMedium?.copyWith(height: 1.5),
+                  ),
                 ),
-              ),
             ],
           ),
         ),

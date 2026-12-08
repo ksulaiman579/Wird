@@ -45,7 +45,16 @@ class NotificationPrefs {
     this.manualAsrMinutes = 15 * 60 + 45,
     this.manualMaghribMinutes = 18 * 60 + 15,
     this.manualIshaMinutes = 19 * 60 + 45,
+    this.quietHoursEnabled = false,
+    this.quietStartMinutes = 22 * 60,
+    this.quietEndMinutes = 6 * 60,
   });
+
+  /// Quiet hours (brief v4 Stage 3): study and adhkar reminders that fall
+  /// inside this window move to its end. Adhan reminders are never moved.
+  final bool quietHoursEnabled;
+  final int quietStartMinutes;
+  final int quietEndMinutes;
 
   final bool dailyReminderEnabled;
   final int dailyReminderHour;
@@ -88,6 +97,9 @@ class NotificationPrefs {
     bool? dailyReminderEnabled,
     int? dailyReminderHour,
     int? dailyReminderMinute,
+    bool? quietHoursEnabled,
+    int? quietStartMinutes,
+    int? quietEndMinutes,
     bool? adhkarMorningEnabled,
     bool? adhkarEveningEnabled,
     bool? streakAtRiskEnabled,
@@ -108,6 +120,9 @@ class NotificationPrefs {
       dailyReminderEnabled: dailyReminderEnabled ?? this.dailyReminderEnabled,
       dailyReminderHour: dailyReminderHour ?? this.dailyReminderHour,
       dailyReminderMinute: dailyReminderMinute ?? this.dailyReminderMinute,
+      quietHoursEnabled: quietHoursEnabled ?? this.quietHoursEnabled,
+      quietStartMinutes: quietStartMinutes ?? this.quietStartMinutes,
+      quietEndMinutes: quietEndMinutes ?? this.quietEndMinutes,
       adhkarMorningEnabled: adhkarMorningEnabled ?? this.adhkarMorningEnabled,
       adhkarEveningEnabled: adhkarEveningEnabled ?? this.adhkarEveningEnabled,
       streakAtRiskEnabled: streakAtRiskEnabled ?? this.streakAtRiskEnabled,
@@ -130,6 +145,9 @@ class NotificationPrefs {
         'dailyReminderEnabled': dailyReminderEnabled,
         'dailyReminderHour': dailyReminderHour,
         'dailyReminderMinute': dailyReminderMinute,
+        'quietHoursEnabled': quietHoursEnabled,
+        'quietStartMinutes': quietStartMinutes,
+        'quietEndMinutes': quietEndMinutes,
         'adhkarMorningEnabled': adhkarMorningEnabled,
         'adhkarEveningEnabled': adhkarEveningEnabled,
         'streakAtRiskEnabled': streakAtRiskEnabled,
@@ -152,6 +170,9 @@ class NotificationPrefs {
       dailyReminderEnabled: json['dailyReminderEnabled'] as bool? ?? true,
       dailyReminderHour: json['dailyReminderHour'] as int? ?? 20,
       dailyReminderMinute: json['dailyReminderMinute'] as int? ?? 0,
+      quietHoursEnabled: json['quietHoursEnabled'] as bool? ?? false,
+      quietStartMinutes: json['quietStartMinutes'] as int? ?? 22 * 60,
+      quietEndMinutes: json['quietEndMinutes'] as int? ?? 6 * 60,
       adhkarMorningEnabled: json['adhkarMorningEnabled'] as bool? ?? true,
       adhkarEveningEnabled: json['adhkarEveningEnabled'] as bool? ?? true,
       streakAtRiskEnabled: json['streakAtRiskEnabled'] as bool? ?? false,

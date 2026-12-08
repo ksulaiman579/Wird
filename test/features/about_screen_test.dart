@@ -1,6 +1,9 @@
 import 'package:wird/l10n/gen/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:drift/native.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:wird/core/db/database.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:wird/features/settings/about_screen.dart';
@@ -19,7 +22,15 @@ void main() {
     ]);
     addTearDown(router.dispose);
 
-    await tester.pumpWidget(MaterialApp.router(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, routerConfig: router));
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    await tester.pumpWidget(ProviderScope(
+      overrides: [appDatabaseProvider.overrideWithValue(db)],
+      child: MaterialApp.router(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          routerConfig: router),
+    ));
     await tester.pumpAndSettle();
 
     expect(find.text('Our foundation'), findsOneWidget);
@@ -27,8 +38,8 @@ void main() {
     expect(find.textContaining('Salaf'), findsOneWidget);
     expect(find.text('License'), findsOneWidget);
     expect(find.textContaining('GNU General Public License'), findsOneWidget);
-    // Support/donations moved to the Al-Manhaj tab (M16.1).
-    expect(find.text('Support this project'), findsNothing);
+    // Support card sits at the end of About while Al-Manhaj is hidden.
+    expect(find.text('Support this project', skipOffstage: false), findsOneWidget);
 
     // Credits are collapsed by default — the full DATA_SOURCES.md dump no
     // longer lives inline here either (moved to DataSourcesScreen).
@@ -44,7 +55,8 @@ void main() {
     await tester.ensureVisible(find.text('Data sources & full licenses'));
     await tester.tap(find.text('Data sources & full licenses'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Data Sources & Provenance'), findsOneWidget);
-    expect(find.textContaining('## Quran text'), findsOneWidget);
+    // Readable, grouped sources — not the raw markdown (Wird 2.0).
+    expect(find.textContaining('Tap a source to open its site'), findsOneWidget);
+    expect(find.textContaining('## Quran text'), findsNothing);
   });
 }

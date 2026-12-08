@@ -199,6 +199,8 @@ List<PlannedNotification> buildNotificationPlan({
   bool streakAtRiskEnabled = false,
   bool todayPortionCompleted = false,
   int currentStreak = 0,
+  int? quietStartMinutes,
+  int? quietEndMinutes,
 }) {
   final t = texts ?? NotificationTexts.english;
   assert(fajrTimes.length == rollingWindowDays);
@@ -289,5 +291,35 @@ List<PlannedNotification> buildNotificationPlan({
     }
   }
 
-  return plan;
+  if (quietStartMinutes == null || quietEndMinutes == null) return plan;
+  return [
+    for (final p in plan)
+      PlannedNotification(
+        id: p.id,
+        channel: p.channel,
+        scheduledAt: moveOutOfQuietHours(p.scheduledAt, quietStartMinutes, quietEndMinutes),
+        title: p.title,
+        body: p.body,
+        payload: p.payload,
+      ),
+  ];
+}
+
+/// If [at] falls inside quiet hours [start]..[end] (minutes after midnight;
+/// the window may cross midnight), returns the time quiet hours end;
+/// otherwise [at] unchanged. start == end means no quiet hours.
+DateTime moveOutOfQuietHours(DateTime at, int start, int end) {
+  if (start == end) return at;
+  // Offline prayer times come back in UTC; quiet hours are local clock times.
+  at = at.toLocal();
+  final m = at.hour * 60 + at.minute;
+  final day = DateTime(at.year, at.month, at.day);
+  DateTime endOn(DateTime d) => DateTime(d.year, d.month, d.day, end ~/ 60, end % 60);
+  if (start < end) {
+    return (m >= start && m < end) ? endOn(day) : at;
+  }
+  // Crosses midnight, e.g. 22:00 -> 06:00.
+  if (m >= start) return endOn(addCalendarDays(day, 1));
+  if (m < end) return endOn(day);
+  return at;
 }

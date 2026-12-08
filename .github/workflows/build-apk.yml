@@ -32,6 +32,10 @@ jobs:
           --dart-define=WIRD_SUPABASE_URL="${{ secrets.WIRD_SUPABASE_URL }}"
           --dart-define=WIRD_SUPABASE_PUBLISHABLE_KEY="${{ secrets.WIRD_SUPABASE_PUBLISHABLE_KEY }}"
 
+      # Production builds must not contain test-only code (self-test etc.).
+      - run: flutter build apk --release --split-per-abi --target-platform android-arm64
+      - run: python3 tool/check_prod_build.py build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+
       - uses: actions/upload-artifact@v4
         with:
           name: wird-debug-apk

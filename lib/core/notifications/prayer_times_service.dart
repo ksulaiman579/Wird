@@ -89,9 +89,10 @@ DailyPrayerTimes calculateOffline({
     coordinates: Coordinates(latitude, longitude),
     calculationParameters: params,
   );
+  // adhan_dart returns UTC; everything else in the app uses local time.
   return DailyPrayerTimes(
-    fajr: times.fajr,
-    asr: times.asr,
+    fajr: times.fajr.toLocal(),
+    asr: times.asr.toLocal(),
     source: PrayerTimeSource.offline,
   );
 }
@@ -114,12 +115,13 @@ Map<Salah, DateTime> calculateAllPrayersOffline({
     coordinates: Coordinates(latitude, longitude),
     calculationParameters: params,
   );
+  // adhan_dart returns UTC; everything else in the app uses local time.
   return {
-    Salah.fajr: times.fajr,
-    Salah.dhuhr: times.dhuhr,
-    Salah.asr: times.asr,
-    Salah.maghrib: times.maghrib,
-    Salah.isha: times.isha,
+    Salah.fajr: times.fajr.toLocal(),
+    Salah.dhuhr: times.dhuhr.toLocal(),
+    Salah.asr: times.asr.toLocal(),
+    Salah.maghrib: times.maghrib.toLocal(),
+    Salah.isha: times.isha.toLocal(),
   };
 }
 

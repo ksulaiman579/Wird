@@ -1,6 +1,9 @@
 import 'dart:async';
 
+import 'core/audio/background_audio.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -8,6 +11,7 @@ import 'app.dart';
 import 'core/diagnostics/crash_reporting.dart';
 import 'core/cloud/cloud_config.dart';
 import 'core/diagnostics/debug_log.dart';
+import 'core/haptics.dart';
 
 void main() {
   // Mirror all debugPrint output into the on-device log buffer (Settings →
@@ -48,7 +52,19 @@ void main() {
     );
 
     await initCrashReportsIfOptedIn();
+    await initBackgroundAudio();
+    await loadFeedbackPrefs();
 
+    // Edge-to-edge (Android 15 default): content draws behind transparent
+    // status and navigation bars; SafeArea/insets keep it readable.
+    if (!kIsWeb) {
+      SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+      SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        systemNavigationBarColor: Colors.transparent,
+        systemNavigationBarContrastEnforced: false,
+      ));
+    }
     runApp(const ProviderScope(child: DailyApp()));
   }, (error, stack) {
     DebugLog.instance.recordError(error, stack);

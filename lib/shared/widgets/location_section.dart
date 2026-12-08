@@ -6,13 +6,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/notifications/geolocation_service.dart';
 import '../../core/notifications/location_prefs.dart';
 import 'city_picker.dart';
+import '../ui/app_icon.dart';
 
 /// Reused by onboarding's notifications step and Settings — shows the
 /// currently selected location (or the "using fixed 06:00/17:00 times"
 /// fallback message) with buttons to auto-detect the device location or
 /// open [showCityPicker].
 class LocationSection extends ConsumerStatefulWidget {
-  const LocationSection({super.key});
+  const LocationSection({super.key, this.forQibla = false});
+
+  /// On the Qibla screen the reminder-times note doesn't apply.
+  final bool forQibla;
 
   @override
   ConsumerState<LocationSection> createState() => _LocationSectionState();
@@ -28,7 +32,7 @@ class _LocationSectionState extends ConsumerState<LocationSection> {
       await ref.read(locationProvider.notifier).setLocation(location);
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Location set to ${location.name}.')),
+          SnackBar(content: Text(AppLocalizations.of(context).locationSetTo(location.name))),
         );
       }
     } on GeolocationException catch (e) {
@@ -60,10 +64,12 @@ class _LocationSectionState extends ConsumerState<LocationSection> {
         const SizedBox(height: 4),
         locationAsync.when(
           loading: () => Text(AppLocalizations.of(context).locationLoading),
-          error: (error, stack) => Text('Failed to load: $error'),
+          error: (error, stack) => Text(AppLocalizations.of(context).commonFailedToLoad('$error')),
           data: (location) => Text(
             location == null
-                ? AppLocalizations.of(context).locationNoCity
+                ? (widget.forQibla
+                    ? AppLocalizations.of(context).qiblaNoCity
+                    : AppLocalizations.of(context).locationNoCity)
                 : '${location.name}${location.countryCode != null ? '' : ' (custom coordinates)'}',
           ),
         ),
@@ -79,12 +85,12 @@ class _LocationSectionState extends ConsumerState<LocationSection> {
                       height: 16,
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
-                  : const Icon(Icons.my_location),
+                  : const AppIcon(WirdSymbol.location),
               label: Text(_detecting ? AppLocalizations.of(context).locationDetecting : AppLocalizations.of(context).locationUseMyLocation),
               onPressed: _detecting ? null : _detect,
             ),
             OutlinedButton.icon(
-              icon: const Icon(Icons.location_on_outlined),
+              icon: const AppIcon(WirdSymbol.location),
               label: Text(AppLocalizations.of(context).locationChooseCity),
               onPressed: _detecting
                   ? null

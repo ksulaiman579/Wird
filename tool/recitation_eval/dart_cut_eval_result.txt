@@ -1,0 +1,12 @@
+== Husary_128kbps (47.6 s, 29 words)
+  final, old (whole audio): 0/29 ok, 0s
+  final, new (7 pieces): 29/29 ok, 2.77s
+== Alafasy_128kbps (46.1 s, 29 words)
+  final, old (whole audio): 0/29 ok, 0s
+  final, new (7 pieces): 29/29 ok, 2.7s
+== Minshawy_Murattal_128kbps (44.0 s, 29 words)
+  final, old (whole audio): 0/29 ok, 0s
+  final, new (7 pieces): 27/29 ok, 2.66s
+== Maher_AlMuaiqly_64kbps (28.8 s, 29 words)
+  final, old (whole audio): 0/29 ok, 0s
+  final, new (4 pieces): 24/29 ok, 1.81s

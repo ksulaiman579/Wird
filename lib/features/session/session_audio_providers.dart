@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/audio/ayah_audio_service.dart';
+import '../../core/audio/background_audio.dart';
 import '../today/today_providers.dart' show userPlanStreamProvider;
 
 /// The playback service used by the session's Listen step and the Quran
@@ -17,6 +18,7 @@ final sessionAudioServiceProvider = Provider<AyahPlayback>((ref) {
   // Configure the platform audio session for speech once — init() was
   // never called, so ducking/interruptions used the defaults (M26.10).
   service.init().catchError((_) {});
+  attachBackgroundAudio(service);
 
   ref.listen(userPlanStreamProvider, (previous, next) {
     final reciter = next.value?.reciter;

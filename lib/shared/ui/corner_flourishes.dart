@@ -15,14 +15,16 @@ List<Widget> cornerFlourishes(
   double alpha = 0.35,
   double size = 16,
 }) {
-  final color = Theme.of(context).colorScheme.secondary.withValues(alpha: alpha);
+  final color = Theme.of(
+    context,
+  ).colorScheme.secondary.withValues(alpha: alpha);
   Widget mark(int quarterTurns) => RotatedBox(
-        quarterTurns: quarterTurns,
-        child: CustomPaint(
-          size: Size(size, size),
-          painter: CornerFlourishPainter(color),
-        ),
-      );
+    quarterTurns: quarterTurns,
+    child: CustomPaint(
+      size: Size(size, size),
+      painter: CornerFlourishPainter(color),
+    ),
+  );
   return [
     Positioned(top: 0, left: 0, child: mark(0)),
     Positioned(top: 0, right: 0, child: mark(1)),

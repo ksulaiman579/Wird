@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../core/theme/app_theme.dart';
 
 /// A circular progress indicator styled for the glass theme: a gold ring
 /// over a translucent track, with an optional centered label (e.g. a tasbih
@@ -26,7 +25,6 @@ class GlassProgressRing extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final glass = theme.extension<GlassTheme>() ?? GlassTheme.light;
     final clamped = progress.clamp(0.0, 1.0);
 
     // Isolated in its own layer (M23.13): the ring's paint (and any
@@ -38,10 +36,14 @@ class GlassProgressRing extends StatelessWidget {
         child: Stack(
           alignment: Alignment.center,
           children: [
-            CircularProgressIndicator(
-              value: 1,
-              strokeWidth: strokeWidth,
-              color: glass.borderColor,
+            // Stack children get loose constraints, so without
+            // SizedBox.expand the rings shrank to the 36px default.
+            SizedBox.expand(
+              child: CircularProgressIndicator(
+                value: 1,
+                strokeWidth: strokeWidth,
+                color: theme.colorScheme.primary.withValues(alpha: 0.15),
+              ),
             ),
             // Animate-in / animate-to the target value (M23.14) so the ring
             // sweeps to its position instead of snapping.
@@ -49,11 +51,14 @@ class GlassProgressRing extends StatelessWidget {
               tween: Tween(begin: 0, end: clamped),
               duration: const Duration(milliseconds: 600),
               curve: Curves.easeOutCubic,
-              builder: (context, value, _) => CircularProgressIndicator(
-                value: value,
-                strokeWidth: strokeWidth,
-                color: theme.colorScheme.secondary,
-                backgroundColor: Colors.transparent,
+              builder: (context, value, _) => SizedBox.expand(
+                child: CircularProgressIndicator(
+                  value: value,
+                  strokeWidth: strokeWidth,
+                  strokeCap: StrokeCap.round,
+                  color: theme.colorScheme.primary,
+                  backgroundColor: Colors.transparent,
+                ),
               ),
             ),
             ?center,

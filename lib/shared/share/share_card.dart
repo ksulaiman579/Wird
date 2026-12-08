@@ -5,6 +5,7 @@ import 'package:flutter/rendering.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:wird/l10n/gen/app_localizations.dart';
 import '../ui/arabic_prose_text.dart';
+import '../ui/app_icon.dart';
 
 /// Public web app — shared links open the exact passage there (and, on
 /// Android with the app installed, in the app via app links).
@@ -30,11 +31,11 @@ class SharePassage {
   final bool translationRtl;
 
   String get asText => [
-        arabic,
-        if (translation.isNotEmpty) translation,
-        '— $reference',
-        wirdLink(route),
-      ].join('\n\n');
+    arabic,
+    if (translation.isNotEmpty) translation,
+    '— $reference',
+    wirdLink(route),
+  ].join('\n\n');
 }
 
 /// Opens a preview of the card with "Share image" and "Share text".
@@ -57,7 +58,7 @@ class ShareCardButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return IconButton(
       tooltip: AppLocalizations.of(context).commonShare,
-      icon: const Icon(Icons.share_outlined),
+      icon: const AppIcon(WirdSymbol.share),
       onPressed: () => showShareSheet(context, passage()),
     );
   }
@@ -78,19 +79,25 @@ class _ShareSheetState extends State<_ShareSheet> {
   Future<void> _shareImage() async {
     setState(() => _busy = true);
     try {
-      final render = _boundary.currentContext!.findRenderObject()!
-          as RenderRepaintBoundary;
+      final render =
+          _boundary.currentContext!.findRenderObject()!
+              as RenderRepaintBoundary;
       final image = await render.toImage(pixelRatio: 3);
       final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
       image.dispose();
       if (bytes == null) throw StateError('no image');
-      await SharePlus.instance.share(ShareParams(
-        files: [
-          XFile.fromData(bytes.buffer.asUint8List(),
-              mimeType: 'image/png', name: 'wird.png'),
-        ],
-        text: wirdLink(widget.passage.route),
-      ));
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [
+            XFile.fromData(
+              bytes.buffer.asUint8List(),
+              mimeType: 'image/png',
+              name: 'wird.png',
+            ),
+          ],
+          text: wirdLink(widget.passage.route),
+        ),
+      );
     } catch (_) {
       // Some browsers can't share files — fall back to text.
       await _shareText();
@@ -142,17 +149,18 @@ class _ShareSheetState extends State<_ShareSheet> {
   }
 }
 
-/// The card itself — fixed light colours (emerald + gold on cream) so it
+/// The card itself — fixed brand colours (evergreen + champagne on ivory) so it
 /// looks the same whatever theme the sender uses.
 class ShareCard extends StatelessWidget {
   const ShareCard({super.key, required this.passage});
 
   final SharePassage passage;
 
-  static const _cream = Color(0xFFF8F0D8);
-  static const _emerald = Color(0xFF244C3A);
-  static const _gold = Color(0xFFB08A2E);
-  static const _ink = Color(0xFF2B2A26);
+  // Wird 2.0 brand colours (ivory, evergreen, champagne, ink).
+  static const _cream = Color(0xFFF7F6F0);
+  static const _emerald = Color(0xFF174A3A);
+  static const _gold = Color(0xFFC5A66A);
+  static const _ink = Color(0xFF1D2B25);
 
   @override
   Widget build(BuildContext context) {
@@ -175,6 +183,7 @@ class ShareCard extends StatelessWidget {
             textAlign: TextAlign.center,
             style: const TextStyle(
               fontFamily: 'UthmanicHafs',
+              fontFamilyFallback: ['NotoNaskhArabicUI'],
               fontSize: 24,
               height: 1.9,
               color: _ink,

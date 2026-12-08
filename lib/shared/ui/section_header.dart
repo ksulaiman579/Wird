@@ -6,7 +6,11 @@ import 'package:flutter/material.dart';
 /// section headers carry the same "carved" presence as page titles, one
 /// step down in size.
 class SectionHeader extends StatelessWidget {
-  const SectionHeader(this.title, {super.key, this.padding = const EdgeInsets.fromLTRB(4, 24, 4, 12)});
+  const SectionHeader(
+    this.title, {
+    super.key,
+    this.padding = const EdgeInsets.fromLTRB(4, 24, 4, 12),
+  });
 
   final String title;
   final EdgeInsetsGeometry padding;
@@ -17,9 +21,9 @@ class SectionHeader extends StatelessWidget {
       padding: padding,
       child: Text(
         title,
-        style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
+        style: Theme.of(
+          context,
+        ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
       ),
     );
   }

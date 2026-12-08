@@ -18,6 +18,10 @@ class PlannableItem {
   final int orderIndex;
   final int wordCount;
 
+  /// quran | hadith | dua, from the content key (q:…, h:…, anything else
+  /// is a dua id such as hm-12 or adhkar ids).
+  String get track => trackOfKey(contentKey);
+
   /// Only set for review-phase items (learning/review/lapsed); null for
   /// items still in `new` status.
   final DateTime? dueDate;
@@ -49,11 +53,17 @@ const double reviewBudgetShare = 0.5;
 /// reviews) — used for ease-back mode's "halve new-material budget for 2
 /// days after a 3+ day gap" rule (see `core/gamification/ease_back.dart`).
 /// Defaults to 1.0 (no change).
+/// [newCapsByTrack] (brief v4): the user's own daily new-item amount per
+/// track, e.g. {'quran': 1, 'hadith': 1, 'dua': 3}. A track missing from the
+/// map is limited only by the time budget; a cap of 0 pauses new learning
+/// in that track (its revision continues). Caps never add work beyond the
+/// time budget; they only limit it.
 DailyPortion planDailyPortion({
   required List<PlannableItem> dueItems,
   required List<PlannableItem> availableNewItems,
   required int dailyMinutes,
   double newBudgetMultiplier = 1.0,
+  Map<String, int>? newCapsByTrack,
 }) {
   final usableMinutes = dailyMinutes - sessionOverheadMinutes;
   if (usableMinutes <= 0) {
@@ -85,18 +95,29 @@ DailyPortion planDailyPortion({
 
   final selectedNew = <PlannableItem>[];
   var newWordsUsed = 0;
+  final taken = <String, int>{};
   for (final item in availableNewItems) {
+    final cap = newCapsByTrack?[item.track];
+    if (cap != null && (taken[item.track] ?? 0) >= cap) continue;
     final wouldExceed = newWordsUsed + item.wordCount > newWordBudget;
     // Always take at least one new item if any are available, even if a
     // single (long) item alone would exceed the nominal budget.
     if (wouldExceed && selectedNew.isNotEmpty) break;
     selectedNew.add(item);
+    taken[item.track] = (taken[item.track] ?? 0) + 1;
     newWordsUsed += item.wordCount;
     if (newWordsUsed >= newWordBudget) break;
   }
 
   return DailyPortion(reviewItems: selectedReviews, newItems: selectedNew);
 }
+
+/// Track of a content key: `q:` Quran, `h:` Hadith, anything else Dua.
+String trackOfKey(String key) => key.startsWith('q:')
+    ? 'quran'
+    : key.startsWith('h:')
+        ? 'hadith'
+        : 'dua';
 
 /// Rough, motivational estimate of how many days it would take to
 /// introduce [totalWords] worth of new material at [dailyMinutes] a day,

@@ -12,8 +12,10 @@ final adhkarSetProvider = FutureProvider<AdhkarSet>((ref) {
 
 /// Whether [period]'s adhkar are done for the current adhkar day. The
 /// reader invalidates this on completion so the Duas-tab card updates.
-final adhkarCompletedTodayProvider =
-    FutureProvider.family<bool, String>((ref, period) async {
+final adhkarCompletedTodayProvider = FutureProvider.family<bool, String>((
+  ref,
+  period,
+) async {
   final prefs = await SharedPreferences.getInstance();
   return prefs.getBool(
         adhkarCompletedKey(period, adhkarDayFor(period, DateTime.now())),

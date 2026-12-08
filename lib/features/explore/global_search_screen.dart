@@ -9,6 +9,7 @@ import '../../core/search/search_index.dart';
 import 'search_providers.dart';
 import '../../core/theme/app_theme.dart' show quranTextStyle;
 import '../../shared/glass/glass.dart';
+import '../../shared/ui/app_icon.dart';
 
 /// Search across the bundled content (M28.3): ayah Arabic, translation and
 /// transliteration, surah names, the Nawawi hadith, Hisnul Muslim duas and
@@ -89,7 +90,7 @@ class _GlobalSearchScreenState extends ConsumerState<GlobalSearchScreen> {
               autofocus: widget.initialQuery.isEmpty,
               textInputAction: TextInputAction.search,
               decoration: InputDecoration(
-                prefixIcon: const Icon(Icons.search_rounded),
+                prefixIcon: const AppIcon(WirdSymbol.search),
                 hintText: l.searchHintAll,
                 border: const OutlineInputBorder(
                   borderRadius: BorderRadius.all(Radius.circular(16)),
@@ -175,7 +176,7 @@ class _ResultCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(_icon, size: 18, color: theme.colorScheme.secondary),
+              Icon(_icon, size: 18, color: theme.colorScheme.primary),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(

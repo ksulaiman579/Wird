@@ -23,10 +23,7 @@ class GoldPillButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final child = Text(
-      label,
-      style: const TextStyle(letterSpacing: 0.3),
-    );
+    final child = Text(label, style: const TextStyle(letterSpacing: 0.3));
 
     if (icon == null) {
       return FilledButton(onPressed: onPressed, child: child);

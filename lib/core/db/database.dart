@@ -20,6 +20,11 @@ part 'database.g.dart';
   Bookmarks,
   TasbihSessions,
   LibraryDownloads,
+  Programmes,
+  ProgrammeTracks,
+  ProgrammeItems,
+  ItemAttempts,
+  ShababProgress,
 ])
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor])
@@ -35,7 +40,7 @@ class AppDatabase extends _$AppDatabase {
         );
 
   @override
-  int get schemaVersion => 8;
+  int get schemaVersion => 9;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -69,6 +74,17 @@ class AppDatabase extends _$AppDatabase {
           if (from < 8) {
             await m.create(srsItemsStatusDue);
             await m.create(reviewLogsItem);
+          }
+          if (from < 9) {
+            // Brief v4: learning programmes, item-level attempts, Shabab
+            // progress. New tables only; nothing existing is touched.
+            await m.createTable(programmes);
+            await m.createTable(programmeTracks);
+            await m.createTable(programmeItems);
+            await m.create(programmeItemsProg);
+            await m.createTable(itemAttempts);
+            await m.create(itemAttemptsKey);
+            await m.createTable(shababProgress);
           }
         },
         beforeOpen: (details) async {

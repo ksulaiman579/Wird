@@ -1,0 +1,490 @@
+[
+ {
+  "key": "Alafasy_128kbps_001001",
+  "ok": 4,
+  "total": 4,
+  "flags": []
+ },
+ {
+  "key": "Alafasy_128kbps_001002",
+  "ok": 4,
+  "total": 4,
+  "flags": []
+ },
+ {
+  "key": "Alafasy_128kbps_001003",
+  "ok": 2,
+  "total": 2,
+  "flags": []
+ },
+ {
+  "key": "Alafasy_128kbps_001004",
+  "ok": 3,
+  "total": 3,
+  "flags": []
+ },
+ {
+  "key": "Alafasy_128kbps_001005",
+  "ok": 4,
+  "total": 4,
+  "flags": []
+ },
+ {
+  "key": "Alafasy_128kbps_001006",
+  "ok": 3,
+  "total": 3,
+  "flags": []
+ },
+ {
+  "key": "Alafasy_128kbps_001007",
+  "ok": 9,
+  "total": 9,
+  "flags": []
+ },
+ {
+  "key": "Alafasy_128kbps_103001",
+  "ok": 1,
+  "total": 1,
+  "flags": []
+ },
+ {
+  "key": "Alafasy_128kbps_103002",
+  "ok": 4,
+  "total": 4,
+  "flags": []
+ },
+ {
+  "key": "Alafasy_128kbps_103003",
+  "ok": 9,
+  "total": 9,
+  "flags": []
+ },
+ {
+  "key": "Alafasy_128kbps_108001",
+  "ok": 3,
+  "total": 3,
+  "flags": []
+ },
+ {
+  "key": "Alafasy_128kbps_108002",
+  "ok": 3,
+  "total": 3,
+  "flags": []
+ },
+ {
+  "key": "Alafasy_128kbps_112001",
+  "ok": 4,
+  "total": 4,
+  "flags": []
+ },
+ {
+  "key": "Alafasy_128kbps_112002",
+  "ok": 2,
+  "total": 2,
+  "flags": []
+ },
+ {
+  "key": "Alafasy_128kbps_112003",
+  "ok": 4,
+  "total": 4,
+  "flags": []
+ },
+ {
+  "key": "Alafasy_128kbps_112004",
+  "ok": 5,
+  "total": 5,
+  "flags": []
+ },
+ {
+  "key": "Alafasy_128kbps_113001",
+  "ok": 4,
+  "total": 4,
+  "flags": []
+ },
+ {
+  "key": "Alafasy_128kbps_113002",
+  "ok": 4,
+  "total": 4,
+  "flags": []
+ },
+ {
+  "key": "Alafasy_128kbps_114001",
+  "ok": 4,
+  "total": 4,
+  "flags": []
+ },
+ {
+  "key": "Alafasy_128kbps_114002",
+  "ok": 2,
+  "total": 2,
+  "flags": []
+ },
+ {
+  "key": "Husary_128kbps_001001",
+  "ok": 4,
+  "total": 4,
+  "flags": []
+ },
+ {
+  "key": "Husary_128kbps_001002",
+  "ok": 4,
+  "total": 4,
+  "flags": []
+ },
+ {
+  "key": "Husary_128kbps_001003",
+  "ok": 2,
+  "total": 2,
+  "flags": []
+ },
+ {
+  "key": "Husary_128kbps_001004",
+  "ok": 3,
+  "total": 3,
+  "flags": []
+ },
+ {
+  "key": "Husary_128kbps_001005",
+  "ok": 4,
+  "total": 4,
+  "flags": []
+ },
+ {
+  "key": "Husary_128kbps_001006",
+  "ok": 3,
+  "total": 3,
+  "flags": []
+ },
+ {
+  "key": "Husary_128kbps_001007",
+  "ok": 9,
+  "total": 9,
+  "flags": []
+ },
+ {
+  "key": "Husary_128kbps_103001",
+  "ok": 1,
+  "total": 1,
+  "flags": []
+ },
+ {
+  "key": "Husary_128kbps_103002",
+  "ok": 4,
+  "total": 4,
+  "flags": []
+ },
+ {
+  "key": "Husary_128kbps_103003",
+  "ok": 9,
+  "total": 9,
+  "flags": []
+ },
+ {
+  "key": "Husary_128kbps_108001",
+  "ok": 3,
+  "total": 3,
+  "flags": []
+ },
+ {
+  "key": "Husary_128kbps_108002",
+  "ok": 3,
+  "total": 3,
+  "flags": []
+ },
+ {
+  "key": "Husary_128kbps_112001",
+  "ok": 4,
+  "total": 4,
+  "flags": []
+ },
+ {
+  "key": "Husary_128kbps_112002",
+  "ok": 2,
+  "total": 2,
+  "flags": []
+ },
+ {
+  "key": "Husary_128kbps_112003",
+  "ok": 4,
+  "total": 4,
+  "flags": []
+ },
+ {
+  "key": "Husary_128kbps_112004",
+  "ok": 5,
+  "total": 5,
+  "flags": []
+ },
+ {
+  "key": "Husary_128kbps_113001",
+  "ok": 4,
+  "total": 4,
+  "flags": []
+ },
+ {
+  "key": "Husary_128kbps_113002",
+  "ok": 4,
+  "total": 4,
+  "flags": []
+ },
+ {
+  "key": "Husary_128kbps_114001",
+  "ok": 4,
+  "total": 4,
+  "flags": []
+ },
+ {
+  "key": "Husary_128kbps_114002",
+  "ok": 2,
+  "total": 2,
+  "flags": []
+ },
+ {
+  "key": "Maher_AlMuaiqly_64kbps_001001",
+  "ok": 4,
+  "total": 4,
+  "flags": []
+ },
+ {
+  "key": "Maher_AlMuaiqly_64kbps_001002",
+  "ok": 3,
+  "total": 4,
+  "flags": [
+   "substitution:ٱلۡحَمۡدُ>حَمْدُ"
+  ]
+ },
+ {
+  "key": "Maher_AlMuaiqly_64kbps_001003",
+  "ok": 2,
+  "total": 2,
+  "flags": []
+ },
+ {
+  "key": "Maher_AlMuaiqly_64kbps_001004",
+  "ok": 3,
+  "total": 3,
+  "flags": []
+ },
+ {
+  "key": "Maher_AlMuaiqly_64kbps_001005",
+  "ok": 3,
+  "total": 4,
+  "flags": [
+   "substitution:نَسۡتَعِينُ>نَسْفَعِينُ"
+  ]
+ },
+ {
+  "key": "Maher_AlMuaiqly_64kbps_001006",
+  "ok": 3,
+  "total": 3,
+  "flags": []
+ },
+ {
+  "key": "Maher_AlMuaiqly_64kbps_001007",
+  "ok": 8,
+  "total": 9,
+  "flags": [
+   "substitution:صِرَٰطَ>سِرَاطَ"
+  ]
+ },
+ {
+  "key": "Maher_AlMuaiqly_64kbps_103001",
+  "ok": 1,
+  "total": 1,
+  "flags": []
+ },
+ {
+  "key": "Maher_AlMuaiqly_64kbps_103002",
+  "ok": 4,
+  "total": 4,
+  "flags": []
+ },
+ {
+  "key": "Maher_AlMuaiqly_64kbps_103003",
+  "ok": 9,
+  "total": 9,
+  "flags": []
+ },
+ {
+  "key": "Maher_AlMuaiqly_64kbps_108001",
+  "ok": 3,
+  "total": 3,
+  "flags": []
+ },
+ {
+  "key": "Maher_AlMuaiqly_64kbps_108002",
+  "ok": 2,
+  "total": 3,
+  "flags": [
+   "substitution:وَٱنۡحَرۡ>وَالْحَرْبِ"
+  ]
+ },
+ {
+  "key": "Maher_AlMuaiqly_64kbps_112001",
+  "ok": 4,
+  "total": 4,
+  "flags": []
+ },
+ {
+  "key": "Maher_AlMuaiqly_64kbps_112002",
+  "ok": 2,
+  "total": 2,
+  "flags": []
+ },
+ {
+  "key": "Maher_AlMuaiqly_64kbps_112003",
+  "ok": 4,
+  "total": 4,
+  "flags": []
+ },
+ {
+  "key": "Maher_AlMuaiqly_64kbps_112004",
+  "ok": 5,
+  "total": 5,
+  "flags": []
+ },
+ {
+  "key": "Maher_AlMuaiqly_64kbps_113001",
+  "ok": 4,
+  "total": 4,
+  "flags": []
+ },
+ {
+  "key": "Maher_AlMuaiqly_64kbps_113002",
+  "ok": 4,
+  "total": 4,
+  "flags": []
+ },
+ {
+  "key": "Maher_AlMuaiqly_64kbps_114001",
+  "ok": 4,
+  "total": 4,
+  "flags": []
+ },
+ {
+  "key": "Maher_AlMuaiqly_64kbps_114002",
+  "ok": 2,
+  "total": 2,
+  "flags": []
+ },
+ {
+  "key": "Minshawy_Murattal_128kbps_001001",
+  "ok": 4,
+  "total": 4,
+  "flags": []
+ },
+ {
+  "key": "Minshawy_Murattal_128kbps_001002",
+  "ok": 4,
+  "total": 4,
+  "flags": []
+ },
+ {
+  "key": "Minshawy_Murattal_128kbps_001003",
+  "ok": 2,
+  "total": 2,
+  "flags": []
+ },
+ {
+  "key": "Minshawy_Murattal_128kbps_001004",
+  "ok": 3,
+  "total": 3,
+  "flags": []
+ },
+ {
+  "key": "Minshawy_Murattal_128kbps_001005",
+  "ok": 4,
+  "total": 4,
+  "flags": []
+ },
+ {
+  "key": "Minshawy_Murattal_128kbps_001006",
+  "ok": 3,
+  "total": 3,
+  "flags": []
+ },
+ {
+  "key": "Minshawy_Murattal_128kbps_001007",
+  "ok": 9,
+  "total": 9,
+  "flags": []
+ },
+ {
+  "key": "Minshawy_Murattal_128kbps_103001",
+  "ok": 1,
+  "total": 1,
+  "flags": []
+ },
+ {
+  "key": "Minshawy_Murattal_128kbps_103002",
+  "ok": 4,
+  "total": 4,
+  "flags": []
+ },
+ {
+  "key": "Minshawy_Murattal_128kbps_103003",
+  "ok": 9,
+  "total": 9,
+  "flags": []
+ },
+ {
+  "key": "Minshawy_Murattal_128kbps_108001",
+  "ok": 3,
+  "total": 3,
+  "flags": []
+ },
+ {
+  "key": "Minshawy_Murattal_128kbps_108002",
+  "ok": 3,
+  "total": 3,
+  "flags": []
+ },
+ {
+  "key": "Minshawy_Murattal_128kbps_112001",
+  "ok": 4,
+  "total": 4,
+  "flags": []
+ },
+ {
+  "key": "Minshawy_Murattal_128kbps_112002",
+  "ok": 2,
+  "total": 2,
+  "flags": []
+ },
+ {
+  "key": "Minshawy_Murattal_128kbps_112003",
+  "ok": 4,
+  "total": 4,
+  "flags": []
+ },
+ {
+  "key": "Minshawy_Murattal_128kbps_112004",
+  "ok": 5,
+  "total": 5,
+  "flags": []
+ },
+ {
+  "key": "Minshawy_Murattal_128kbps_113001",
+  "ok": 4,
+  "total": 4,
+  "flags": []
+ },
+ {
+  "key": "Minshawy_Murattal_128kbps_113002",
+  "ok": 4,
+  "total": 4,
+  "flags": []
+ },
+ {
+  "key": "Minshawy_Murattal_128kbps_114001",
+  "ok": 4,
+  "total": 4,
+  "flags": []
+ },
+ {
+  "key": "Minshawy_Murattal_128kbps_114002",
+  "ok": 2,
+  "total": 2,
+  "flags": []
+ }
+]

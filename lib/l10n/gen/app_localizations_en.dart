@@ -238,7 +238,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get readingSurahCollections => 'Surah collections';
 
   @override
-  String get readingBeginFatiha => 'Begin with Al-Fatiha';
+  String get readingBeginFatiha => 'Begin with Al-Fatihah';
 
   @override
   String get readingResume => 'Resume';
@@ -253,7 +253,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get readingIndexList => 'Index list';
 
   @override
-  String get readingMemorization => 'Memorization';
+  String get readingMemorization => 'Memorisation';
 
   @override
   String get readingMemorizationDesc => 'Your spaced-repetition session';
@@ -366,11 +366,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get todayGoalDone => 'Today\'s goal: done!';
+  String get todayGoalDone => 'Today\'s portions are done';
 
   @override
   String todayGoalProgress(Object done, Object planned) {
-    return 'Today\'s goal: $done/$planned';
+    return '$done of $planned portions done today';
   }
 
   @override
@@ -425,8 +425,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get todayReadingStreak => 'Reading streak';
 
   @override
-  String todayStreakDays(Object streak) {
-    return '$streak days';
+  String todayStreakDays(int streak) {
+    String _temp0 = intl.Intl.pluralLogic(
+      streak,
+      locale: localeName,
+      other: '$streak days',
+      one: '1 day',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -456,7 +462,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get readerTajweed => 'Tajweed highlighting';
 
   @override
-  String get readerTajweedDesc => 'Color-coded waqf & elongation marks';
+  String get readerTajweedDesc => 'Colour-coded Tajweed rules';
 
   @override
   String get readerTranslation => 'Translation';
@@ -641,7 +647,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get asmaNoMatch => 'No matching name';
 
   @override
-  String get adhkarAllDone => 'All done! 🎉';
+  String get adhkarAllDone => 'All done!';
 
   @override
   String get adhkarMarkCompleted => 'Mark as completed';
@@ -740,7 +746,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get almanhajComingSoon =>
-      'A structured Islamic-studies platform — coming soon, in shā’ Allah. It will offer sequenced courses grounded in the Qur’an and Sunnah upon the understanding of the Salaf: guided study tracks, vetted texts and audio, and teacher commentary — all in the same neutral, aqeedah-safe spirit as Wird.';
+      'A structured Islamic-studies platform — coming soon, in shā’ Allah. It will offer sequenced courses grounded in the Quran and Sunnah upon the understanding of the Salaf: guided study tracks, vetted texts and audio, and teacher commentary — all in the same neutral, aqeedah-safe spirit as Wird.';
 
   @override
   String get almanhajOfflineNote =>
@@ -987,7 +993,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String settingsResetFirstBody(Object label) {
-    return 'This erases your $label memorization progress and starts it over from scratch. A backup of your current data will be exported first.';
+    return 'This erases your $label memorisation progress and starts it over from scratch. A backup of your current data will be exported first.';
   }
 
   @override
@@ -1029,7 +1035,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get obWelcomeBody =>
-      'Memorize the Quran, the 40 Hadith of an-Nawawi, and daily duas — at your own pace, fully offline.';
+      'Memorise the Quran, the 40 Hadith of an-Nawawi, and daily duas — at your own pace, fully offline.';
 
   @override
   String get obNameTitle => 'What\'s your name?';
@@ -1054,7 +1060,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get obScopeTitle => 'What do you want to memorize?';
+  String get obScopeTitle => 'What do you want to memorise?';
 
   @override
   String get obScopeHadith => '40 Hadith of an-Nawawi';
@@ -1064,7 +1070,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get obScopeAlsoDuasDesc =>
-      'Adds the adhkar set to your memorization queue — you can add or remove individual duas any time from the Duas tab.';
+      'Adds the adhkar set to your memorisation queue — you can add or remove individual duas any time from the Duas tab.';
 
   @override
   String get obScopeChooseOne => 'Choose at least one of Quran or Hadith.';
@@ -1073,7 +1079,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get obQuranSelTitle => 'Quran selection';
 
   @override
-  String get obQuranSkip => 'You\'ve chosen to skip Quran memorization.';
+  String get obQuranSkip => 'You\'ve chosen to skip Quran memorisation.';
 
   @override
   String get obQuranHowMuch => 'How much of the Quran?';
@@ -1236,7 +1242,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutIntro =>
-      'Wird is an offline-first, ad-free companion for memorizing the Quran, the 40 Hadith of an-Nawawi, and daily duas — at your own pace, with no account required.';
+      'Wird is an offline-first, ad-free companion for memorising the Quran, the 40 Hadith of an-Nawawi, and daily duas — at your own pace, with no account required.';
 
   @override
   String get aboutFoundation => 'Our foundation';
@@ -1262,7 +1268,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchHint => 'Search surahs and duas';
 
   @override
-  String get searchTypePrompt => 'Type to search surahs and duas';
+  String get searchTypePrompt => 'Type to search ayahs, hadith and duas';
 
   @override
   String get searchSurahs => 'Surahs';
@@ -1553,7 +1559,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hadithNoteSahihayn =>
-      'One of the two most authentic books after the Qur\'an. Its hadith are accepted as authentic (ṣaḥīḥ).';
+      'One of the two most authentic books after the Quran. Its hadith are accepted as authentic (ṣaḥīḥ).';
 
   @override
   String get hadithNoteMuwatta =>
@@ -1663,11 +1669,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get tourStep1Title => 'Five tabs, and a sixth';
+  String get tourStep1Title => 'Four tabs on the bar';
 
   @override
   String get tourStep1Body =>
-      'Home, Quran, Explore, Duas, and More sit on the bar below. Press and swipe the bar sideways to reveal Al-Manhaj just past the edge.';
+      'Today, Read, Explore, and More sit on the bar below.';
 
   @override
   String get tourStep2Title => 'Keep listening anywhere';
@@ -1677,11 +1683,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'When you play Quran audio, a mini-player docks above the tabs so you can keep listening while you browse Duas, Explore, or anywhere else.';
 
   @override
-  String get tourStep3Title => 'Explore is your toolbox';
+  String get tourStep3Title => 'Where things are';
 
   @override
   String get tourStep3Body =>
-      'Hadith collections, the Qibla compass, the Zakah calculator, and the Tasbih counter all live in the Explore tab.';
+      'Quran, Hadith and Duas are in the Read tab. Qibla, Zakah, Tasbih and the Knowledge Library are in Explore.';
 
   @override
   String get referenceLabel => 'Reference: ';
@@ -1778,14 +1784,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get updateDownloading => 'Downloading update…';
 
   @override
-  String get quranMarkMemorized => 'Mark as memorized';
+  String get quranMarkMemorized => 'Mark as memorised';
 
   @override
   String get quranMarkMemorizedBody =>
-      'Mark this entire surah as already memorized? It will be scheduled for long-term revision instead of shown as new.';
+      'Mark this entire surah as already memorised? It will be scheduled for long-term revision instead of shown as new.';
 
   @override
-  String get quranMarkMemorizedConfirm => 'Mark memorized';
+  String get quranMarkMemorizedConfirm => 'Mark memorised';
 
   @override
   String get quranMarkedForRevision => 'Added to long-term revision';
@@ -1814,7 +1820,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adhanTapToSilence => 'Tap anywhere to silence';
 
   @override
-  String get quranMarkJuzMemorized => 'Mark a juz as memorized';
+  String get quranMarkJuzMemorized => 'Mark a juz as memorised';
 
   @override
   String get searchNoResults => 'No results';
@@ -1836,7 +1842,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get notifDailyTitle => 'Today\'s memorization';
+  String get notifDailyTitle => 'Today\'s memorisation';
 
   @override
   String get notifDailyBody =>
@@ -2210,4 +2216,799 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get bookmarksEmpty =>
       'No bookmarks yet. Tap the bookmark icon on an ayah or hadith to save it here.';
+
+  @override
+  String get navRead => 'Read';
+
+  @override
+  String get readHubQuranDesc => '114 surahs, reader and recitation';
+
+  @override
+  String get readHubHadithDesc => 'Nawawi 40 and seven collections';
+
+  @override
+  String get readHubDuasDesc => 'Hisn al-Muslim, morning and evening adhkar';
+
+  @override
+  String get sessionStageLearn => 'Learn';
+
+  @override
+  String get sessionStageRecall => 'Recall';
+
+  @override
+  String get sessionStageTest => 'Test';
+
+  @override
+  String get flowGradeHint =>
+      'Needs work brings it back sooner. Got it spaces it out.';
+
+  @override
+  String get brandTagline => 'LEARN · MEMORISE · GROW';
+
+  @override
+  String get dataSourcesIntro =>
+      'Wird only shows Quran, hadith and dua text from these sources, unchanged. Tap a source to open its site.';
+
+  @override
+  String get dataSourcesRecitation => 'Recitation audio';
+
+  @override
+  String get dataSourcesFonts => 'Fonts and sounds';
+
+  @override
+  String get paletteEvergreen => 'Evergreen & Ivory';
+
+  @override
+  String get paletteClassic => 'Classic Emerald & Gold';
+
+  @override
+  String get paletteForest => 'Deep Forest & Brass';
+
+  @override
+  String get paletteJade => 'Jade & Champagne';
+
+  @override
+  String get paletteMidnightEmerald => 'Midnight Emerald';
+
+  @override
+  String get paletteSage => 'Sage & Paper';
+
+  @override
+  String get paletteTeal => 'Ocean Teal';
+
+  @override
+  String get paletteSapphire => 'Royal Sapphire & Gold';
+
+  @override
+  String get paletteSand => 'Desert Sand';
+
+  @override
+  String get paletteRuby => 'Ottoman Ruby & Rose Gold';
+
+  @override
+  String get palettePlum => 'Dusk Plum';
+
+  @override
+  String get readerLineSpacing => 'Line spacing';
+
+  @override
+  String get dataSourcesYourContent => 'On this device';
+
+  @override
+  String get dataSourcesAppVersion => 'App version';
+
+  @override
+  String get dataSourcesNoChange =>
+      'Each edition is shown exactly as published. Hadith grades come from the scholars named in the source.';
+
+  @override
+  String get commonUndo => 'Undo';
+
+  @override
+  String adhkarCounterLabel(Object count, Object total) {
+    return 'Counted $count of $total. Tap to count.';
+  }
+
+  @override
+  String get commonPause => 'Pause';
+
+  @override
+  String get commonPlay => 'Play';
+
+  @override
+  String get commonPrevious => 'Previous';
+
+  @override
+  String get achFirstAyah => 'First Steps';
+
+  @override
+  String get achFirstSurah => 'A Complete Surah';
+
+  @override
+  String achJuz(Object n) {
+    return 'Juz $n Complete';
+  }
+
+  @override
+  String achHadith(Object n) {
+    return '$n Hadith';
+  }
+
+  @override
+  String achDuas(Object n) {
+    return '$n Duas';
+  }
+
+  @override
+  String achStreak(Object n) {
+    return '$n-Day Streak';
+  }
+
+  @override
+  String get achEarlyBird => 'Early Bird';
+
+  @override
+  String get achNightOwl => 'Night Owl';
+
+  @override
+  String get achAdhkar7 => 'Adhkar Consistency';
+
+  @override
+  String get achPlanComplete => 'Plan Complete';
+
+  @override
+  String get hadithArabicMissing =>
+      'The Arabic text of this narration is not in the source.';
+
+  @override
+  String get hadithTranslationMissing =>
+      'No translation of this narration in the source.';
+
+  @override
+  String get hadithShownInEnglish =>
+      'Not in your language in the source — shown in English.';
+
+  @override
+  String get bookNotDownloaded =>
+      'This book isn\'t downloaded. Download it from the library first, then open it here.';
+
+  @override
+  String get epubNoChapters => 'This book has no chapters.';
+
+  @override
+  String get epubContents => 'Contents';
+
+  @override
+  String planSaveError(Object error) {
+    return 'Could not save the plan: $error';
+  }
+
+  @override
+  String locationSetTo(Object name) {
+    return 'Location set to $name.';
+  }
+
+  @override
+  String hadithCitedAs(Object n) {
+    return 'Cited as $n';
+  }
+
+  @override
+  String get achDescFirstAyah => 'Memorise your first ayah group.';
+
+  @override
+  String get achDescFirstSurah => 'Fully memorise one surah.';
+
+  @override
+  String achDescJuz(Object n) {
+    return 'Fully memorise juz $n.';
+  }
+
+  @override
+  String achDescHadith(Object n) {
+    return 'Memorise $n of the 40 Hadith of an-Nawawi.';
+  }
+
+  @override
+  String achDescDuas(Object n) {
+    return 'Memorise $n duas.';
+  }
+
+  @override
+  String achDescStreak(Object n) {
+    return 'Keep a $n-day streak.';
+  }
+
+  @override
+  String get achDescEarlyBird => 'Complete a session before Fajr.';
+
+  @override
+  String get achDescNightOwl => 'Complete a session late at night.';
+
+  @override
+  String get achDescAdhkar7 => 'Complete morning adhkar for 7 days in a row.';
+
+  @override
+  String get achDescPlanComplete => 'Memorise everything in your plan.';
+
+  @override
+  String epubChapterN(Object n) {
+    return 'Chapter $n';
+  }
+
+  @override
+  String get todayDoMore => 'Learn a bit more';
+
+  @override
+  String get toneDefaultSound => 'Default sound';
+
+  @override
+  String get toneAdhan => 'Adhan (call to prayer)';
+
+  @override
+  String get qiblaAligned => 'You are facing the Qibla';
+
+  @override
+  String get qiblaCalibrate =>
+      'Compass needs calibrating: move your phone in a figure 8 a few times, away from metal and magnets.';
+
+  @override
+  String get qiblaBasicCompass =>
+      'Basic compass mode: keep your phone flat. The direction may be a few degrees off.';
+
+  @override
+  String get gradeAgainHint => 'Couldn\'t recall it';
+
+  @override
+  String get gradeHardHint => 'Recalled with effort';
+
+  @override
+  String get gradeGoodHint => 'Recalled correctly';
+
+  @override
+  String get gradeEasyHint => 'Effortless';
+
+  @override
+  String get gradeNextToday => 'Again today';
+
+  @override
+  String gradeNextDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Next in $n days',
+      one: 'Next in 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tasbihSource(Object ref) {
+    return 'Source: $ref';
+  }
+
+  @override
+  String get tasbihPersonalTarget => 'Personal target, not a narrated count';
+
+  @override
+  String get settingsHaptics => 'Vibration feedback';
+
+  @override
+  String get settingsSounds => 'Soft sounds';
+
+  @override
+  String get settingsSoundsDesc =>
+      'Tasbih tick and a short chime when you finish. Never plays over Quran recitation.';
+
+  @override
+  String commonShowAll(int count) {
+    return 'Show all ($count)';
+  }
+
+  @override
+  String get commonShowLess => 'Show less';
+
+  @override
+  String get commonJuzWord => 'Juz';
+
+  @override
+  String get tasbihGenericDhikr => 'Dhikr';
+
+  @override
+  String get bookOpenTabFailed =>
+      'Couldn’t open the book. Your browser may have blocked the new tab.';
+
+  @override
+  String nowPlayingSurahAyah(int surah, int ayah) {
+    return 'Surah $surah · Ayah $ayah';
+  }
+
+  @override
+  String get shababTitle => 'Shabab Us Sunnah';
+
+  @override
+  String get shababSubtitle => 'Lessons and series';
+
+  @override
+  String get shababSeries => 'Series';
+
+  @override
+  String get shababLatest => 'More lessons';
+
+  @override
+  String get shababWatch => 'Watch on YouTube';
+
+  @override
+  String get shababOpenChannel => 'Open the channel';
+
+  @override
+  String get shababDraft =>
+      'Preview list. Being confirmed with Shabab Us Sunnah.';
+
+  @override
+  String shababLessonCount(int count) {
+    return '$count lessons';
+  }
+
+  @override
+  String get shababTopicPrayer => 'Prayer';
+
+  @override
+  String get shababTopicAqeedah => 'Aqeedah';
+
+  @override
+  String get shababTopicQuran => 'Quran';
+
+  @override
+  String get shababTopicHadith => 'Hadith';
+
+  @override
+  String get shababTopicCharacter => 'Heart and character';
+
+  @override
+  String get shababTopicRamadan => 'Ramadan and Zakah';
+
+  @override
+  String get shababTopicGeneral => 'General';
+
+  @override
+  String get recitationTitle => 'Check my recitation (beta)';
+
+  @override
+  String get recitationIntro =>
+      'Recite from memory. Wird listens on your phone and marks missed or extra words. It does not check tajweed, and the recording never leaves your phone.';
+
+  @override
+  String get recitationDownload => 'Download the speech model (78 MB)';
+
+  @override
+  String get recitationStart => 'Start reciting';
+
+  @override
+  String get recitationStop => 'Done';
+
+  @override
+  String get recitationListening => 'Listening…';
+
+  @override
+  String get recitationWorking => 'Checking…';
+
+  @override
+  String recitationScore(int percent) {
+    return '$percent% of words heard';
+  }
+
+  @override
+  String get recitationLegend => 'Grey: missed. Red: not in the text.';
+
+  @override
+  String get recitationNoMic => 'Wird needs the microphone for this.';
+
+  @override
+  String get recitationFailed => 'Couldn’t check that. Please try again.';
+
+  @override
+  String get commonTryAgain => 'Try again';
+
+  @override
+  String get updateFailedNetwork =>
+      'The download stopped. Check your connection and try again; it will continue where it stopped.';
+
+  @override
+  String get updateFailedCorrupt =>
+      'The downloaded update was damaged and has been deleted. Please try again.';
+
+  @override
+  String get updateFailedIdentity =>
+      'This update file doesn\'t match the installed app, so it wasn\'t installed. Your data is safe.';
+
+  @override
+  String get recitationPrivacy =>
+      'Stays on this phone. Nothing is recorded or sent.';
+
+  @override
+  String get recitationWaiting => 'Listening… start when you\'re ready';
+
+  @override
+  String get recitationPausedHint => 'Take your time — continue when ready';
+
+  @override
+  String get recitationPause => 'Pause';
+
+  @override
+  String get recitationResume => 'Resume';
+
+  @override
+  String get recitationFinish => 'Finish';
+
+  @override
+  String get recitationRetry => 'Try again';
+
+  @override
+  String get recitationHearCorrect => 'Hear it recited';
+
+  @override
+  String get recitationWaitLabel => 'Finish after a pause of';
+
+  @override
+  String recitationSeconds(String s) {
+    return '$s s';
+  }
+
+  @override
+  String recitationResult(int correct, int total) {
+    return '$correct of $total words recited as written';
+  }
+
+  @override
+  String recitationUncertain(int n) {
+    return '$n could not be assessed reliably';
+  }
+
+  @override
+  String get recitationNothingHeard =>
+      'Didn\'t hear any recitation. Check the microphone and try again.';
+
+  @override
+  String get recitationKeyMissed => 'Not heard';
+
+  @override
+  String get recitationKeyPossible => 'Possible issue — listen and retry';
+
+  @override
+  String get recitationKeyUnsure => 'Couldn\'t assess';
+
+  @override
+  String get recitationKeyExtra => 'Extra or repeated';
+
+  @override
+  String get recitationTeacherNote =>
+      'This is a practice aid. Recite to a qualified teacher to check your tajweed.';
+
+  @override
+  String get tajweedSheetTitle => 'Tajweed in this ayah';
+
+  @override
+  String get tajweedPendingReview =>
+      'Rule notes are awaiting review by a qualified teacher. The colours show the text\'s rules; they don\'t check your recitation.';
+
+  @override
+  String get shababContinueWatching => 'Continue watching';
+
+  @override
+  String get shababSaved => 'Saved';
+
+  @override
+  String get shababSave => 'Save';
+
+  @override
+  String get shababUnsave => 'Saved ✓';
+
+  @override
+  String get shababNotes => 'My notes';
+
+  @override
+  String get shababNoteHint =>
+      'Write a note. Tap the clock to add the current time.';
+
+  @override
+  String get shababAddTime => 'Add current time';
+
+  @override
+  String get shababUnavailable =>
+      'This video can\'t be played right now. Check your connection, or try again later.';
+
+  @override
+  String get shababRestricted =>
+      'This video isn\'t available inside Wird. You can watch it on YouTube.';
+
+  @override
+  String get shababSearchHint => 'Search lessons';
+
+  @override
+  String get shababNext => 'Next lesson';
+
+  @override
+  String get planNewPerDay => 'New items per day';
+
+  @override
+  String get planNewPerDayHint =>
+      'Set each track on its own. Auto fits your daily time. Pause stops new learning in that track; its revision continues.';
+
+  @override
+  String get planCapAuto => 'Auto';
+
+  @override
+  String get planCapPaused => 'Pause';
+
+  @override
+  String get trackSection => 'By track';
+
+  @override
+  String get trackMastered => 'Retained';
+
+  @override
+  String get trackLearning => 'Learning';
+
+  @override
+  String get trackNotStarted => 'Not started';
+
+  @override
+  String get trackDueToday => 'Due today';
+
+  @override
+  String trackRetention(int percent) {
+    return 'Recalled after a week or more: $percent%';
+  }
+
+  @override
+  String get trackRetentionNone => 'Long-term recall: not measured yet';
+
+  @override
+  String get trackNext7 => 'Revision, next 7 days';
+
+  @override
+  String get adviceRevisionFirst =>
+      'Revision comes first today: more is due than fits your time.';
+
+  @override
+  String get adviceConsolidate =>
+      'Recent recall was shaky, so fewer new items until it settles.';
+
+  @override
+  String get adviceWelcomeBack =>
+      'Welcome back. Today starts lighter so you can pick up again easily.';
+
+  @override
+  String get adviceReadyForNew =>
+      'Recall has been strong — a good day for new material.';
+
+  @override
+  String get adviceTargeted =>
+      'One passage has been hard; it comes back sooner, in smaller parts.';
+
+  @override
+  String get adviceMaintenance =>
+      'All caught up. Keep what you\'ve memorised fresh, or add something new.';
+
+  @override
+  String get adviceWhy => 'Why this plan';
+
+  @override
+  String get curTitle => 'Start from a guided plan';
+
+  @override
+  String get curHint =>
+      'Fills in the choices below. You can change anything before saving; your history is kept.';
+
+  @override
+  String get curJuzAmma => 'Juz \'Amma';
+
+  @override
+  String get curShortSurahs => 'Al-Fatihah and short surahs';
+
+  @override
+  String get curQuranHadith => 'Juz \'Amma + 40 Hadith';
+
+  @override
+  String get curDailyDuas => 'Daily duas first';
+
+  @override
+  String get curWholeQuran => 'Whole Quran, steady pace';
+
+  @override
+  String get planChooseHadith => 'Choose hadith';
+
+  @override
+  String get planChooseDuas => 'Choose duas';
+
+  @override
+  String get planChooseClear => 'Clear';
+
+  @override
+  String get planChooseDone => 'Done';
+
+  @override
+  String get planChooseSearch => 'Search';
+
+  @override
+  String get planChooseAllHint => 'None picked: all, in book order';
+
+  @override
+  String planChosenCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count chosen',
+      one: '1 chosen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achRecall(String n, String track) {
+    return '$track: $n kept';
+  }
+
+  @override
+  String achDescRecall(String n, String track) {
+    return 'Still recall $n items in $track after three weeks.';
+  }
+
+  @override
+  String get planDoneTitle => 'Your plan is learned';
+
+  @override
+  String get planDoneBody =>
+      'Everything in your plan has been learned. It now runs in keep-up mode: reviews only, so you don\'t forget. Start a new plan whenever you\'re ready; nothing is lost.';
+
+  @override
+  String get planDoneSummary => 'See progress';
+
+  @override
+  String get planDoneNew => 'New plan';
+
+  @override
+  String get settingsQuietHours => 'Quiet hours';
+
+  @override
+  String get settingsQuietHoursDesc =>
+      'Reminders wait until quiet hours end. The adhan is never moved.';
+
+  @override
+  String get settingsQuietFrom => 'From';
+
+  @override
+  String get settingsQuietTo => 'To';
+
+  @override
+  String get lookFeelTitle => 'Look & feel';
+
+  @override
+  String get lookFeelSubtitle => 'Page style, vibration, blur, motion, sounds';
+
+  @override
+  String get lookFeelPageStyle => 'Page style';
+
+  @override
+  String get lookFeelPageStyleDesc =>
+      'Fluid slides pages like an iPhone and follows your finger when you go back. Classic uses Android\'s own style.';
+
+  @override
+  String get lookFeelHaptics => 'Vibration';
+
+  @override
+  String get lookFeelHapticsDesc =>
+      'A different feel for taps, counts, finishing a set and mistakes. Your phone\'s own touch-vibration switch still applies.';
+
+  @override
+  String get lookFeelBlur => 'Blur';
+
+  @override
+  String get lookFeelBlurDesc =>
+      'A frosted tab bar, and a soft blur behind sheets and previews. Auto turns it off when your phone asks for less motion or more contrast.';
+
+  @override
+  String get lookFeelMotion => 'Motion';
+
+  @override
+  String get lookFeelMotionDesc =>
+      'Reduced keeps screens changing instantly, without sliding or bouncing. It also follows your phone\'s \"Remove animations\".';
+
+  @override
+  String get lookFeelAuto => 'Auto';
+
+  @override
+  String get lookFeelFluid => 'Fluid';
+
+  @override
+  String get lookFeelClassic => 'Classic';
+
+  @override
+  String get lookFeelOff => 'Off';
+
+  @override
+  String get lookFeelOn => 'On';
+
+  @override
+  String get lookFeelLight => 'Light';
+
+  @override
+  String get lookFeelNormal => 'Normal';
+
+  @override
+  String get lookFeelFull => 'Full';
+
+  @override
+  String get lookFeelReduced => 'Reduced';
+
+  @override
+  String get lookFeelTextHint =>
+      'Text size is set inside each reader (Aa). The Quran reader also has line spacing.';
+
+  @override
+  String get itemMoreActions => 'More actions';
+
+  @override
+  String get itemAddToPlan => 'Add to my plan';
+
+  @override
+  String get itemAddedToPlan => 'Added to your plan';
+
+  @override
+  String get itemAlreadyInPlan => 'Already in your plan';
+
+  @override
+  String get itemCopied => 'Copied';
+
+  @override
+  String get quranPackPromptTitle => 'Download the Quran translation?';
+
+  @override
+  String quranPackPromptBody(String language) {
+    return 'Get the Quran translation in $language? It\'s about 1 MB and works offline.';
+  }
+
+  @override
+  String get quranPackDownloading => 'Downloading the Quran translation…';
+
+  @override
+  String get hadithNameHadeethenc =>
+      'Encyclopedia of Translated Prophetic Hadiths';
+
+  @override
+  String get hadithDescHadeethenc =>
+      'Simplified explanations and clear translations of the authentic Prophetic hadiths. From HadeethEnc.';
+
+  @override
+  String get downloadsNoPlan => 'No plan yet. Set one up, or pick Full Quran.';
+
+  @override
+  String get qiblaNoCity => 'No city selected yet.';
+
+  @override
+  String get backupReminderTitle => 'Back up your progress';
+
+  @override
+  String get backupReminderBody =>
+      'Your progress is only on this phone. Save a backup file to Drive, Files or a chat, so you don\'t lose it if the phone is lost.';
+
+  @override
+  String get backupReminderAction => 'Save backup';
+
+  @override
+  String get backupReminderLater => 'Later';
+
+  @override
+  String get prayerTodayTitle => 'Today\'s prayer times';
+
+  @override
+  String get iosInstallTitle => 'Add Wird to your Home Screen';
+
+  @override
+  String get iosInstallBody =>
+      'Tap the Share button in Safari, then \"Add to Home Screen\". Wird then opens full screen, works offline, and Safari won\'t clear your progress after a while of not using it.';
+
+  @override
+  String get iosInstallDismiss => 'Got it';
 }

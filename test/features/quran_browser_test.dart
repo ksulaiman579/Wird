@@ -10,6 +10,8 @@ import 'package:wird/core/audio/ayah_audio_service.dart';
 import 'package:wird/features/quran_browser/quran_browser_screen.dart';
 import 'package:wird/features/quran_browser/surah_screen.dart';
 import 'package:wird/features/session/session_audio_providers.dart';
+import 'package:wird/shared/ui/app_icon.dart';
+import '../test_helpers/find_symbol.dart';
 
 /// No device/browser in this container to exercise real just_audio
 /// playback against — see new_material_flow_test.dart's fake for the same
@@ -94,18 +96,18 @@ void main() {
     expect(find.textContaining('Bismi'), findsOneWidget);
     expect(find.textContaining('Allah'), findsWidgets);
 
-    final firstPlayButton = find.byIcon(Icons.play_arrow_rounded).first;
+    final firstPlayButton = findSymbol(WirdSymbol.play).first;
     await tester.tap(firstPlayButton);
     await tester.pump();
 
     expect(fakePlayback.playAyahCalls, 1);
     expect(fakePlayback.lastAyahPlayed, 1);
-    expect(find.byIcon(Icons.stop_rounded), findsOneWidget);
+    expect(findSymbol(WirdSymbol.stop), findsOneWidget);
 
-    await tester.tap(find.byIcon(Icons.stop_rounded));
+    await tester.tap(findSymbol(WirdSymbol.stop));
     await tester.pump();
 
-    expect(find.byIcon(Icons.stop_rounded), findsNothing);
+    expect(findSymbol(WirdSymbol.stop), findsNothing);
   });
 }
 

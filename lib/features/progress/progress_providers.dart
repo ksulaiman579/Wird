@@ -16,9 +16,14 @@ class CoverageProgress {
     required this.label,
     required this.memorizedAyahs,
     required this.totalAyahs,
+    this.juz,
   });
 
+  /// English fallback label; the screen shows [juz] in the app language.
   final String label;
+
+  /// Set for juz rows, so the screen can label them in the app language.
+  final int? juz;
   final int memorizedAyahs;
   final int totalAyahs;
 
@@ -105,6 +110,7 @@ final progressStatsProvider = FutureProvider<ProgressStats>((ref) async {
       if (_juzTouchesPlan(span, touchedSurahs.cast<int>().toSet()))
         CoverageProgress(
           label: 'Juz ${span.juz}',
+          juz: span.juz,
           memorizedAyahs: _juzMemorizedCount(span, memorizedAyahsBySurah, quranMeta),
           totalAyahs: _juzTotalAyahs(span, quranMeta),
         ),

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none"><defs>
+      <linearGradient id="green" x1="70" y1="35" x2="430" y2="480" gradientUnits="userSpaceOnUse"><stop stop-color="#24634E"/><stop offset="1" stop-color="#10382D"/></linearGradient>
+      <linearGradient id="gold" x1="80" y1="30" x2="430" y2="480" gradientUnits="userSpaceOnUse"><stop stop-color="#E8D6A9"/><stop offset=".5" stop-color="#C5A66A"/><stop offset="1" stop-color="#987039"/></linearGradient>
+      <linearGradient id="paper" x1="90" y1="80" x2="420" y2="430" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3EBDD"/></linearGradient>
+      <linearGradient id="sage" x1="80" y1="40" x2="430" y2="460" gradientUnits="userSpaceOnUse"><stop stop-color="#E5EEE5"/><stop offset="1" stop-color="#8FAF9B"/></linearGradient>
+      <filter id="shadow" x="-25%" y="-25%" width="150%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+      
+    </defs><g transform="translate(256 256)" fill="none" stroke="url(#gold)" stroke-width="7"><circle r="120"/><circle r="82" stroke="url(#green)"/><path d="M0 -150 L34 -34 L150 0 L34 34 L0 150 L-34 34 L-150 0 L-34 -34Z"/><path d="M-106 -106 L0 -54 L106 -106 L54 0 L106 106 L0 54 L-106 106 L-54 0Z"/></g></svg>

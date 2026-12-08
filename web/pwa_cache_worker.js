@@ -25,7 +25,7 @@
 // Bumping CACHE_NAME is now only needed when a CACHED DATA asset or icon must be
 // force-refreshed; code updates propagate on their own.
 // v5: M21 logo re-cut. v6: M22.8 palette. v7: M23 overhaul.
-const CACHE_NAME = 'wird-offline-v11'; // v11: fonts + Quran text cached after activation (audit WQA-032)
+const CACHE_NAME = 'wird-offline-v12'; // v12: iPhone home-screen icon + new adhkar art
 
 // Requests that must always prefer the network so updates reach returning
 // clients: the HTML document and the Flutter bootstrap/code entrypoints.

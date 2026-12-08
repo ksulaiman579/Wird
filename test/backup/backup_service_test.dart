@@ -112,6 +112,49 @@ void main() {
 
   tearDown(() => db.close());
 
+  Future<void> seedProgramme() async {
+    final pid = await db.into(db.programmes).insert(ProgrammesCompanion.insert(
+          name: 'Mine', kind: 'custom', createdAt: DateTime(2026, 11, 1)));
+    await db.into(db.programmeTracks).insert(ProgrammeTracksCompanion.insert(
+        programmeId: pid, track: 'dua', dailyNewTarget: 3));
+    await db.into(db.programmeItems).insert(ProgrammeItemsCompanion.insert(
+        programmeId: pid, track: 'dua', contentKey: 'hm-12', position: 0,
+        workloadUnits: 4, addedAt: DateTime(2026, 11, 1)));
+    await db.into(db.itemAttempts).insert(ItemAttemptsCompanion.insert(
+        track: 'dua', contentKey: 'hm-12', at: DateTime(2026, 11, 2), kind: 'recall', accuracy: 0.8));
+    await db.into(db.shababProgress).insert(ShababProgressCompanion.insert(
+        videoId: 'abc', positionSec: const Value(95), updatedAt: DateTime(2026, 11, 3)));
+  }
+
+  test('programmes, attempts and Shabab progress survive export -> wipe -> import', () async {
+    await seedProgramme();
+    final json = await service.buildBackupJson();
+    expect(json['schemaVersion'], 2);
+    await db.delete(db.programmeItems).go();
+    await db.delete(db.programmeTracks).go();
+    await db.delete(db.itemAttempts).go();
+    await db.delete(db.shababProgress).go();
+    await db.delete(db.programmes).go();
+    await service.restoreFromJson(json);
+    expect(await db.select(db.programmes).get(), hasLength(1));
+    expect((await db.select(db.programmeTracks).get()).single.dailyNewTarget, 3);
+    expect((await db.select(db.programmeItems).get()).single.contentKey, 'hm-12');
+    expect((await db.select(db.itemAttempts).get()).single.accuracy, 0.8);
+    expect((await db.select(db.shababProgress).get()).single.positionSec, 95);
+  });
+
+  test('a version 1 backup (no programmes) restores and keeps current programmes', () async {
+    await seedProgramme();
+    final json = await service.buildBackupJson();
+    json['schemaVersion'] = 1;
+    for (final k in ['programmes', 'programmeTracks', 'programmeItems', 'itemAttempts', 'shababProgress']) {
+      json.remove(k);
+    }
+    await service.restoreFromJson(json);
+    expect(await db.select(db.programmes).get(), hasLength(1));
+    expect(await db.select(db.itemAttempts).get(), hasLength(1));
+  });
+
   test('export -> wipe -> import restores identical table state', () async {
     final json = await service.buildBackupJson();
 

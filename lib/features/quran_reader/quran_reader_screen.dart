@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show Clipboard, ClipboardData;
+import '../../core/i18n/bidi.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:just_audio/just_audio.dart' show PlayerState, ProcessingState;
@@ -14,7 +16,6 @@ import '../../core/content/bookmark_service.dart';
 import '../../core/content/models/quran_models.dart';
 import '../../core/content/models/translation_pack_models.dart';
 import '../../core/content/translation_pack_service.dart';
-import '../../core/i18n/bidi.dart';
 import 'reading_streak.dart';
 import '../../core/l10n/reading_locale.dart';
 import '../../core/theme/app_theme.dart';
@@ -27,16 +28,15 @@ import '../settings/plan_prefs.dart';
 import 'ayah_player_bar.dart';
 import 'reader_prefs.dart';
 import 'tajweed_formatter.dart';
+import 'tajweed_sheet.dart';
+import '../../core/content/tajweed_data.dart';
+import '../../shared/ui/state_view.dart';
 
 /// Ayah-level extra-translation lookup — a small family provider so each
 /// ayah card can independently await its own row without the whole
 /// screen re-fetching on scroll.
-final _extraTranslationProvider =
-    FutureProvider.autoDispose
-        .family<String?, (String editionId, int surah, int ayah)>((
-      ref,
-      key,
-    ) {
+final _extraTranslationProvider = FutureProvider.autoDispose
+    .family<String?, (String editionId, int surah, int ayah)>((ref, key) {
       final (editionId, surah, ayah) = key;
       return ref
           .watch(translationPackServiceProvider)
@@ -130,7 +130,15 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen> {
     _pos.dispose();
     _dur.dispose();
     _playback.stop();
-    _nowPlaying.clear();
+    // Clearing a provider while the next screen is being built throws;
+    // do it once this frame's work is done.
+    final nowPlaying = _nowPlaying;
+    Future.microtask(() {
+      // The whole app may be gone by now (tests, app exit).
+      try {
+        nowPlaying.clear();
+      } catch (_) {}
+    });
     _pageController?.dispose();
     super.dispose();
   }
@@ -189,9 +197,11 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen> {
       _publishNowPlaying();
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(formatAudioError(e, AppLocalizations.of(context)))));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(formatAudioError(e, AppLocalizations.of(context))),
+          ),
+        );
       }
     }
   }
@@ -240,7 +250,9 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen> {
     if (surah == null) return;
     _nowPlaying.show(
       NowPlayingMeta(
-        title: 'Surah $surah · Ayah ${ayah ?? _ayah}',
+        title: AppLocalizations.of(
+          context,
+        ).nowPlayingSurahAyah(surah, ayah ?? _ayah),
         onPrev: (ayah ?? _ayah) > 1
             ? () => _pageController?.previousPage(
                 duration: const Duration(milliseconds: 250),
@@ -311,18 +323,18 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen> {
             ),
             actions: [
               IconButton(
-                icon: const Icon(Icons.tune_rounded),
+                tooltip: AppLocalizations.of(context).readerOptions,
+                icon: const AppIcon(WirdSymbol.filter),
                 onPressed: () => _showOptionsSheet(context, prefs),
               ),
             ],
           ),
           contentPadding: EdgeInsets.zero,
           body: surahAsync.when(
-            loading: () => const Center(child: CircularProgressIndicator()),
-            error: (e, st) => Center(
-              child: Text(
-                AppLocalizations.of(context).commonFailedToLoad('$e'),
-              ),
+            loading: () => const LoadingSkeleton(),
+            error: (e, st) => StateView(
+              kind: StateKind.error,
+              message: AppLocalizations.of(context).commonFailedToLoad('$e'),
             ),
             data: (surah) {
               final total = surah.ayahs.length;
@@ -337,8 +349,10 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen> {
                 children: [
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 8),
+                    // Always "ayah / total", also in Arabic/Urdu (WQA-026).
                     child: Text(
-                      Bidi.isolateNumbers('$_ayah / $total'),
+                      Bidi.isolate('$_ayah / $total'),
+                      textDirection: TextDirection.ltr,
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                   ),
@@ -600,7 +614,7 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen> {
                     Align(
                       alignment: AlignmentDirectional.centerStart,
                       child: TextButton.icon(
-                        icon: const Icon(Icons.download_rounded, size: 16),
+                        icon: const AppIcon(WirdSymbol.download, size: 16),
                         label: Text(
                           AppLocalizations.of(context).readerMoreTranslations,
                         ),
@@ -617,13 +631,27 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen> {
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
                     Slider(
-                      value: currentPrefs.fontSize,
+                      value: currentPrefs.fontSize.clamp(18, 48),
                       min: 18,
-                      max: 40,
-                      divisions: 11,
+                      max: 48,
+                      divisions: 15,
                       label: currentPrefs.fontSize.round().toString(),
                       onChanged: (v) {
                         notifier.updatePrefs((p) => p.copyWith(fontSize: v));
+                      },
+                    ),
+                    Text(
+                      AppLocalizations.of(context).readerLineSpacing,
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                    Slider(
+                      value: currentPrefs.lineHeight.clamp(1.6, 3.0),
+                      min: 1.6,
+                      max: 3.0,
+                      divisions: 7,
+                      label: currentPrefs.lineHeight.toStringAsFixed(1),
+                      onChanged: (v) {
+                        notifier.updatePrefs((p) => p.copyWith(lineHeight: v));
                       },
                     ),
                     const SizedBox(height: 8),
@@ -661,7 +689,7 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen> {
                           tooltip: AppLocalizations.of(
                             context,
                           ).readerPlaySample,
-                          icon: const Icon(Icons.play_circle_outline_rounded),
+                          icon: const AppIcon(WirdSymbol.play),
                           onPressed: () {
                             _ensureAudioSubscriptions();
                             _loaded = false; // sample isn't the surah playlist
@@ -720,99 +748,181 @@ class _AyahCard extends ConsumerWidget {
     // Hide the Latin transliteration + English translation when the UI is
     // Arabic (user request) — on top of the user's own show/hide toggles.
     final showAids = showLatinReadingAids(Localizations.localeOf(context));
+    final l = AppLocalizations.of(context);
+    final reference = '${l.quranTitle} $surah:$ayah';
+    final passage = SharePassage(
+      arabic: arabic,
+      translation: showAids ? translation : '',
+      translationRtl: RegExp('[؀-ۿ]').hasMatch(translation),
+      reference: reference,
+      route: '/read?surah=$surah&ayah=$ayah',
+    );
+    final actions = [
+      PeekAction(const Icon(Icons.copy_rounded), l.commonCopy, () {
+        Clipboard.setData(
+          ClipboardData(
+            text: [
+              arabic,
+              if (showAids) translation,
+              reference,
+            ].join(_twoLines),
+          ),
+        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l.itemCopied)));
+      }),
+      PeekAction(
+        const AppIcon(WirdSymbol.share),
+        l.commonShare,
+        () => showShareSheet(context, passage),
+      ),
+      PeekAction(
+        Icon(
+          isBookmarkedAsync.value == true
+              ? Icons.bookmark_rounded
+              : Icons.bookmark_outline_rounded,
+        ),
+        l.commonBookmark,
+        () => ref
+            .read(bookmarkServiceProvider)
+            .toggle(contentType: 'quran', contentKey: contentKey),
+      ),
+    ];
+    final preview = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(reference, style: Theme.of(context).textTheme.labelLarge),
+        const SizedBox(height: 8),
+        Directionality(
+          textDirection: TextDirection.rtl,
+          child: Text(
+            arabic,
+            maxLines: 5,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              fontFamily: 'UthmanicHafs',
+              fontFamilyFallback: ['NotoNaskhArabicUI'],
+              fontSize: 22,
+              height: 1.8,
+            ),
+          ),
+        ),
+      ],
+    );
 
-    return GlassCard(
-      enableBlur: false,
-      // Cream "mushaf page" card in light mode (M21.5 renders); the
-      // theme's default fill in dark mode.
-      fillColor: Theme.of(context).brightness == Brightness.light
-          ? const Color(0xFFF8F0D8)
-          : null,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              VerseRoundel(number: ayah),
-              const Spacer(),
-              ShareCardButton(
-                passage: () => SharePassage(
-                  arabic: arabic,
-                  translation: showAids ? translation : '',
-                  translationRtl:
-                      RegExp('[؀-ۿ]').hasMatch(translation),
-                  reference:
-                      '${AppLocalizations.of(context).quranTitle} $surah:$ayah',
-                  route: '/read?surah=$surah&ayah=$ayah',
+    return ItemActions(
+      preview: preview,
+      actions: actions,
+      child: GlassCard(
+        enableBlur: false,
+        // Cream "mushaf page" card in light mode (M21.5 renders); the
+        // theme's default fill in dark mode.
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                VerseRoundel(number: ayah),
+                const Spacer(),
+                ShareCardButton(
+                  passage: () => SharePassage(
+                    arabic: arabic,
+                    translation: showAids ? translation : '',
+                    translationRtl: RegExp('[؀-ۿ]').hasMatch(translation),
+                    reference:
+                        '${AppLocalizations.of(context).quranTitle} $surah:$ayah',
+                    route: '/read?surah=$surah&ayah=$ayah',
+                  ),
                 ),
-              ),
-              IconButton(
-                icon: Icon(
-                  isBookmarkedAsync.value == true
-                      ? Icons.bookmark_rounded
-                      : Icons.bookmark_outline_rounded,
+                IconButton(
+                  tooltip: AppLocalizations.of(context).commonBookmark,
+                  icon: Icon(
+                    isBookmarkedAsync.value == true
+                        ? Icons.bookmark_rounded
+                        : Icons.bookmark_outline_rounded,
+                  ),
+                  onPressed: () => ref
+                      .read(bookmarkServiceProvider)
+                      .toggle(contentType: 'quran', contentKey: contentKey),
                 ),
-                onPressed: () => ref
-                    .read(bookmarkServiceProvider)
-                    .toggle(contentType: 'quran', contentKey: contentKey),
-              ),
-            ],
-          ),
-          Directionality(
-            textDirection: TextDirection.rtl,
-            child: Text.rich(
-              TajweedTextFormatter.format(
-                arabic,
-                fontSize: prefs.fontSize,
-                enabled: prefs.showTajweed,
-                height: 2.0,
-              ),
+              ],
             ),
-          ),
-          if (prefs.showTransliteration && showAids) ...[
-            const SizedBox(height: 12),
-            Text(
-              transliteration,
-              // Latin script: keep it left-to-right in Arabic/Urdu UIs.
-              textDirection: TextDirection.ltr,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                fontStyle: FontStyle.italic,
-                color: Theme.of(
-                  context,
-                ).colorScheme.onSurface.withValues(alpha: 0.6),
-              ),
-            ),
-          ],
-          if (prefs.showTranslation && showAids) ...[
-            const SizedBox(height: 12),
-            // Bold "Translation:" lead-in, per the render's labelled block.
-            // When a non-default edition is selected, switch the primary
-            // translation to that edition's text (falling back to the
-            // bundled English until the pack loads) rather than merely
-            // appending it below — Item 1.12.
             Builder(
               builder: (context) {
-                final editionId = prefs.showExtraTranslation
-                    ? prefs.extraEditionId
+                final tj = prefs.showTajweed
+                    ? ref.watch(tajweedDataProvider).value
                     : null;
-                if (editionId == null) {
-                  return _translationLine(context, translation);
-                }
-                final extraAsync = ref.watch(
-                  _extraTranslationProvider((editionId, surah, ayah)),
-                );
-                return _translationLine(
-                  context,
-                  extraAsync.maybeWhen(
-                    data: (text) =>
-                        (text == null || text.isEmpty) ? translation : text,
-                    orElse: () => translation,
+                final spans = tj?.spansFor(surah, ayah);
+                final text = Directionality(
+                  textDirection: TextDirection.rtl,
+                  child: Text.rich(
+                    TajweedTextFormatter.format(
+                      arabic,
+                      fontSize: prefs.fontSize,
+                      enabled: prefs.showTajweed,
+                      height: prefs.lineHeight,
+                      rules: spans,
+                      data: tj,
+                      dark: Theme.of(context).brightness == Brightness.dark,
+                    ),
                   ),
+                );
+                if (tj == null || spans == null || spans.isEmpty) return text;
+                // Tap the ayah: list its Tajweed rules by name (a cue that
+                // doesn't rely on colour, and readable by a screen reader).
+                return InkWell(
+                  onTap: () => showTajweedSheet(context, arabic, spans, tj),
+                  child: text,
                 );
               },
             ),
+            if (prefs.showTransliteration && showAids) ...[
+              const SizedBox(height: 12),
+              Text(
+                transliteration,
+                // Latin script: keep it left-to-right in Arabic/Urdu UIs.
+                textDirection: TextDirection.ltr,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  fontStyle: FontStyle.italic,
+                  color: Theme.of(
+                    context,
+                  ).colorScheme.onSurface.withValues(alpha: 0.6),
+                ),
+              ),
+            ],
+            if (prefs.showTranslation && showAids) ...[
+              const SizedBox(height: 12),
+              // Bold "Translation:" lead-in, per the render's labelled block.
+              // When a non-default edition is selected, switch the primary
+              // translation to that edition's text (falling back to the
+              // bundled English until the pack loads) rather than merely
+              // appending it below — Item 1.12.
+              Builder(
+                builder: (context) {
+                  final editionId = prefs.showExtraTranslation
+                      ? prefs.extraEditionId
+                      : null;
+                  if (editionId == null) {
+                    return _translationLine(context, translation);
+                  }
+                  final extraAsync = ref.watch(
+                    _extraTranslationProvider((editionId, surah, ayah)),
+                  );
+                  return _translationLine(
+                    context,
+                    extraAsync.maybeWhen(
+                      data: (text) =>
+                          (text == null || text.isEmpty) ? translation : text,
+                      orElse: () => translation,
+                    ),
+                  );
+                },
+              ),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }
@@ -837,7 +947,7 @@ Widget _translationLine(BuildContext context, String text) {
           text: '${AppLocalizations.of(context).readerTranslationLabel} ',
           style: TextStyle(
             fontWeight: FontWeight.w700,
-            color: Theme.of(context).colorScheme.secondary,
+            color: Theme.of(context).colorScheme.primary,
           ),
         ),
         TextSpan(text: text),
@@ -979,43 +1089,55 @@ class _MushafContinuousPage extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       child: GlassCard(
         enableBlur: false,
-        fillColor: Theme.of(context).brightness == Brightness.light
-            ? const Color(0xFFF8F0D8)
-            : null,
         child: Padding(
           padding: const EdgeInsets.all(16),
-          child: Directionality(
-            textDirection: TextDirection.rtl,
-            child: Text.rich(
-              TextSpan(
-                children: [
-                  for (final a in surah.ayahs) ...[
-                    TajweedTextFormatter.format(
-                      '${a.arabic} ',
-                      fontSize: prefs.fontSize,
-                      baseColor: a.ayah == activeAyah
-                          ? Theme.of(context).colorScheme.primary
-                          : null,
-                      enabled: prefs.showTajweed,
-                      height: 2.2,
-                    ),
-                    TextSpan(
-                      text: '﴿${a.ayah}﴾ ',
-                      style: TextStyle(
-                        fontFamily: 'UthmanicHafs',
-                        fontSize: prefs.fontSize * 0.8,
-                        color: Theme.of(context).colorScheme.primary,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-              textAlign: TextAlign.justify,
-            ),
+          child: Consumer(
+            builder: (context, ref, _) {
+              final tj = prefs.showTajweed
+                  ? ref.watch(tajweedDataProvider).value
+                  : null;
+              final dark = Theme.of(context).brightness == Brightness.dark;
+              return Directionality(
+                textDirection: TextDirection.rtl,
+                child: Text.rich(
+                  TextSpan(
+                    children: [
+                      for (final a in surah.ayahs) ...[
+                        TajweedTextFormatter.format(
+                          '${a.arabic} ',
+                          fontSize: prefs.fontSize,
+                          baseColor: a.ayah == activeAyah
+                              ? Theme.of(context).colorScheme.primary
+                              : null,
+                          enabled: prefs.showTajweed,
+                          height: prefs.lineHeight + 0.1,
+                          rules: tj?.spansFor(surah.surah, a.ayah),
+                          data: tj,
+                          dark: dark,
+                        ),
+                        TextSpan(
+                          text: '﴿${a.ayah}﴾ ',
+                          style: TextStyle(
+                            fontFamily: 'UthmanicHafs',
+                            fontFamilyFallback: const ['NotoNaskhArabicUI'],
+                            fontSize: prefs.fontSize * 0.8,
+                            color: Theme.of(context).colorScheme.primary,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                  textAlign: TextAlign.justify,
+                ),
+              );
+            },
           ),
         ),
       ),
     );
   }
 }
+
+/// Two line breaks between copied parts.
+const _twoLines = '\n\n';

@@ -12,7 +12,10 @@ import '../db/database.dart';
 
 /// Bumped whenever the exported shape changes in a way that needs explicit
 /// migration on import; [restoreFromJson] refuses anything newer than this.
-const backupSchemaVersion = 1;
+/// 2 (brief v4): adds programmes, item attempts and Shabab progress. Version 1
+/// backups still restore (those tables are then left as they are); an older
+/// app refuses a version 2 file instead of silently dropping the new data.
+const backupSchemaVersion = 2;
 
 class BackupSchemaException implements Exception {
   BackupSchemaException(this.message);
@@ -41,26 +44,51 @@ class BackupService {
     return {
       'schemaVersion': backupSchemaVersion,
       'exportedAt': DateTime.now().toIso8601String(),
-      'userProfiles':
-          (await db.select(db.userProfiles).get()).map((r) => r.toJson()).toList(),
-      'userPlans':
-          (await db.select(db.userPlans).get()).map((r) => r.toJson()).toList(),
-      'srsItems':
-          (await db.select(db.srsItems).get()).map((r) => r.toJson()).toList(),
-      'reviewLogs':
-          (await db.select(db.reviewLogs).get()).map((r) => r.toJson()).toList(),
-      'dailySessions':
-          (await db.select(db.dailySessions).get()).map((r) => r.toJson()).toList(),
-      'achievements':
-          (await db.select(db.achievements).get()).map((r) => r.toJson()).toList(),
-      'streakState':
-          (await db.select(db.streakState).get()).map((r) => r.toJson()).toList(),
-      'duaSelections':
-          (await db.select(db.duaSelections).get()).map((r) => r.toJson()).toList(),
-      'bookmarks':
-          (await db.select(db.bookmarks).get()).map((r) => r.toJson()).toList(),
-      'tasbihSessions':
-          (await db.select(db.tasbihSessions).get()).map((r) => r.toJson()).toList(),
+      'userProfiles': (await db.select(db.userProfiles).get())
+          .map((r) => r.toJson())
+          .toList(),
+      'userPlans': (await db.select(db.userPlans).get())
+          .map((r) => r.toJson())
+          .toList(),
+      'srsItems': (await db.select(db.srsItems).get())
+          .map((r) => r.toJson())
+          .toList(),
+      'reviewLogs': (await db.select(db.reviewLogs).get())
+          .map((r) => r.toJson())
+          .toList(),
+      'dailySessions': (await db.select(db.dailySessions).get())
+          .map((r) => r.toJson())
+          .toList(),
+      'achievements': (await db.select(db.achievements).get())
+          .map((r) => r.toJson())
+          .toList(),
+      'streakState': (await db.select(db.streakState).get())
+          .map((r) => r.toJson())
+          .toList(),
+      'duaSelections': (await db.select(db.duaSelections).get())
+          .map((r) => r.toJson())
+          .toList(),
+      'bookmarks': (await db.select(db.bookmarks).get())
+          .map((r) => r.toJson())
+          .toList(),
+      'tasbihSessions': (await db.select(db.tasbihSessions).get())
+          .map((r) => r.toJson())
+          .toList(),
+      'programmes': (await db.select(db.programmes).get())
+          .map((r) => r.toJson())
+          .toList(),
+      'programmeTracks': (await db.select(db.programmeTracks).get())
+          .map((r) => r.toJson())
+          .toList(),
+      'programmeItems': (await db.select(db.programmeItems).get())
+          .map((r) => r.toJson())
+          .toList(),
+      'itemAttempts': (await db.select(db.itemAttempts).get())
+          .map((r) => r.toJson())
+          .toList(),
+      'shababProgress': (await db.select(db.shababProgress).get())
+          .map((r) => r.toJson())
+          .toList(),
       // Not exported: download_state / content_packs / library_downloads.
       // They describe files on *this* device; restoring them on another
       // phone claimed downloads that weren't there. Packs are also MBs each.
@@ -70,7 +98,8 @@ class BackupService {
 
   Future<String> buildBackupFileName() async {
     final now = DateTime.now();
-    final date = '${now.year.toString().padLeft(4, '0')}-'
+    final date =
+        '${now.year.toString().padLeft(4, '0')}-'
         '${now.month.toString().padLeft(2, '0')}-'
         '${now.day.toString().padLeft(2, '0')}';
     return 'daily_backup_$date.daily.json';
@@ -83,7 +112,8 @@ class BackupService {
     final version = json['schemaVersion'];
     if (version is! int || version > backupSchemaVersion) {
       throw BackupSchemaException(
-        'Unsupported backup schema version: $version',
+        'This backup was made by a newer version of Wird. '
+        'Update the app, then try again.',
       );
     }
 
@@ -106,24 +136,35 @@ class BackupService {
       if (json.containsKey('tasbihSessions')) {
         await db.delete(db.tasbihSessions).go();
       }
+      if (json.containsKey('programmes')) {
+        await db.delete(db.programmeItems).go();
+        await db.delete(db.programmeTracks).go();
+        await db.delete(db.programmes).go();
+      }
+      if (json.containsKey('itemAttempts')) {
+        await db.delete(db.itemAttempts).go();
+      }
+      if (json.containsKey('shababProgress')) {
+        await db.delete(db.shababProgress).go();
+      }
 
       for (final row in _list(json, 'userProfiles')) {
-        await db.into(db.userProfiles).insert(
+        await db
+            .into(db.userProfiles)
+            .insert(
               UserProfile.fromJson(row),
               mode: InsertMode.insertOrReplace,
             );
       }
       for (final row in _list(json, 'userPlans')) {
-        await db.into(db.userPlans).insert(
-              UserPlan.fromJson(row),
-              mode: InsertMode.insertOrReplace,
-            );
+        await db
+            .into(db.userPlans)
+            .insert(UserPlan.fromJson(row), mode: InsertMode.insertOrReplace);
       }
       for (final row in _list(json, 'srsItems')) {
-        await db.into(db.srsItems).insert(
-              SrsItem.fromJson(row),
-              mode: InsertMode.insertOrReplace,
-            );
+        await db
+            .into(db.srsItems)
+            .insert(SrsItem.fromJson(row), mode: InsertMode.insertOrReplace);
       }
       // Older backups can hold logs for items that no longer exist; with
       // foreign keys on those would fail the whole restore — skip them.
@@ -132,44 +173,92 @@ class BackupService {
       };
       for (final row in _list(json, 'reviewLogs')) {
         if (!restoredItemIds.contains(row['itemId'])) continue;
-        await db.into(db.reviewLogs).insert(
-              ReviewLog.fromJson(row),
-              mode: InsertMode.insertOrReplace,
-            );
+        await db
+            .into(db.reviewLogs)
+            .insert(ReviewLog.fromJson(row), mode: InsertMode.insertOrReplace);
       }
       for (final row in _list(json, 'dailySessions')) {
-        await db.into(db.dailySessions).insert(
+        await db
+            .into(db.dailySessions)
+            .insert(
               DailySession.fromJson(row),
               mode: InsertMode.insertOrReplace,
             );
       }
       for (final row in _list(json, 'achievements')) {
-        await db.into(db.achievements).insert(
+        await db
+            .into(db.achievements)
+            .insert(
               Achievement.fromJson(row),
               mode: InsertMode.insertOrReplace,
             );
       }
       for (final row in _list(json, 'streakState')) {
-        await db.into(db.streakState).insert(
+        await db
+            .into(db.streakState)
+            .insert(
               StreakStateData.fromJson(row),
               mode: InsertMode.insertOrReplace,
             );
       }
       for (final row in _list(json, 'duaSelections')) {
-        await db.into(db.duaSelections).insert(
+        await db
+            .into(db.duaSelections)
+            .insert(
               DuaSelection.fromJson(row),
               mode: InsertMode.insertOrReplace,
             );
       }
       for (final row in _list(json, 'bookmarks')) {
-        await db.into(db.bookmarks).insert(
-              Bookmark.fromJson(row),
+        await db
+            .into(db.bookmarks)
+            .insert(Bookmark.fromJson(row), mode: InsertMode.insertOrReplace);
+      }
+      for (final row in _list(json, 'tasbihSessions')) {
+        await db
+            .into(db.tasbihSessions)
+            .insert(
+              TasbihSession.fromJson(row),
               mode: InsertMode.insertOrReplace,
             );
       }
-      for (final row in _list(json, 'tasbihSessions')) {
-        await db.into(db.tasbihSessions).insert(
-              TasbihSession.fromJson(row),
+      for (final row in _list(json, 'programmes')) {
+        await db
+            .into(db.programmes)
+            .insert(Programme.fromJson(row), mode: InsertMode.insertOrReplace);
+      }
+      final programmeIds = {for (final r in _list(json, 'programmes')) r['id']};
+      for (final row in _list(json, 'programmeTracks')) {
+        if (!programmeIds.contains(row['programmeId'])) continue;
+        await db
+            .into(db.programmeTracks)
+            .insert(
+              ProgrammeTrack.fromJson(row),
+              mode: InsertMode.insertOrReplace,
+            );
+      }
+      for (final row in _list(json, 'programmeItems')) {
+        if (!programmeIds.contains(row['programmeId'])) continue;
+        await db
+            .into(db.programmeItems)
+            .insert(
+              ProgrammeItem.fromJson(row),
+              mode: InsertMode.insertOrReplace,
+            );
+      }
+      for (final row in _list(json, 'itemAttempts')) {
+        await db
+            .into(db.itemAttempts)
+            .insert(
+              ItemAttempt.fromJson(row),
+              mode: InsertMode.insertOrReplace,
+            );
+      }
+      for (final row in _list(json, 'shababProgress')) {
+        await db
+            .into(db.shababProgress)
+            .insert(
+              ShababProgressData.fromJson(row),
               mode: InsertMode.insertOrReplace,
             );
       }
@@ -224,12 +313,25 @@ class BackupService {
     final fileName = await buildBackupFileName();
     final result = await SharePlus.instance.share(
       ShareParams(
-        files: [XFile.fromData(bytes, name: fileName, mimeType: 'application/json')],
+        files: [
+          XFile.fromData(bytes, name: fileName, mimeType: 'application/json'),
+        ],
         fileNameOverrides: [fileName],
       ),
     );
-    return result.status != ShareResultStatus.dismissed;
+    final shared = result.status != ShareResultStatus.dismissed;
+    if (shared) {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(
+        lastExportPrefKey,
+        DateTime.now().toIso8601String(),
+      );
+    }
+    return shared;
   }
+
+  /// When the user last shared a backup file out of the app.
+  static const lastExportPrefKey = 'last_backup_export_at';
 
   /// Opens the file picker for a `.daily.json` backup and restores it.
   /// Returns false if the user cancelled the picker.
@@ -238,13 +340,40 @@ class BackupService {
       type: FileType.custom,
       allowedExtensions: ['json'],
     );
-    final file = result?.files.singleOrNull;
+    // file_picker 12 stable returns the picked files (empty if cancelled).
+    final file = result.isEmpty ? null : result.first;
     if (file == null) return false;
 
     final bytes = await file.readAsBytes();
-    final json = jsonDecode(utf8.decode(bytes)) as Map<String, dynamic>;
-    await restoreFromJson(json);
+    await restoreFromJson(parseBackupBytes(bytes));
     return true;
+  }
+
+  /// Largest backup accepted. Real ones are a few hundred KB.
+  static const maxBackupBytes = 20 * 1024 * 1024;
+
+  /// Turns a picked file into a backup map, or throws a
+  /// [BackupSchemaException] with a plain reason. Nothing is touched
+  /// until the file has passed these checks.
+  static Map<String, dynamic> parseBackupBytes(List<int> bytes) {
+    if (bytes.isEmpty) {
+      throw BackupSchemaException('The file is empty.');
+    }
+    if (bytes.length > maxBackupBytes) {
+      throw BackupSchemaException('The file is too big to be a Wird backup.');
+    }
+    final Object? decoded;
+    try {
+      decoded = jsonDecode(utf8.decode(bytes));
+    } catch (_) {
+      throw BackupSchemaException(
+        'This file is not a Wird backup (it could not be read).',
+      );
+    }
+    if (decoded is! Map<String, dynamic> || decoded['schemaVersion'] is! int) {
+      throw BackupSchemaException('This file is not a Wird backup.');
+    }
+    return decoded;
   }
 
   // ---- Automated monthly local backups (Item 1.27b) ----
@@ -270,18 +399,18 @@ class BackupService {
     if (!await dir.exists()) await dir.create(recursive: true);
 
     final json = await buildBackupJson();
-    final bytes =
-        utf8.encode(const JsonEncoder.withIndent('  ').convert(json));
+    final bytes = utf8.encode(const JsonEncoder.withIndent('  ').convert(json));
     final file = File('${dir.path}/${await buildBackupFileName()}');
     await file.writeAsBytes(bytes);
 
     // Rotate: keep the newest [_keepBackups] by filename (dates sort
     // lexically), delete the rest.
-    final backups = (await dir.list().toList())
-        .whereType<File>()
-        .where((f) => f.path.endsWith('.json'))
-        .toList()
-      ..sort((a, b) => b.path.compareTo(a.path));
+    final backups =
+        (await dir.list().toList())
+            .whereType<File>()
+            .where((f) => f.path.endsWith('.json'))
+            .toList()
+          ..sort((a, b) => b.path.compareTo(a.path));
     for (final old in backups.skip(_keepBackups)) {
       try {
         await old.delete();

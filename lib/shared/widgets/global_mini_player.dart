@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:wird/l10n/gen/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:just_audio/just_audio.dart' show PlayerState, ProcessingState;
 
@@ -8,6 +9,7 @@ import '../../core/audio/ayah_audio_service.dart' show AyahPlayback;
 import '../../core/theme/app_theme.dart';
 import '../../features/session/now_playing_provider.dart';
 import '../../features/session/session_audio_providers.dart';
+import '../ui/app_icon.dart';
 
 /// The renders' docked mini-player (M23.2 design spec): an emerald panel
 /// with a centered track-title pill, gold circular play/pause + skip, and
@@ -37,7 +39,8 @@ class _GlobalMiniPlayerState extends ConsumerState<GlobalMiniPlayer> {
     _durSub?.cancel();
     _subscribedTo = playback;
     _stateSub = playback.playerStateStream.listen((s) {
-      final playing = s.playing && s.processingState != ProcessingState.completed;
+      final playing =
+          s.playing && s.processingState != ProcessingState.completed;
       if (mounted && playing != _playing) setState(() => _playing = playing);
     });
     _posSub = playback.positionStream.listen((p) {
@@ -67,7 +70,9 @@ class _GlobalMiniPlayerState extends ConsumerState<GlobalMiniPlayer> {
     final glass = Theme.of(context).extension<GlassTheme>() ?? GlassTheme.light;
     final gold = glass.chromeForeground;
     final totalMs = _dur.inMilliseconds;
-    final progress = totalMs == 0 ? 0.0 : (_pos.inMilliseconds / totalMs).clamp(0.0, 1.0);
+    final progress = totalMs == 0
+        ? 0.0
+        : (_pos.inMilliseconds / totalMs).clamp(0.0, 1.0);
 
     return Material(
       color: glass.chromeColor,
@@ -83,13 +88,17 @@ class _GlobalMiniPlayerState extends ConsumerState<GlobalMiniPlayer> {
                 children: [
                   if (meta.onPrev != null)
                     IconButton(
-                      icon: const Icon(Icons.skip_previous_rounded),
+                      tooltip: AppLocalizations.of(context).commonPrevious,
+                      icon: const AppIcon(WirdSymbol.skipBack),
                       color: gold,
                       onPressed: meta.onPrev,
                     ),
                   Expanded(
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 6,
+                      ),
                       decoration: BoxDecoration(
                         color: Colors.black.withValues(alpha: 0.18),
                         borderRadius: BorderRadius.circular(20),
@@ -98,18 +107,30 @@ class _GlobalMiniPlayerState extends ConsumerState<GlobalMiniPlayer> {
                         meta.title,
                         textAlign: TextAlign.center,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(color: gold, fontWeight: FontWeight.w600),
+                        style: TextStyle(
+                          color: gold,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
                   ),
                   IconButton.filled(
-                    icon: Icon(_playing ? Icons.pause_rounded : Icons.play_arrow_rounded),
-                    style: IconButton.styleFrom(backgroundColor: gold, foregroundColor: Colors.black),
-                    onPressed: () => _playing ? playback.pause() : playback.resume(),
+                    tooltip: _playing
+                        ? AppLocalizations.of(context).commonPause
+                        : AppLocalizations.of(context).commonPlay,
+                    icon: AppIcon(_playing ? WirdSymbol.pause : WirdSymbol.play,
+                    ),
+                    style: IconButton.styleFrom(
+                      backgroundColor: gold,
+                      foregroundColor: Colors.black,
+                    ),
+                    onPressed: () =>
+                        _playing ? playback.pause() : playback.resume(),
                   ),
                   if (meta.onNext != null)
                     IconButton(
-                      icon: const Icon(Icons.skip_next_rounded),
+                      tooltip: AppLocalizations.of(context).commonNext,
+                      icon: const AppIcon(WirdSymbol.skipForward),
                       color: gold,
                       onPressed: meta.onNext,
                     ),

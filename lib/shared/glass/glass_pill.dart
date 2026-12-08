@@ -45,12 +45,11 @@ class _GlassPillState extends State<GlassPill> {
     final enableBlur = widget.enableBlur;
     final theme = Theme.of(context);
     final glass = theme.extension<GlassTheme>() ?? GlassTheme.light;
-    final fill = selected
-        ? theme.colorScheme.secondaryContainer.withValues(alpha: 0.55)
-        : glass.fillColor;
-    final border = selected
-        ? theme.colorScheme.secondary
-        : glass.borderColor;
+    final fill =
+        selected ? theme.colorScheme.primaryContainer : glass.fillColor;
+    final border = selected ? theme.colorScheme.primary : glass.borderColor;
+    const radius = BorderRadius.all(Radius.circular(WirdRadius.control));
+    const shape = RoundedRectangleBorder(borderRadius: radius);
 
     Widget content = ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 48),
@@ -60,7 +59,7 @@ class _GlassPillState extends State<GlassPill> {
         decoration: BoxDecoration(
           color: fill,
           shape: BoxShape.rectangle,
-          borderRadius: BorderRadius.circular(999),
+          borderRadius: radius,
           border: Border.all(color: border, width: glass.borderWidth),
         ),
         child: child,
@@ -78,7 +77,7 @@ class _GlassPillState extends State<GlassPill> {
     }
 
     final clipped = ClipRRect(
-      borderRadius: BorderRadius.circular(999),
+      borderRadius: radius,
       child: content,
     );
 
@@ -91,9 +90,9 @@ class _GlassPillState extends State<GlassPill> {
       curve: Curves.easeOut,
       child: Material(
         color: Colors.transparent,
-        shape: const StadiumBorder(),
+        shape: shape,
         child: InkWell(
-          customBorder: const StadiumBorder(),
+          customBorder: shape,
           onTap: onTap,
           onTapDown: (_) => _setPressed(true),
           onTapUp: (_) => _setPressed(false),

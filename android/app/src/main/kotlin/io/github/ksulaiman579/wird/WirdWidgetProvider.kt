@@ -20,6 +20,7 @@ class WirdWidgetProvider : HomeWidgetProvider() {
                 setTextViewText(R.id.widget_title, widgetData.getString("title", "Wird"))
                 setTextViewText(R.id.widget_detail, widgetData.getString("detail", ""))
                 setTextViewText(R.id.widget_streak, widgetData.getString("streak", ""))
+                setProgressBar(R.id.widget_progress, 100, widgetData.getInt("progress", 0), false)
                 setOnClickPendingIntent(
                     R.id.widget_root,
                     HomeWidgetLaunchIntent.getActivity(context, MainActivity::class.java),

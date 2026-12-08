@@ -1,38 +1,33 @@
 import 'package:flutter/material.dart';
+import 'ios_install_hint.dart';
+import 'backup_reminder_card.dart';
 import 'package:wird/l10n/gen/app_localizations.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:drift/drift.dart' show Value;
 
+import '../../shared/widgets/app_shell.dart' show TabScroll;
+import '../achievements/achievement_providers.dart';
 import '../../core/platform/home_widget_sync.dart';
 import '../khatmah/khatmah_screen.dart' show KhatmahTodayCard;
 import '../../core/l10n/dates.dart';
+import '../../core/theme/app_theme.dart';
 import '../../core/db/database.dart';
 
-import '../../core/gamification/achievements.dart';
 import '../../core/gamification/streak_row.dart';
 import '../../core/gamification/streak_service.dart' show liveStreak;
 import '../../core/i18n/bidi.dart';
 import '../../shared/glass/glass.dart';
 import '../../shared/ui/ui.dart';
 import '../../shared/widgets/wird_home_header.dart';
-import '../achievements/achievement_providers.dart';
 import '../quran_browser/quran_providers.dart';
 import '../quran_reader/reader_prefs.dart';
 import '../quran_reader/reading_streak.dart';
 import '../update/update_ui.dart';
+import '../../core/learning/day_advice.dart';
 import 'today_providers.dart';
-
-/// `AchievementRule.id` → human title, e.g. `'streak_7'` → `'7-Day Streak'`
-/// (M23.3's Recent Activity card). Falls back to the raw id if a rule was
-/// ever renamed/removed after being unlocked.
-String _achievementTitle(String id) {
-  for (final rule in buildAchievementRules()) {
-    if (rule.id == id) return rule.title;
-  }
-  return id;
-}
+import '../../shared/ui/wird_art.dart';
 
 class TodayScreen extends ConsumerWidget {
   const TodayScreen({super.key});
@@ -42,10 +37,10 @@ class TodayScreen extends ConsumerWidget {
     // Ensures today's daily_sessions row exists; result isn't used directly.
     ref.watch(ensureDailySessionProvider);
 
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
     final profileAsync = ref.watch(userProfileStreamProvider);
     final breakdownAsync = ref.watch(todayBreakdownProvider);
-    final readerPrefs = ref.watch(readerPrefsProvider).value;
-    final hasReadBefore = readerPrefs?.hasReadBefore ?? false;
 
     // 'Friend' was the old English placeholder for "no name given".
     final rawName = profileAsync.value?.name ?? '';
@@ -53,96 +48,69 @@ class TodayScreen extends ConsumerWidget {
 
     return GlassScaffold(
       appBar: const WirdHomeHeader(),
-      body: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Page title per the "My Progress" render (M23.3) — the
-            // per-name greeting moves under it as a smaller subtitle
-            // rather than being the headline itself.
-            Text(
-              AppLocalizations.of(context).todayMyProgress,
-              style: Theme.of(context).textTheme.headlineSmall,
-            ),
-            const SizedBox(height: 4),
-            // Tap to set or change the name (no longer asked at setup).
-            InkWell(
-              borderRadius: BorderRadius.circular(8),
-              onTap: () => _editName(context, ref, name),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 4),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Flexible(
-                      child: Text(
-                        name.isEmpty
-                            ? AppLocalizations.of(context).todayGreeting
-                            : AppLocalizations.of(context)
-                                .todayGreetingNamed(name),
-                        style: Theme.of(context).textTheme.bodyMedium,
-                      ),
-                    ),
-                    const SizedBox(width: 6),
-                    Icon(Icons.edit_outlined,
-                        size: 14,
-                        semanticLabel: AppLocalizations.of(context).obName,
-                        color: Theme.of(context).colorScheme.outline),
-                  ],
-                ),
+      contentPadding: EdgeInsets.zero,
+      scrollUnderBars: true,
+      body: ListView(
+        controller: TabScroll.of(context, 0),
+        padding: EdgeInsets.fromLTRB(
+          WirdSpace.lg,
+          WirdSpace.sm,
+          WirdSpace.lg,
+          WirdSpace.xl + GlassScaffold.bottomBarInset(context),
+        ),
+        children: [
+          // Greeting — tap to set or change the name.
+          InkWell(
+            borderRadius: BorderRadius.circular(WirdRadius.control),
+            onTap: () => _editName(context, ref, name),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: WirdSpace.xs),
+              child: Text(
+                name.isEmpty ? l.todayGreeting : l.todayGreetingNamed(name),
+                style: theme.textTheme.headlineSmall,
               ),
             ),
-            const _HijriLine(),
-            const SizedBox(height: 16),
-            const UpdateBanner(),
-            const KhatmahTodayCard(),
-            breakdownAsync.when(
-              loading: () => const Center(child: CircularProgressIndicator()),
-              error: (e, st) => Text(AppLocalizations.of(context).commonFailedToLoad('$e')),
-              data: (breakdown) => Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (breakdown.easeBackActive) const _WelcomeBackBanner(),
-                  if (breakdown.easeBackActive) const SizedBox(height: 12),
-                  _TodayHeroCard(breakdown: breakdown),
-                ],
-              ),
+          ),
+          const _HijriLine(),
+          const SizedBox(height: WirdSpace.lg),
+          const IosInstallHint(),
+          const UpdateBanner(),
+          breakdownAsync.when(
+            loading: () => const Padding(
+              padding: EdgeInsets.all(WirdSpace.xl),
+              child: Center(child: CircularProgressIndicator()),
             ),
-            if (hasReadBefore) ...[
-              const SizedBox(height: 24),
-              _SectionLabel(AppLocalizations.of(context).todaySectionContinue),
-              const _ContinueReadingCard(),
-            ],
-            const SizedBox(height: 24),
-            _SectionLabel(AppLocalizations.of(context).todaySectionRecent),
-            const _RecentActivityCard(),
-            const SizedBox(height: 24),
-            _SectionLabel(AppLocalizations.of(context).todaySectionStreak),
-            const Row(
+            error: (e, st) => Text(l.commonFailedToLoad('$e')),
+            data: (breakdown) => Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Expanded(child: _StreakCard()),
-                SizedBox(width: 12),
-                Expanded(child: _ReadingStreakCard()),
+                if (breakdown.easeBackActive) ...[
+                  const _WelcomeBackBanner(),
+                  const SizedBox(height: WirdSpace.md),
+                ],
+                const _CompletionCard(),
+                _PlanPanel(breakdown: breakdown),
+                const _AdviceLine(),
               ],
             ),
-            const SizedBox(height: 24),
-            _SectionLabel(AppLocalizations.of(context).todaySectionRemembrance),
-            const _AdhkarTiles(),
-            const SizedBox(height: 24),
-            _SectionLabel(AppLocalizations.of(context).todaySectionTools),
-            const _ToolsRow(),
-            const SizedBox(height: 24),
-            const _AlManhajTeaserCard(),
-            const SizedBox(height: 16),
-          ],
-        ),
+          ),
+          const SizedBox(height: WirdSpace.lg),
+          const KhatmahTodayCard(),
+          const BackupReminderCard(),
+          // Always one reading row: start, or continue where you left off.
+          const _ContinueReadingCard(),
+          const SizedBox(height: WirdSpace.md),
+          _SectionLabel(l.todaySectionRemembrance),
+          const _AdhkarTiles(),
+          const SizedBox(height: WirdSpace.xl),
+          const _StreakStrip(),
+        ],
       ),
     );
   }
 }
 
-/// A small gold uppercase eyebrow that heads each Today section — the
-/// "structure is information" device from the design pass (M22.1).
+/// Small section heading.
 class _SectionLabel extends StatelessWidget {
   const _SectionLabel(this.text);
   final String text;
@@ -150,35 +118,31 @@ class _SectionLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsetsDirectional.only(start: 4, bottom: 8),
-      child: Text(
-        // Sentence case as written (Item D2) — the previous ALL-CAPS wide
-        // tracking read un-iOS and looked wrong under RTL. Kept gold as the
-        // brand eyebrow device, just de-shouted.
-        text,
-        style: Theme.of(context).textTheme.labelMedium?.copyWith(
-          color: const Color(0xFFB8891F), // deeper gold, AA on cream
-          fontWeight: FontWeight.w700,
-          letterSpacing: 0.3,
-        ),
+      padding: const EdgeInsetsDirectional.only(
+        start: WirdSpace.xs,
+        bottom: WirdSpace.sm,
+        top: WirdSpace.sm,
       ),
+      child: Text(text, style: Theme.of(context).textTheme.titleSmall),
     );
   }
 }
 
-/// The Today "hero": a gold progress ring for today's portion (the
-/// signature element from the reference renders), the streak, and the
-/// Start Session CTA — the one bold moment on the screen.
-class _TodayHeroCard extends ConsumerWidget {
-  const _TodayHeroCard({required this.breakdown});
+/// Today's plan — the one bold block on the screen: how much is due, how
+/// long it takes, the Sabaq / Sabqi / Manzil split, and a single Start.
+class _PlanPanel extends ConsumerWidget {
+  const _PlanPanel({required this.breakdown});
 
   final TodayBreakdown breakdown;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final glass = theme.extension<GlassTheme>() ?? GlassTheme.light;
+    final on = glass.chromeForeground;
+    final onSoft = on.withValues(alpha: 0.78);
     final streak = liveStreakOf(ref.watch(streakStateStreamProvider).value);
-    final goal =
-        ref.watch(weeklyGoalProvider).value ?? WeeklyGoalProgress.empty;
 
     // Today's completion: done vs the day's planned total. Sessions row is
     // the source of truth (planned is fixed at day start, done increments).
@@ -191,108 +155,216 @@ class _TodayHeroCard extends ConsumerWidget {
     final done = (row?.newItemsDone ?? 0) + (row?.reviewsDone ?? 0);
     final ratio = planned == 0 ? 1.0 : (done / planned).clamp(0.0, 1.0);
     final allDone = breakdown.totalCount == 0;
+    // Goal met but the planner already offers the next portion: say it's
+    // done, and make further study an optional extra.
+    final goalMet = planned > 0 && done >= planned;
 
     // Keep the home-screen widget in step with this card (Android only).
-    final l = AppLocalizations.of(context);
-    WidgetsBinding.instance.addPostFrameCallback((_) => HomeWidgetSync.update(
-          title: allDone ? l.todayGoalDone : l.todayGoalProgress(done, planned),
-          detail: l.todayBreakdown(
-            breakdown.sabaqCount,
-            breakdown.sabqiCount + breakdown.manzilCount,
-            breakdown.estimatedMinutes,
-          ),
-          streak: streak > 0 ? '🔥 $streak' : '',
-        ));
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => HomeWidgetSync.update(
+        title: allDone ? l.todayGoalDone : l.todayGoalProgress(done, planned),
+        detail: l.todayBreakdown(
+          breakdown.sabaqCount,
+          breakdown.sabqiCount + breakdown.manzilCount,
+          breakdown.estimatedMinutes,
+        ),
+        streak: streak > 0 ? '🔥 $streak' : '',
+        progress: (ratio * 100).round(),
+      ),
+    );
 
-    return GlassCard(
-      enableBlur: false,
-      child: Column(
-        children: [
-          Row(
-            children: [
-              GlassProgressRing(
-                progress: ratio,
-                size: 96,
-                strokeWidth: 10,
-                center: Text(
-                  '$done/$planned',
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-              ),
-              const SizedBox(width: 20),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      allDone
-                          ? AppLocalizations.of(context).todayGoalDone
-                          : AppLocalizations.of(context)
-                              .todayGoalProgress(done, planned),
-                      style: Theme.of(context).textTheme.titleLarge,
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      Bidi.isolateNumbers(
-                        AppLocalizations.of(context).todayBreakdown(
-                          breakdown.sabaqCount,
-                          breakdown.sabqiCount + breakdown.manzilCount,
-                          breakdown.estimatedMinutes,
-                        ),
-                      ),
-                      style: Theme.of(context).textTheme.bodyMedium,
-                    ),
-                    const SizedBox(height: 8),
-                    Row(
-                      children: [
-                        const Icon(
-                          Icons.local_fire_department_rounded,
-                          color: Color(0xFFB8650A),
-                          size: 20,
-                        ),
-                        const SizedBox(width: 4),
-                        Flexible(
-                          child: Text(
-                            Bidi.isolateNumbers(
-                              AppLocalizations.of(context).todayStreakWeek(
-                                streak,
-                                goal.completed,
-                                goal.goal,
-                              ),
-                            ),
-                            style: Theme.of(context).textTheme.bodySmall,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
+    final pct = (ratio * 100).round();
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(WirdRadius.sheet),
+      child: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: AlignmentDirectional.topStart,
+            end: AlignmentDirectional.bottomEnd,
+            colors: [
+              Color.lerp(glass.chromeColor, Colors.white, 0.06)!,
+              glass.chromeColor,
+              Color.lerp(glass.chromeColor, Colors.black, 0.18)!,
             ],
           ),
-          const SizedBox(height: 16),
-          _BreakdownRow(
-            label: AppLocalizations.of(context).todaySabaq,
-            count: breakdown.sabaqCount,
-          ),
-          _BreakdownRow(
-            label: AppLocalizations.of(context).todaySabqi,
-            count: breakdown.sabqiCount,
-          ),
-          _BreakdownRow(
-            label: AppLocalizations.of(context).todayManzil,
-            count: breakdown.manzilCount,
-          ),
-          const SizedBox(height: 16),
-          SizedBox(
-            width: double.infinity,
-            child: FilledButton(
-              onPressed: allDone ? null : () => context.push('/session'),
-              child: Text(allDone ? AppLocalizations.of(context).todayAllDone : AppLocalizations.of(context).todayStartSession),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // Painted mosque-arch scene fading into the card colour.
+            SizedBox(
+              height: 112,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Image.asset(
+                    HeroScene.today.path,
+                    fit: BoxFit.cover,
+                    alignment: const Alignment(0, 0.35),
+                    excludeFromSemantics: true,
+                    cacheWidth: 1080,
+                  ),
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        stops: const [0.45, 1],
+                        colors: [
+                          glass.chromeColor.withValues(alpha: 0),
+                          Color.lerp(glass.chromeColor, Colors.white, 0.03)!,
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              (allDone || goalMet)
+                                  ? l.todayGoalDone
+                                  : l.todayGoalProgress(done, planned),
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                color: on,
+                              ),
+                            ),
+                            const SizedBox(height: WirdSpace.sm),
+                            Text(
+                              Bidi.isolateNumbers(
+                                l.todayBreakdown(
+                                  breakdown.sabaqCount,
+                                  breakdown.sabqiCount + breakdown.manzilCount,
+                                  breakdown.estimatedMinutes,
+                                ),
+                              ),
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                color: onSoft,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: WirdSpace.md),
+                      // Live progress ring (real numbers, not artwork).
+                      Semantics(
+                        label: '$pct%',
+                        excludeSemantics: true,
+                        child: SizedBox.square(
+                          dimension: 68,
+                          child: Stack(
+                            alignment: Alignment.center,
+                            children: [
+                              SizedBox.expand(
+                                child: TweenAnimationBuilder<double>(
+                                  tween: Tween(begin: 0, end: ratio),
+                                  duration: const Duration(milliseconds: 700),
+                                  curve: Curves.easeOutCubic,
+                                  builder: (_, v, _) =>
+                                      CircularProgressIndicator(
+                                        value: v,
+                                        strokeWidth: 6,
+                                        strokeCap: StrokeCap.round,
+                                        color: glass.accent,
+                                        backgroundColor: on.withValues(
+                                          alpha: 0.16,
+                                        ),
+                                      ),
+                                ),
+                              ),
+                              (allDone || goalMet)
+                                  ? AppIcon(
+                                      WirdSymbol.check,
+                                      size: 26,
+                                      color: glass.accent,
+                                    )
+                                  : Text(
+                                      Bidi.isolateNumbers('$pct%'),
+                                      style: theme.textTheme.titleSmall
+                                          ?.copyWith(color: on),
+                                    ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: WirdSpace.lg),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _Track(
+                        label: l.todaySabaq,
+                        count: breakdown.sabaqCount,
+                        color: on,
+                        art: 'today/track_sabaq',
+                      ),
+                      _Track(
+                        label: l.todaySabqi,
+                        count: breakdown.sabqiCount,
+                        color: on,
+                        art: 'today/track_sabqi',
+                      ),
+                      _Track(
+                        label: l.todayManzil,
+                        count: breakdown.manzilCount,
+                        color: on,
+                        art: 'today/track_manzil',
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 20),
+                  SizedBox(
+                    width: double.infinity,
+                    child: goalMet && !allDone
+                        ? OutlinedButton.icon(
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: on,
+                              side: BorderSide(
+                                color: on.withValues(alpha: 0.5),
+                              ),
+                            ),
+                            onPressed: () => context.push('/session'),
+                            icon: AppIcon(WirdSymbol.plus, size: 18, color: on),
+                            label: Text(l.todayDoMore),
+                          )
+                        : FilledButton.icon(
+                            style: FilledButton.styleFrom(
+                              backgroundColor: on,
+                              foregroundColor: glass.chromeColor,
+                              disabledBackgroundColor: on.withValues(
+                                alpha: 0.2,
+                              ),
+                              disabledForegroundColor: onSoft,
+                            ),
+                            onPressed: allDone
+                                ? null
+                                : () => context.push('/session'),
+                            icon: AppIcon(
+                              allDone ? WirdSymbol.check : WirdSymbol.play,
+                              size: 18,
+                            ),
+                            label: Text(
+                              allDone ? l.todayAllDone : l.todayStartSession,
+                            ),
+                          ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -305,18 +377,65 @@ class _TodayHeroCard extends ConsumerWidget {
   }
 }
 
+/// One of the three revision tracks in the plan panel.
+class _Track extends StatelessWidget {
+  const _Track({
+    required this.label,
+    required this.count,
+    required this.color,
+    this.art,
+  });
+
+  final String? art;
+  final String label;
+  final int count;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    return Expanded(
+      child: Semantics(
+        label: '$label: $count',
+        excludeSemantics: true,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (art != null) ...[
+              WirdArt(art!, size: 30),
+              const SizedBox(height: 6),
+            ],
+            Text('$count', style: t.headlineSmall?.copyWith(color: color)),
+            const SizedBox(height: 2),
+            Text(
+              label,
+              style: t.labelSmall?.copyWith(
+                color: color.withValues(alpha: 0.78),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class _WelcomeBackBanner extends StatelessWidget {
   const _WelcomeBackBanner();
 
   @override
   Widget build(BuildContext context) {
-    return GlassCard(
-      enableBlur: false,
-      padding: const EdgeInsets.all(12),
+    final scheme = Theme.of(context).colorScheme;
+    return Container(
+      padding: const EdgeInsets.all(WirdSpace.md),
+      decoration: BoxDecoration(
+        color: scheme.primaryContainer,
+        borderRadius: BorderRadius.circular(WirdRadius.card),
+      ),
       child: Row(
         children: [
-          const Icon(Icons.favorite_outline_rounded),
-          const SizedBox(width: 8),
+          const AppIcon(WirdSymbol.leaf, size: 20),
+          const SizedBox(width: WirdSpace.sm),
           Expanded(child: Text(AppLocalizations.of(context).todayWelcomeBack)),
         ],
       ),
@@ -324,98 +443,51 @@ class _WelcomeBackBanner extends StatelessWidget {
   }
 }
 
-class _BreakdownRow extends StatelessWidget {
-  const _BreakdownRow({required this.label, required this.count});
+/// A plain tappable row: icon, title, optional subtitle, chevron.
+class _NavRow extends StatelessWidget {
+  const _NavRow({
+    required this.symbol,
+    required this.title,
+    this.subtitle,
+    required this.onTap,
+  });
 
-  final String label;
-  final int count;
+  final WirdSymbol symbol;
+  final String title;
+  final String? subtitle;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 2),
+    final theme = Theme.of(context);
+    return GlassCard(
+      enableBlur: false,
+      padding: const EdgeInsets.symmetric(
+        horizontal: WirdSpace.lg,
+        vertical: WirdSpace.md,
+      ),
+      onTap: onTap,
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Expanded(child: Text(label)),
-          Text('$count'),
+          AppIcon(symbol, size: 22),
+          const SizedBox(width: WirdSpace.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: theme.textTheme.titleSmall),
+                if (subtitle != null)
+                  Text(subtitle!, style: theme.textTheme.bodySmall),
+              ],
+            ),
+          ),
+          AppIcon(
+            WirdSymbol.chevronRight,
+            size: 18,
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
         ],
       ),
-    );
-  }
-}
-
-/// Quick access to the M15 interactive tools (Qibla/Zakah/Tasbih) — the
-/// plan's accepted nav-rework recommendation is to surface these as a
-/// prominent section on Today/More rather than give them their own
-/// bottom-nav slots (M16.2).
-class _ToolsRow extends StatelessWidget {
-  const _ToolsRow();
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Expanded(
-          child: GlassPill(
-            enableBlur: false,
-            onTap: () => context.push('/qibla'),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Icon(Icons.explore_outlined, size: 18),
-                const SizedBox(width: 8),
-                Flexible(
-                  child: Text(
-                    AppLocalizations.of(context).qiblaTitle,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: GlassPill(
-            enableBlur: false,
-            onTap: () => context.push('/zakah'),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Icon(Icons.calculate_outlined, size: 18),
-                const SizedBox(width: 8),
-                Flexible(
-                  child: Text(
-                    AppLocalizations.of(context).zakahShort,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: GlassPill(
-            enableBlur: false,
-            onTap: () => context.push('/tasbih'),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Icon(Icons.fingerprint_rounded, size: 18),
-                const SizedBox(width: 8),
-                Flexible(
-                  child: Text(
-                    AppLocalizations.of(context).tasbihTitle,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ],
     );
   }
 }
@@ -425,48 +497,86 @@ class _AdhkarTiles extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final t = Theme.of(context).textTheme;
+    Widget tile(HeroScene scene, String title, String route) => Expanded(
+      child: Semantics(
+        button: true,
+        label: title,
+        excludeSemantics: true,
+        child: HeroBanner(
+          scene: scene,
+          minHeight: 132,
+          radius: WirdRadius.card,
+          onTap: () => context.push(route),
+          child: SizedBox(
+            height: 100,
+            child: Align(
+              alignment: AlignmentDirectional.bottomStart,
+              child: Text(
+                title,
+                style: t.titleSmall?.copyWith(color: Colors.white),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
     return Row(
       children: [
-        Expanded(
-          child: GlassPill(
-            enableBlur: false,
-            onTap: () => context.push('/adhkar/morning'),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Icon(Icons.wb_sunny_outlined, size: 18),
-                const SizedBox(width: 8),
-                Flexible(
-                  child: Text(
-                    AppLocalizations.of(context).exploreMorningAdhkarTitle,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: GlassPill(
-            enableBlur: false,
-            onTap: () => context.push('/adhkar/evening'),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Icon(Icons.nights_stay_outlined, size: 18),
-                const SizedBox(width: 8),
-                Flexible(
-                  child: Text(
-                    AppLocalizations.of(context).exploreEveningAdhkarTitle,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
+        tile(HeroScene.morning, l.exploreMorningAdhkarTitle, '/adhkar/morning'),
+        const SizedBox(width: WirdSpace.sm),
+        tile(HeroScene.evening, l.exploreEveningAdhkarTitle, '/adhkar/evening'),
       ],
+    );
+  }
+}
+
+/// Both streaks on one quiet card — secondary to the plan itself.
+class _StreakStrip extends ConsumerWidget {
+  const _StreakStrip();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final memo = liveStreakOf(ref.watch(streakStateStreamProvider).value);
+    final reading = ref.watch(readingStreakProvider).value;
+    final read = reading == null ? 0 : liveStreak(reading, DateTime.now());
+    Widget item(WirdSymbol s, String label, int n) => Expanded(
+      child: Semantics(
+        label: '$label: ${l.todayStreakDays(n)}',
+        excludeSemantics: true,
+        child: Row(
+          children: [
+            AppIcon(s, size: 20),
+            const SizedBox(width: WirdSpace.sm),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    Bidi.isolateNumbers(l.todayStreakDays(n)),
+                    style: theme.textTheme.titleSmall,
+                  ),
+                  Text(label, style: theme.textTheme.bodySmall),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+    return GlassCard(
+      enableBlur: false,
+      onTap: () => context.push('/progress'),
+      child: Row(
+        children: [
+          item(WirdSymbol.flame, l.todayCurrentStreak, memo),
+          const SizedBox(width: WirdSpace.md),
+          item(WirdSymbol.quran, l.todayReadingStreak, read),
+        ],
+      ),
     );
   }
 }
@@ -479,235 +589,30 @@ class _ContinueReadingCard extends ConsumerWidget {
     final prefsAsync = ref.watch(readerPrefsProvider);
     final metaAsync = ref.watch(quranMetaProvider);
 
-    final surah = prefsAsync.value?.lastSurah ?? 1;
+    final hasReadBefore = prefsAsync.value?.hasReadBefore ?? false;
+    final surah = hasReadBefore ? (prefsAsync.value?.lastSurah ?? 1) : 1;
+    final l = AppLocalizations.of(context);
     final surahName = metaAsync.maybeWhen(
       data: (meta) =>
           meta.surahs.firstWhere((s) => s.number == surah).nameTransliterated,
       orElse: () => 'Surah $surah',
     );
 
-    return GlassCard(
-      enableBlur: false,
-      child: Row(
-        children: [
-          const Icon(Icons.menu_book_outlined),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(AppLocalizations.of(context).todayContinueReading),
-                Text(surahName, style: Theme.of(context).textTheme.bodySmall),
-              ],
-            ),
-          ),
-          const SizedBox(width: 12),
-          GoldPillButton(
-            label: AppLocalizations.of(context).readingResume,
-            onPressed: () => context.push('/read?surah=$surah'),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// "Recent Activity" (M23.3 design spec): today's session progress plus
-/// the most recently unlocked achievement, if any — a couple of concrete,
-/// real check-off items rather than a generic feed.
-class _RecentActivityCard extends ConsumerWidget {
-  const _RecentActivityCard();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final breakdownAsync = ref.watch(todayBreakdownProvider);
-    final achievementsAsync = ref.watch(achievementsStreamProvider);
-
-    final latestAchievement = achievementsAsync.maybeWhen(
-      data: (list) => list.isEmpty
-          ? null
-          : (list.toList()
-                  ..sort((a, b) => b.unlockedAt.compareTo(a.unlockedAt)))
-                .first,
-      orElse: () => null,
-    );
-
-    final sessionDone = breakdownAsync.maybeWhen(
-      data: (b) => b.totalCount == 0,
-      orElse: () => false,
-    );
-
-    return GlassCard(
-      enableBlur: false,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _ActivityRow(
-            label: sessionDone
-                ? AppLocalizations.of(context).todaySessionCompleted
-                : AppLocalizations.of(context).todaySessionInProgress,
-            done: sessionDone,
-          ),
-          if (latestAchievement != null) ...[
-            const SizedBox(height: 8),
-            _ActivityRow(
-              label: AppLocalizations.of(context).todayUnlocked(
-                _achievementTitle(latestAchievement.achievementId),
-              ),
-              done: true,
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-class _ActivityRow extends StatelessWidget {
-  const _ActivityRow({required this.label, required this.done});
-
-  final String label;
-  final bool done;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Row(
-      children: [
-        Expanded(child: Text(label)),
-        Icon(
-          done
-              ? Icons.check_circle_rounded
-              : Icons.radio_button_unchecked_rounded,
-          color: done ? theme.colorScheme.secondary : theme.colorScheme.outline,
-          size: 20,
-        ),
-      ],
-    );
-  }
-}
-
-/// Left half of the Streak/Insights 2-up row (M23.3 design spec).
-class _StreakCard extends ConsumerWidget {
-  const _StreakCard();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final streak = liveStreakOf(ref.watch(streakStateStreamProvider).value);
-    return GlassCard(
-      enableBlur: false,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            AppLocalizations.of(context).todayCurrentStreak,
-            style: Theme.of(context).textTheme.labelMedium,
-          ),
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              const Icon(
-                Icons.local_fire_department_rounded,
-                color: Color(0xFFB8650A),
-                size: 28,
-              ),
-              const SizedBox(width: 6),
-              // Shrinks rather than cuts off long words (e.g. Malayalam).
-              Flexible(
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: AlignmentDirectional.centerStart,
-                  child: Text(
-                    AppLocalizations.of(context).todayStreakDays(streak),
-                    style: Theme.of(context).textTheme.titleLarge,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Right half of the Streak row: the *normal Quran reading* streak, tracked
-/// separately from the memorization/SRS streak in `_StreakCard`. Counts days
-/// the user actually read in the Quran reader (see `readingStreakProvider`) —
-/// this replaced the old "Key Insights" 7-day bar chart per the user's
-/// request for a distinct non-lesson reading streak.
-class _ReadingStreakCard extends ConsumerWidget {
-  const _ReadingStreakCard();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final reading = ref.watch(readingStreakProvider).value;
-    final streak =
-        reading == null ? 0 : liveStreak(reading, DateTime.now());
-    return GlassCard(
-      enableBlur: false,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            AppLocalizations.of(context).todayReadingStreak,
-            style: Theme.of(context).textTheme.labelMedium,
-          ),
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              Icon(
-                Icons.menu_book_rounded,
-                color: Theme.of(context).colorScheme.secondary,
-                size: 28,
-              ),
-              const SizedBox(width: 6),
-              // Shrinks rather than cuts off long words (e.g. Malayalam).
-              Flexible(
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: AlignmentDirectional.centerStart,
-                  child: Text(
-                    AppLocalizations.of(context).todayStreakDays(streak),
-                    style: Theme.of(context).textTheme.titleLarge,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Al-Manhaj teaser card (M23.3 design spec) — a small nudge toward the
-/// off-screen-by-default tab (M23.2's swipeable nav), since it otherwise
-/// has no visible presence on Home.
-class _AlManhajTeaserCard extends StatelessWidget {
-  const _AlManhajTeaserCard();
-
-  @override
-  Widget build(BuildContext context) {
-    return GlassCard(
-      enableBlur: false,
-      onTap: () => context.push('/almanhaj'),
-      child: Row(
-        children: [
-          const Icon(Icons.school_outlined),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Text(AppLocalizations.of(context).todayAlManhajTeaser),
-          ),
-          const Icon(Icons.chevron_right_rounded),
-        ],
-      ),
+    return _NavRow(
+      symbol: WirdSymbol.read,
+      title: hasReadBefore ? l.todayContinueReading : l.readerStartReading,
+      subtitle: hasReadBefore ? surahName : l.readingBeginFatiha,
+      onTap: () => context.push('/read?surah=$surah'),
     );
   }
 }
 
 /// Small dialog to set the name shown in the Today greeting.
-Future<void> _editName(BuildContext context, WidgetRef ref, String current) async {
+Future<void> _editName(
+  BuildContext context,
+  WidgetRef ref,
+  String current,
+) async {
   final controller = TextEditingController(text: current);
   final l = AppLocalizations.of(context);
   final result = await showDialog<String>(
@@ -735,9 +640,9 @@ Future<void> _editName(BuildContext context, WidgetRef ref, String current) asyn
   controller.dispose();
   if (result == null) return;
   final db = ref.read(appDatabaseProvider);
-  await db.update(db.userProfiles).write(
-        UserProfilesCompanion(name: Value(result.trim())),
-      );
+  await db
+      .update(db.userProfiles)
+      .write(UserProfilesCompanion(name: Value(result.trim())));
 }
 
 /// Today's Hijri date (can be turned off or shifted in Settings).
@@ -750,9 +655,115 @@ class _HijriLine extends ConsumerWidget {
     if (prefs == null || !prefs.show) return const SizedBox.shrink();
     return Text(
       formatHijri(context, DateTime.now(), offsetDays: prefs.offset),
-      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-            color: Theme.of(context).colorScheme.secondary,
+      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+        color: Theme.of(context).colorScheme.onSurfaceVariant,
+      ),
+    );
+  }
+}
+
+/// One short, specific line on why today's plan is what it is.
+/// Shown once every item in the plan has been learned (brief v4 Stage 3):
+/// the plan moves to keep-up mode (reviews only) and the user can start a
+/// new plan without losing anything.
+class _CompletionCard extends ConsumerWidget {
+  const _CompletionCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final done =
+        ref.watch(achievementStatsProvider).value?.planFullyCompleted ?? false;
+    if (!done) return const SizedBox.shrink();
+    final l = AppLocalizations.of(context);
+    final t = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: WirdSpace.md),
+      child: Card(
+        child: Padding(
+          padding: const EdgeInsets.all(WirdSpace.md),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(
+                    Icons.verified_rounded,
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(child: Text(l.planDoneTitle, style: t.titleMedium)),
+                ],
+              ),
+              const SizedBox(height: 6),
+              Text(l.planDoneBody, style: t.bodyMedium),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                children: [
+                  OutlinedButton(
+                    onPressed: () => context.push('/progress'),
+                    child: Text(l.planDoneSummary),
+                  ),
+                  FilledButton(
+                    onPressed: () => context.push('/settings/edit-plan'),
+                    child: Text(l.planDoneNew),
+                  ),
+                ],
+              ),
+            ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _AdviceLine extends ConsumerWidget {
+  const _AdviceLine();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final a = ref.watch(dayAdviceProvider).value;
+    if (a == null || a.reasons.isEmpty) return const SizedBox.shrink();
+    final l = AppLocalizations.of(context);
+    // Welcome-back already has its own banner above.
+    final r = a.reasons.firstWhere(
+      (x) => x != DayReason.welcomeBack,
+      orElse: () => a.reasons.first,
+    );
+    if (r == DayReason.welcomeBack) return const SizedBox.shrink();
+    final text = switch (r) {
+      DayReason.revisionFirst => l.adviceRevisionFirst,
+      DayReason.consolidate => l.adviceConsolidate,
+      DayReason.readyForNew => l.adviceReadyForNew,
+      DayReason.targetedPractice => l.adviceTargeted,
+      DayReason.maintenance => l.adviceMaintenance,
+      DayReason.welcomeBack => l.adviceWelcomeBack,
+    };
+    final t = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.only(top: WirdSpace.sm),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(
+            Icons.lightbulb_outline_rounded,
+            size: 18,
+            color: Theme.of(context).colorScheme.primary,
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(text: '${l.adviceWhy}: ', style: t.labelMedium),
+                  TextSpan(text: text, style: t.bodySmall),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

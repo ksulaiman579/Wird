@@ -24,3 +24,17 @@ double qiblaBearing({required double latitude, required double longitude}) {
   final theta = math.atan2(y, x);
   return (_toDegrees(theta) + 360) % 360;
 }
+
+/// Magnetic heading of a phone lying flat (face up), in degrees clockwise
+/// from magnetic north, from the magnetometer's device-frame x/y (Android
+/// axes: x to the right edge, y to the top edge). Used only as a fallback
+/// when the fused rotation sensor is missing. The old formula
+/// `90 - atan2(y, x)` mirrored east and west (W2-002).
+double flatMagneticHeading(double mx, double my) {
+  final deg = _toDegrees(math.atan2(-mx, my));
+  return (deg + 360) % 360;
+}
+
+/// Angle to turn the Qibla arrow by, given the phone's true [heading].
+double qiblaArrowRotation({required double bearing, required double heading}) =>
+    ((bearing - heading) % 360 + 360) % 360;

@@ -67,7 +67,8 @@ void main() {
         lang: 'ur',
         translationPack: '{"surahs": ${_json(surahs)}}',
         hadithPacks: {
-          'tirmidhi': '{"chapters": {"41": {"title": "Knowledge", "hadith": ['
+          'tirmidhi':
+              '{"chapters": {"41": {"title": "Knowledge", "hadith": ['
               '{"number": 2654, "arabic": "مَنْ طَلَبَ الْعِلْمَ", '
               '"translation": "Whoever seeks knowledge", '
               '"tr": {"ur": "جو شخص علم حاصل کرے"}}]}}}',
@@ -83,16 +84,33 @@ void main() {
     });
 
     test('English stays searchable behind the user translation', () {
-      expect(ur.search('Ever-Living').map((h) => h.doc.route),
-          contains('/read?surah=2&ayah=255'));
+      expect(
+        ur.search('Ever-Living').map((h) => h.doc.route),
+        contains('/read?surah=2&ayah=255'),
+      );
     });
 
     test('downloaded hadith are found in Urdu, Arabic and English', () {
       for (final q in ['علم حاصل', 'طلب العلم', 'seeks knowledge']) {
-        final hit = ur.search(q, kinds: {SearchKind.hadith}).first;
+        // Nawawi 36 can also match now that its Urdu title is indexed.
+        final hit = ur
+            .search(q, kinds: {SearchKind.hadith})
+            .firstWhere((h) => h.doc.route.startsWith('/hadith/collections/'));
         expect(hit.doc.route, '/hadith/collections/tirmidhi/41', reason: q);
         expect(hit.doc.title, 'جامع ترمذی 2654');
       }
+    });
+
+    test('dua and hadith results use the Urdu titles', () {
+      final dua = ur.docs.firstWhere((d) => d.kind == SearchKind.dua);
+      expect(dua.title, isNot(contains('supplications')));
+      final h = ur.docs.firstWhere((d) => d.route == '/hadith/nawawi/1');
+      expect(h.title, isNot('Actions Are Judged by Intentions'));
+      expect(
+        ur.search('Intentions').map((x) => x.doc.route),
+        contains('/hadith/nawawi/1'),
+        reason: 'English title stays searchable',
+      );
     });
 
     test('surah titles use Arabic names in an Urdu UI', () {

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../core/content/tajweed_data.dart';
+
 /// Formats Uthmanic Hafs Arabic text with Tajweed highlights and color-coded
 /// waqf (stop) signs (Item 5.4).
 class TajweedTextFormatter {
@@ -42,16 +44,22 @@ class TajweedTextFormatter {
     }
   }
 
-  /// Formats Arabic string into styled [TextSpan]s.
+  /// Formats Arabic string into styled [TextSpan]s. With [rules] and
+  /// [data], letters covered by a Tajweed rule span take that rule's colour
+  /// (the text itself is never changed); waqf signs keep their colours.
   static TextSpan format(
     String arabic, {
     required double fontSize,
     Color? baseColor,
     required bool enabled,
     double height = 2.0,
+    List<TajweedSpan>? rules,
+    TajweedData? data,
+    bool dark = false,
   }) {
     final baseStyle = TextStyle(
       fontFamily: 'UthmanicHafs',
+      fontFamilyFallback: const ['NotoNaskhArabicUI'],
       fontSize: fontSize,
       height: height,
       color: baseColor,
@@ -59,6 +67,39 @@ class TajweedTextFormatter {
 
     if (!enabled) {
       return TextSpan(text: arabic, style: baseStyle);
+    }
+    if (rules != null && data != null && rules.isNotEmpty) {
+      final spans = <TextSpan>[];
+      var at = 0;
+      void plain(int end) {
+        if (end > at) {
+          spans.add(
+            format(
+              arabic.substring(at, end),
+              fontSize: fontSize,
+              baseColor: baseColor,
+              enabled: true,
+              height: height,
+            ),
+          );
+        }
+      }
+
+      for (final r in validSpans(rules, arabic.length)) {
+        plain(r.start);
+        final rule = data.rules[r.rule]!;
+        spans.add(
+          TextSpan(
+            text: arabic.substring(r.start, r.end),
+            style: baseStyle.copyWith(
+              color: dark ? rule.darkColor : rule.color,
+            ),
+          ),
+        );
+        at = r.end;
+      }
+      plain(arabic.length);
+      return TextSpan(children: spans, style: baseStyle);
     }
 
     final spans = <TextSpan>[];

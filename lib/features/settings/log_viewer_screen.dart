@@ -5,6 +5,8 @@ import 'package:wird/l10n/gen/app_localizations.dart';
 
 import '../../core/diagnostics/debug_log.dart';
 import '../../shared/glass/glass.dart';
+import '../../shared/ui/app_icon.dart';
+import '../../shared/ui/state_view.dart';
 
 /// On-device log/error viewer (Settings → Diagnostics). Lets a tester read
 /// recent logs and captured errors and share them for troubleshooting,
@@ -36,7 +38,7 @@ class LogViewerScreen extends StatelessWidget {
           ),
           IconButton(
             tooltip: AppLocalizations.of(context).commonShare,
-            icon: const Icon(Icons.ios_share_rounded),
+            icon: const AppIcon(WirdSymbol.share),
             onPressed: () =>
                 SharePlus.instance.share(ShareParams(text: log.dump())),
           ),
@@ -52,7 +54,7 @@ class LogViewerScreen extends StatelessWidget {
         builder: (context, _) {
           final lines = log.lines;
           if (lines.isEmpty) {
-            return Center(child: Text(AppLocalizations.of(context).logsEmpty));
+            return StateView(kind: StateKind.noResults, message: AppLocalizations.of(context).logsEmpty, compact: true);
           }
           return ListView.builder(
             padding: const EdgeInsets.all(12),

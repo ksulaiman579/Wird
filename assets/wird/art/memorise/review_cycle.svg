@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none"><defs>
+    <linearGradient id="g" x1="75" y1="55" x2="430" y2="455" gradientUnits="userSpaceOnUse"><stop stop-color="#24634E"/><stop offset="1" stop-color="#10382D"/></linearGradient>
+    <linearGradient id="gold" x1="95" y1="60" x2="410" y2="450" gradientUnits="userSpaceOnUse"><stop stop-color="#E8D6A9"/><stop offset=".55" stop-color="#C5A66A"/><stop offset="1" stop-color="#9D7439"/></linearGradient>
+    <linearGradient id="sage" x1="100" y1="70" x2="415" y2="440" gradientUnits="userSpaceOnUse"><stop stop-color="#DFE9DD"/><stop offset="1" stop-color="#8FAF9B"/></linearGradient>
+    <linearGradient id="paper" x1="100" y1="90" x2="415" y2="430" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#EEE8D9"/></linearGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+    
+    </defs>
+ <circle cx="256" cy="256" r="205" fill="url(#paper)" stroke="#AFC4B2" stroke-width="7"/>
+ <path d="M139 199 C165 119 250 85 327 122 C354 135 373 153 388 177" stroke="url(#gold)" stroke-width="24" stroke-linecap="round" fill="none"/>
+ <path d="M374 139 L394 187 L342 180" fill="url(#gold)" stroke="#9D7439" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M373 311 C347 391 262 425 185 388 C158 375 139 357 124 333" stroke="#8FAF9B" stroke-width="24" stroke-linecap="round" fill="none"/>
+ <path d="M138 371 L118 323 L170 330" fill="#8FAF9B" stroke="#174A3A" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M110 203 Q178 149 252 205 V347 Q179 302 110 337 Z" fill="url(#paper)" stroke="url(#gold)" stroke-width="8" stroke-linejoin="round"/><path d="M402 203 Q334 149 260 205 V347 Q333 302 402 337 Z" fill="url(#paper)" stroke="url(#gold)" stroke-width="8" stroke-linejoin="round"/><path d="M256 204 V350" stroke="url(#gold)" stroke-width="7"/><path d="M139 230 Q186 209 229 234 M139 258 Q186 237 229 262 M139 286 Q186 265 229 290 M373 230 Q326 209 283 234 M373 258 Q326 237 283 262 M373 286 Q326 265 283 290" stroke="#8FAF9B" stroke-width="6" stroke-linecap="round"/>
+</svg>

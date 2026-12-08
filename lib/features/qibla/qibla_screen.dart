@@ -1,8 +1,10 @@
+import '../../shared/ui/loading_skeleton.dart';
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import '../../shared/ui/wird_art.dart';
+import 'package:flutter/services.dart' show EventChannel;
 import 'package:wird/l10n/gen/app_localizations.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -12,6 +14,8 @@ import '../../core/notifications/location_prefs.dart';
 import '../../core/qibla_math.dart';
 import '../../shared/glass/glass.dart';
 import '../../shared/widgets/location_section.dart';
+import '../../shared/ui/state_view.dart';
+import '../../core/haptics.dart';
 
 /// Qibla compass (M15.1). Native: a magnetometer-driven compass rose that
 /// rotates the Qibla arrow relative to the phone's live heading. Web:
@@ -31,18 +35,30 @@ class QiblaScreen extends ConsumerWidget {
     return GlassScaffold(
       appBar: GlassAppBar(title: Text(AppLocalizations.of(context).qiblaTitle)),
       body: locationAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, st) => Center(child: Text(AppLocalizations.of(context).commonFailedToLoad('$e'))),
+        loading: () => const LoadingSkeleton(),
+        error: (e, st) => StateView(
+          kind: StateKind.error,
+          message: AppLocalizations.of(context).commonFailedToLoad('$e'),
+        ),
         data: (location) {
           if (location == null) {
-            return Padding(
+            return SingleChildScrollView(
               padding: const EdgeInsets.all(8),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(AppLocalizations.of(context).qiblaSetCity),
                   const SizedBox(height: 16),
-                  const LocationSection(),
+                  const Center(
+                    child: WirdArt('explore_icons/qibla_compass', size: 120),
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    AppLocalizations.of(context).qiblaSetCity,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: 16),
+                  const LocationSection(forQibla: true),
                 ],
               ),
             );
@@ -59,7 +75,11 @@ class QiblaScreen extends ConsumerWidget {
                 child: Center(
                   child: kIsWeb
                       ? _StaticBearingDial(bearing: bearing)
-                      : _LiveCompass(bearing: bearing),
+                      : _LiveCompass(
+                          bearing: bearing,
+                          lat: location.lat,
+                          lng: location.lng,
+                        ),
                 ),
               ),
               Padding(
@@ -99,43 +119,74 @@ class _StaticBearingDial extends StatelessWidget {
   }
 }
 
-/// Native compass: rotates the arrow by `bearing - heading` so it always
-/// points at the Kaaba regardless of which way the phone faces, using the
-/// device magnetometer for `heading`. Falls back to the static dial if the
-/// sensor stream errors (e.g. no magnetometer, permission denied).
+/// Native compass (W2-002). Prefers the OS fused rotation-vector sensor via
+/// the `wird/heading` channel (tilt-compensated, true north via the World
+/// Magnetic Model declination for the user's location). Falls back to the
+/// raw magnetometer (flat phone, magnetic north) and then to the static
+/// bearing dial if no sensor answers.
 class _LiveCompass extends StatefulWidget {
-  const _LiveCompass({required this.bearing});
+  const _LiveCompass({
+    required this.bearing,
+    required this.lat,
+    required this.lng,
+  });
 
   final double bearing;
+  final double lat;
+  final double lng;
 
   @override
   State<_LiveCompass> createState() => _LiveCompassState();
 }
 
 class _LiveCompassState extends State<_LiveCompass> {
-  StreamSubscription<MagnetometerEvent>? _sub;
+  static const _channel = EventChannel('wird/heading');
+  StreamSubscription<dynamic>? _sub;
   Timer? _sensorTimeout;
   double? _heading;
+  int _accuracy = -1;
+  bool _fallback = false;
   bool _sensorFailed = false;
+  bool _wasAligned = false;
 
   @override
   void initState() {
     super.initState();
-    // Many devices/emulators have no magnetometer: the stream then never
-    // emits AND never errors, leaving the compass stuck on "Reading
-    // compass…" forever (U11). Fall back to the static bearing dial — which
-    // still shows the correct Qibla degree — if no sample arrives in time.
+    // Some devices/emulators have no compass sensor: the stream then never
+    // emits. Fall back to the static bearing dial if nothing arrives.
     _sensorTimeout = Timer(const Duration(seconds: 4), () {
       if (mounted && _heading == null) setState(() => _sensorFailed = true);
     });
+    _listenFused();
+  }
+
+  void _listenFused() {
+    _sub = _channel
+        .receiveBroadcastStream({'lat': widget.lat, 'lon': widget.lng})
+        .listen(
+          (event) {
+            final m = event as Map;
+            _sensorTimeout?.cancel();
+            if (!mounted) return;
+            setState(() {
+              _heading = (m['heading'] as num).toDouble();
+              _accuracy = (m['accuracy'] as num?)?.toInt() ?? -1;
+            });
+          },
+          onError: (_) => _listenMagnetometer(),
+          cancelOnError: true,
+        );
+  }
+
+  void _listenMagnetometer() {
+    _sub?.cancel();
+    _fallback = true;
     _sub = magnetometerEventStream().listen(
       (event) {
-        // Simplified flat-plane heading — no tilt compensation. Good
-        // enough for "roughly which way to face", not surveying-grade.
-        final headingRad = math.atan2(event.y, event.x);
-        final heading = (90 - headingRad * 180 / math.pi + 360) % 360;
         _sensorTimeout?.cancel();
-        if (mounted) setState(() => _heading = heading);
+        if (mounted) {
+          setState(() => _heading = flatMagneticHeading(event.x, event.y));
+        }
       },
       onError: (_) {
         _sensorTimeout?.cancel();
@@ -154,6 +205,7 @@ class _LiveCompassState extends State<_LiveCompass> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     if (_sensorFailed) return _StaticBearingDial(bearing: widget.bearing);
     if (_heading == null) {
       return Column(
@@ -161,31 +213,61 @@ class _LiveCompassState extends State<_LiveCompass> {
         children: [
           const CircularProgressIndicator(),
           const SizedBox(height: 16),
-          Text(AppLocalizations.of(context).qiblaReadingCompass),
+          Text(l.qiblaReadingCompass),
         ],
       );
     }
 
-    final relativeBearing = (widget.bearing - _heading! + 360) % 360;
+    final rotation = qiblaArrowRotation(
+      bearing: widget.bearing,
+      heading: _heading!,
+    );
+    final aligned = rotation < 3 || rotation > 357;
+    if (aligned && !_wasAligned) Haptics.success();
+    _wasAligned = aligned;
+    // Accuracy 0/1 = unreliable/low: the magnetometer needs calibrating.
+    final needsCalibration = !_fallback && _accuracy >= 0 && _accuracy <= 1;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        _CompassRose(rotationDegrees: relativeBearing),
+        _CompassRose(rotationDegrees: rotation, aligned: aligned),
         const SizedBox(height: 24),
         Text(
-          AppLocalizations.of(context)
-              .qiblaFacing(_heading!.round(), widget.bearing.round()),
+          l.qiblaFacing(_heading!.round(), widget.bearing.round()),
           style: Theme.of(context).textTheme.bodyMedium,
         ),
+        if (aligned) ...[
+          const SizedBox(height: 8),
+          Text(
+            l.qiblaAligned,
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+              color: Theme.of(context).colorScheme.primary,
+            ),
+          ),
+        ],
+        if (needsCalibration || _fallback) ...[
+          const SizedBox(height: 16),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24),
+            child: Text(
+              needsCalibration ? l.qiblaCalibrate : l.qiblaBasicCompass,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ),
+        ],
       ],
     );
   }
 }
 
 class _CompassRose extends StatelessWidget {
-  const _CompassRose({required this.rotationDegrees});
+  const _CompassRose({required this.rotationDegrees, this.aligned = false});
 
   final double rotationDegrees;
+
+  /// The phone is facing the Qibla (within 3°).
+  final bool aligned;
 
   @override
   Widget build(BuildContext context) {
@@ -199,7 +281,11 @@ class _CompassRose extends StatelessWidget {
           Container(
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              border: Border.all(color: scheme.outlineVariant, width: 2),
+              color: aligned ? scheme.primaryContainer : null,
+              border: Border.all(
+                color: aligned ? scheme.primary : scheme.outlineVariant,
+                width: aligned ? 3 : 2,
+              ),
             ),
           ),
           Positioned(

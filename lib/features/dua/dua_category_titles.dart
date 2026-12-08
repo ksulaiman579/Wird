@@ -13,8 +13,7 @@ String duaCategoryTitleFor(
   BuildContext context,
   WidgetRef ref,
   DuaCategory category,
-) =>
-    duaCategoryTitleById(context, ref, category.id, category.titleEnglish);
+) => duaCategoryTitleById(context, ref, category.id, category.titleEnglish);
 
 /// Id + explicit fallback variant, for call sites (e.g. an app-bar) that only
 /// have the id and English title before the full record is in scope.
@@ -23,9 +22,10 @@ String duaCategoryTitleById(
   WidgetRef ref,
   String categoryId,
   String fallback,
-) =>
-    ref.read(duaRepositoryProvider).localizedTitle(
-          categoryId,
-          Localizations.localeOf(context).languageCode,
-          fallback,
-        );
+) => ref
+    .read(duaRepositoryProvider)
+    .localizedTitle(
+      categoryId,
+      Localizations.localeOf(context).languageCode,
+      fallback,
+    );

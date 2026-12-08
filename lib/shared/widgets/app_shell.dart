@@ -11,11 +11,9 @@ import '../ui/ui.dart';
 import 'global_mini_player.dart';
 import 'wird_tour_overlay.dart';
 
-/// Persistent bottom navigation: Home · Quran · Explore · Duas · More — five
-/// fixed tabs, no hidden/overflow destinations (per HIG "Tab bars": don't hide
-/// tabs behind a gesture). Quran and Hadith share the "Quran" slot (a hub
-/// screen linking to both). Al-Manhaj is reached from the Explore hub and the
-/// More/Home cards rather than a swipe-revealed 6th tab.
+/// Persistent bottom navigation (Wird 2.0): Today · Read · Explore · More.
+/// Read holds Quran, Hadith and Duas; Explore holds tools and study
+/// resources; More holds progress, saved items, downloads and settings.
 class AppShell extends StatefulWidget {
   const AppShell({super.key, required this.navigationShell});
 
@@ -27,6 +25,29 @@ class AppShell extends StatefulWidget {
 
 class _AppShellState extends State<AppShell> {
   static const _tourSeenKey = 'wird_tour_seen';
+  final _scroll = List.generate(4, (_) => ScrollController());
+
+  @override
+  void dispose() {
+    for (final c in _scroll) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  /// Tapping the tab you're already on scrolls it back to the top (iPhone
+  /// style); a second tap also returns to the tab's first page.
+  void _onTab(int index) {
+    if (index == widget.navigationShell.currentIndex) {
+      final c = _scroll[index];
+      if (c.hasClients && c.offset > 0) {
+        final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+        reduce ? c.jumpTo(0) : c.animateTo(0, duration: const Duration(milliseconds: 380), curve: Curves.easeOutCubic);
+        return;
+      }
+    }
+    widget.navigationShell.goBranch(index, initialLocation: index == widget.navigationShell.currentIndex);
+  }
 
   @override
   void initState() {
@@ -61,44 +82,34 @@ class _AppShellState extends State<AppShell> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     return Scaffold(
-      body: widget.navigationShell,
+      // Tab screens scroll under the frosted bar (Look & feel blur).
+      extendBody: true,
+      body: TabScroll(controllers: _scroll, child: widget.navigationShell),
       bottomNavigationBar: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           const GlobalMiniPlayer(),
           GlassNavBar(
             selectedIndex: widget.navigationShell.currentIndex,
-            onDestinationSelected: (index) => widget.navigationShell.goBranch(
-              index,
-              initialLocation: index == widget.navigationShell.currentIndex,
-            ),
+            onDestinationSelected: _onTab,
             destinations: [
               NavigationDestination(
-                icon: Icon(Icons.today_outlined),
-                selectedIcon: Icon(Icons.today_rounded),
-                label: AppLocalizations.of(context).navHome,
+                icon: const AppIcon(WirdSymbol.home),
+                label: l.navToday,
               ),
               NavigationDestination(
-                icon: Icon(Icons.auto_stories_outlined),
-                selectedIcon: Icon(Icons.auto_stories_rounded),
-                label: AppLocalizations.of(context).navQuran,
+                icon: const AppIcon(WirdSymbol.read),
+                label: l.navRead,
               ),
               NavigationDestination(
-                icon: Icon(Icons.explore_outlined),
-                selectedIcon: Icon(Icons.explore_rounded),
-                label: AppLocalizations.of(context).navExplore,
+                icon: const AppIcon(WirdSymbol.explore),
+                label: l.navExplore,
               ),
               NavigationDestination(
-                // Raised/cupped hands of supplication, not a meditating
-                // figure (Item 1.3) — the shared design glyph, tinted to
-                // match the nav bar's selected/unselected icon colour.
-                icon: _PalmsNavIcon(),
-                label: AppLocalizations.of(context).navDuas,
-              ),
-              NavigationDestination(
-                icon: Icon(Icons.more_horiz_rounded),
-                label: AppLocalizations.of(context).navMore,
+                icon: const AppIcon(WirdSymbol.more),
+                label: l.navMore,
               ),
             ],
           ),
@@ -108,20 +119,17 @@ class _AppShellState extends State<AppShell> {
   }
 }
 
-/// The Duas tab's raised-hands glyph, sized like a Material nav icon and
-/// tinted from the ambient [IconTheme] so it dims/brightens with the tab's
-/// selected state exactly like the sibling Material icons.
-class _PalmsNavIcon extends StatelessWidget {
-  const _PalmsNavIcon();
+/// Gives each tab's root list its scroll controller (index 0 Today, 1 Read,
+/// 2 Explore, 3 More), so the shell can scroll it to the top.
+class TabScroll extends InheritedWidget {
+  const TabScroll({super.key, required this.controllers, required super.child});
+  final List<ScrollController> controllers;
+
+  static ScrollController? of(BuildContext context, int tab) {
+    final s = context.dependOnInheritedWidgetOfExactType<TabScroll>();
+    return s == null || tab >= s.controllers.length ? null : s.controllers[tab];
+  }
 
   @override
-  Widget build(BuildContext context) {
-    final iconTheme = IconTheme.of(context);
-    return WirdIcon(
-      WirdGlyph.palms,
-      size: iconTheme.size ?? 24,
-      color: iconTheme.color,
-      strokeWidth: 1.8,
-    );
-  }
+  bool updateShouldNotify(TabScroll old) => old.controllers != controllers;
 }

@@ -120,6 +120,14 @@ class LibraryDownloadService {
     }
     _emit(book.id, LibraryDownloadStatus.downloading, 0.05);
 
+    // The background downloader waits for a network indefinitely, so an
+    // offline tap used to spin forever. Check the file is reachable first
+    // and fail fast (with a retry) when it isn't.
+    if (!await _reachable(book.url)) {
+      _emit(book.id, LibraryDownloadStatus.failed, 0.0);
+      return false;
+    }
+
     final task = DownloadTask(
       taskId: taskIdFor(book.id),
       url: book.url,
@@ -139,7 +147,7 @@ class LibraryDownloadService {
         task,
         onProgress: (p) => _emit(book.id, LibraryDownloadStatus.downloading, p.clamp(0.0, 1.0)),
       );
-      if (result.status == TaskStatus.complete) {
+      if (result.status == TaskStatus.complete && await looksLikeBook(path, book.format)) {
         await _recordComplete(book, path);
         return true;
       }
@@ -149,7 +157,7 @@ class LibraryDownloadService {
 
     try {
       final success = await _downloadViaHttp(book, path);
-      if (success) {
+      if (success && await looksLikeBook(path, book.format)) {
         await _recordComplete(book, path);
         return true;
       } else {
@@ -159,6 +167,45 @@ class LibraryDownloadService {
       _emit(book.id, LibraryDownloadStatus.failed, 0.0);
     }
     return false;
+  }
+
+  Future<bool> _reachable(String url) async {
+    final client = http.Client();
+    try {
+      final req = http.Request('GET', Uri.parse(url))
+        ..headers['Range'] = 'bytes=0-0';
+      final res = await client.send(req).timeout(const Duration(seconds: 10));
+      // Only the status matters; don't read the body (a server that
+      // ignores Range would otherwise send the whole book).
+      await res.stream.listen(null).cancel();
+      return res.statusCode == 200 || res.statusCode == 206;
+    } catch (_) {
+      return false;
+    } finally {
+      client.close();
+    }
+  }
+
+  /// Stage 6: a finished download must look like the book, not an error
+  /// page or a cut-off file. Bad files are deleted so a retry starts clean.
+  static Future<bool> looksLikeBook(String path, String format) async {
+    final f = File(path);
+    try {
+      if (!await f.exists() || await f.length() < 1024) {
+        if (await f.exists()) await f.delete();
+        return false;
+      }
+      if (format.toLowerCase() == 'pdf') {
+        final head = await f.openRead(0, 5).fold<List<int>>([], (a, b) => a..addAll(b));
+        if (String.fromCharCodes(head) != '%PDF-') {
+          await f.delete();
+          return false;
+        }
+      }
+      return true;
+    } catch (_) {
+      return false;
+    }
   }
 
   Future<void> _recordComplete(LibraryBook book, String path) async {

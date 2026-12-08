@@ -36,44 +36,52 @@ dependencies:
 
   # Not imported by our code, but Flutter's Cupertino widgets (used via
   # dependencies) draw from this font — removing it breaks those icons.
-  cupertino_icons: ^1.0.8
+  cupertino_icons: ^2.0.0
   flutter_riverpod: ^3.3.2
-  go_router: ^17.3.0
-  drift: ^2.34.0
+  go_router: ^18.1.4
+  drift: 2.34.0 # keep in step with drift_dev (held at 2.34.0 by analyzer)
   drift_flutter: ^0.3.0
   shared_preferences: ^2.5.5
   just_audio: ^0.10.6
   audio_session: ^0.2.4
-  background_downloader: ^9.5.5
-  flutter_local_notifications: ^22.0.1
+  background_downloader: 9.5.5 # 9.5.9 fails Kotlin compile
+  flutter_local_notifications: ^22.3.3 # 23 needs compileSdk 37
   timezone: ^0.11.1
   flutter_timezone: ^5.1.0
   adhan_dart: ^2.0.1
-  geolocator: ^13.0.4
-  geocoding: ^3.0.0
+  geolocator: ^14.1.2
+  geocoding: ^5.0.1
   share_plus: ^13.2.0
   hijri: 3.0.1
   sentry: 10.2.0
-  home_widget: 0.9.4
+  home_widget: 0.9.4 # 0.10 fails Kotlin compile
   http: ^1.6.0
   crypto: ^3.0.7
   freezed_annotation: ^3.1.0
   json_annotation: ^4.12.0
-  file_picker: ">=12.0.0-beta.1 <13.0.0"
+  file_picker: ^13.4.0
   path_provider: ^2.1.5
   flutter_native_splash: ^2.4.7
   url_launcher: ^6.3.2
+  # Wird 2.0 icon set, logo and badges are SVG (assets/wird/).
+  flutter_svg: ^2.2.1
   # In-app self-update (sideloaded APK): read current version + open the
   # downloaded APK with the system installer.
   package_info_plus: ^10.2.0
-  open_filex: ^4.5.0
+  open_filex: ^5.0.0
   # Periodic background check (Android) for update/announcement notifications
   # — no backend: it polls the same GitHub JSON the in-app updater uses.
-  android_alarm_manager_plus: ^4.0.4
+  android_alarm_manager_plus: ^5.1.2
   web: ^1.1.0
-  sensors_plus: ^6.1.1
+  sensors_plus: ^6.1.2 # 7 breaks plugin registration
   pdfrx: ^2.4.4
   epub_plus: ^5.1.0
+  audio_service: ^0.18.19
+  whisper_ggml:
+    path: packages/whisper_ggml
+  record: ^7.2.0
+  youtube_player_iframe: 5.2.1
+  webview_flutter_platform_interface: ^2.15.1
 
 dev_dependencies:
   flutter_test:
@@ -91,34 +99,33 @@ dev_dependencies:
   drift_dev: ^2.34.0
   flutter_launcher_icons: ^0.14.4
 
-# Colors follow the M22.8 "Classic" palette (lib/core/theme/palette.dart,
-# the app's default swatch): cream #EBE2CF light surface, emerald-teal
-# #244C3A chrome, green-slate #23352B dark surface. Keep in sync with
-# `classicPalette` — a mismatch here silently reverts web splash/manifest
+# Colors follow the Wird 2.0 default theme (Evergreen & Ivory,
+# lib/core/theme/palette.dart): ivory #F7F6F0, evergreen #174A3A, dark page
+# #0E1A15. Keep in sync — a mismatch silently reverts web splash/manifest
 # colors on the next `flutter_launcher_icons`/`flutter_native_splash` run.
 flutter_launcher_icons:
   android: true
   ios: true
   remove_alpha_ios: true
   image_path: "assets/icon/icon.png"
-  adaptive_icon_background: "#EBE2CF"
+  adaptive_icon_background: "#174A3A"
   adaptive_icon_foreground: "assets/icon/icon_foreground.png"
   web:
     generate: true
     image_path: "assets/icon/icon.png"
-    background_color: "#EBE2CF"
-    theme_color: "#244C3A"
+    background_color: "#F7F6F0"
+    theme_color: "#174A3A"
 
 flutter_native_splash:
-  color: "#EBE2CF"
+  color: "#F7F6F0"
   image: "assets/icon/splash_logo.png"
-  color_dark: "#23352B"
-  image_dark: "assets/icon/splash_logo.png"
+  color_dark: "#0E1A15"
+  image_dark: "assets/icon/splash_logo_dark.png"
   android_12:
-    color: "#EBE2CF"
+    color: "#F7F6F0"
     image: "assets/icon/splash_logo.png"
-    color_dark: "#23352B"
-    image_dark: "assets/icon/splash_logo.png"
+    color_dark: "#0E1A15"
+    image_dark: "assets/icon/splash_logo_dark.png"
   web: true
 
 # For information on the generic Dart part of this file, see the
@@ -136,9 +143,13 @@ flutter:
   assets:
     - assets/data/quran/
     - assets/data/hadith_nawawi.json
+    - assets/data/shabab_catalogue.json
     - assets/data/hadith_nawawi_tr.json
     - assets/data/hadith_nawawi_titles.json
+    - assets/data/hadith_nawawi_summary.json
+    - assets/data/surah_meaning_l10n.json
     - assets/data/hisnul_muslim.json
+    - assets/data/tajweed_rules.json
     - assets/data/dua_title_l10n.json
     - assets/data/adhkar_morning_evening.json
     - assets/data/cities.json
@@ -146,8 +157,30 @@ flutter:
     - assets/data/asma_ul_husna.json
     - assets/data/whats_new.json
     - assets/icon/logo_display.png
+    - assets/wird/icons/
+    - assets/wird/ui/
+    - assets/wird/art/states/
+    - assets/wird/art/decor/
+    - assets/wird/art/patterns/
+    - assets/wird/art/today/
+    - assets/wird/art/memorise/
+    - assets/wird/art/feedback/
+    - assets/wird/art/reading/
+    - assets/wird/art/reading_orn/
+    - assets/wird/art/adhkar/
+    - assets/wird/art/remembrance_orn/
+    - assets/wird/art/tasbih/
+    - assets/wird/art/explore/
+    - assets/wird/art/explore_icons/
+    - assets/wird/art/badges/
+    - assets/wird/art/celebrations/
+    - assets/wird/art/ach_orn/
+    - assets/wird/art/ach_states/
+    - assets/wird/logo/
+    - assets/wird/hero/
+    - assets/wird/illus/
     - assets/audio/adhan.ogg
-    - DATA_SOURCES.md
+    - assets/audio/ui/
     # Bundled directly from tool/ (its canonical location — the build
     # script that fetches/validates packs and pins sha256 back into it)
     # rather than duplicated under assets/data/, to avoid a two-copy sync
@@ -192,6 +225,16 @@ flutter:
     - family: Marcellus
       fonts:
         - asset: assets/fonts/Marcellus-Regular.ttf
+    # Wird 2.0 UI font (SIL OFL, rsms/inter v4.1).
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/inter/Inter-Regular.ttf
+        - asset: assets/fonts/inter/Inter-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/inter/Inter-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/inter/Inter-Bold.ttf
+          weight: 700
     # Script fallbacks (OFL, Google Noto) — see lib/core/theme/script_fonts.dart.
     - family: NotoNastaliqUrdu
       fonts:
@@ -205,3 +248,9 @@ flutter:
     - family: NotoSansMalayalam
       fonts:
         - asset: assets/fonts/NotoSansMalayalam.ttf
+    # Arabic UI text + the ﷺ sign, so the web app doesn't rely on system fonts (OFL).
+    - family: NotoNaskhArabicUI
+      fonts:
+        - asset: assets/fonts/NotoNaskhArabicUI-Regular.ttf
+        - asset: assets/fonts/NotoNaskhArabicUI-Bold.ttf
+          weight: 700

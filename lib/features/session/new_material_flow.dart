@@ -1,6 +1,11 @@
+import '../../shared/ui/loading_skeleton.dart';
 import 'dart:async';
+import 'package:drift/drift.dart' show Value;
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import 'recitation_check_sheet.dart';
+import '../../shared/ui/hero_art.dart';
 import 'package:wird/l10n/gen/app_localizations.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -18,8 +23,18 @@ import '../../core/audio/ayah_audio_service.dart'
     show AyahPlayback, formatAudioError;
 import 'session_audio_providers.dart';
 import 'session_content_provider.dart';
+import '../../shared/ui/app_icon.dart';
+import '../../shared/ui/state_view.dart';
 
-enum _Step { listen, meaning, fadeFull, fadeHint, fadeHidden, chainRecall, selfTest }
+enum _Step {
+  listen,
+  meaning,
+  fadeFull,
+  fadeHint,
+  fadeHidden,
+  chainRecall,
+  selfTest,
+}
 
 const int defaultRepeatTarget = 5;
 
@@ -129,54 +144,111 @@ class _NewMaterialFlowState extends ConsumerState<NewMaterialFlow> {
 
   @override
   Widget build(BuildContext context) {
-    final contentAsync = ref.watch(sessionItemContentProvider(
-      (widget.item.contentType, widget.item.contentKey),
-    ));
+    final contentAsync = ref.watch(
+      sessionItemContentProvider((
+        widget.item.contentType,
+        widget.item.contentKey,
+      )),
+    );
 
     return contentAsync.when(
-      loading: () => const Center(child: CircularProgressIndicator()),
-      error: (error, stack) => Center(
-          child:
-              Text(AppLocalizations.of(context).commonFailedToLoad('$error'))),
+      loading: () => const LoadingSkeleton(),
+      error: (error, stack) => StateView(
+        kind: StateKind.error,
+        message: AppLocalizations.of(context).commonFailedToLoad('$error'),
+      ),
       data: (content) {
         final steps = _stepsFor(content);
         final step = steps[_stepIndex.clamp(0, steps.length - 1)];
         if (_chainRevealed.length != content.arabicSegments.length - 1) {
-          _chainRevealed =
-              List.filled(content.arabicSegments.length - 1, false);
+          _chainRevealed = List.filled(
+            content.arabicSegments.length - 1,
+            false,
+          );
         }
 
         final currentStep = _stepIndex.clamp(0, steps.length - 1) + 1;
+
+        final l = AppLocalizations.of(context);
+        final theme = Theme.of(context);
+        final stage = _stageOf(step);
+        final stageName = switch (stage) {
+          0 => l.sessionStageLearn,
+          1 => l.sessionStageRecall,
+          _ => l.sessionStageTest,
+        };
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Flexible(
-                        child: Text(content.title,
-                            style: Theme.of(context).textTheme.titleMedium,
-                            overflow: TextOverflow.ellipsis),
+                      // Stage picture: Learn / Recall / Test.
+                      AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 250),
+                        child: Image.asset(
+                          illusPath(switch (stage) {
+                            0 => 'quran_rehal_illustration',
+                            1 => 'brain_learning_illustration',
+                            _ => 'focus_target_illustration',
+                          }),
+                          key: ValueKey(stage),
+                          width: 52,
+                          height: 52,
+                          excludeFromSemantics: true,
+                        ),
                       ),
-                      // Where you are in the memorization ladder (Item 1.7).
-                      Text(
-                          AppLocalizations.of(context)
-                              .sessionStepOf(currentStep, steps.length),
-                          style: Theme.of(context).textTheme.labelSmall),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            // Where you are in the memorization ladder.
+                            Text(
+                              stageName,
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                color: theme.colorScheme.primary,
+                              ),
+                            ),
+                            Text(
+                              '${content.title} · ${l.sessionStepOf(currentStep, steps.length)}',
+                              style: theme.textTheme.labelMedium,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ],
+                        ),
+                      ),
                     ],
                   ),
-                  const SizedBox(height: 8),
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(4),
-                    child: LinearProgressIndicator(
-                      value: currentStep / steps.length,
-                      minHeight: 4,
+                  const SizedBox(height: 10),
+                  // One segment per step, so the whole ladder is visible.
+                  Semantics(
+                    label: l.sessionStepOf(currentStep, steps.length),
+                    excludeSemantics: true,
+                    child: Row(
+                      children: [
+                        for (var i = 0; i < steps.length; i++) ...[
+                          if (i > 0) const SizedBox(width: 4),
+                          Expanded(
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 200),
+                              height: 4,
+                              decoration: BoxDecoration(
+                                color: i < currentStep
+                                    ? theme.colorScheme.primary
+                                    : theme.colorScheme.primaryContainer,
+                                borderRadius: BorderRadius.circular(2),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ],
                     ),
                   ),
                 ],
@@ -188,11 +260,25 @@ class _NewMaterialFlowState extends ConsumerState<NewMaterialFlow> {
                 child: _buildStep(context, step, content, steps.length),
               ),
             ),
+            _ActionBar(
+              step: step,
+              selfTestRevealed: _selfTestRevealed,
+              onContinue: () => _next(steps.length),
+              onReveal: () => setState(() => _selfTestRevealed = true),
+              onGraded: widget.onGraded,
+            ),
           ],
         );
       },
     );
   }
+
+  /// 0 = Learn, 1 = Recall, 2 = Test.
+  static int _stageOf(_Step step) => switch (step) {
+    _Step.listen || _Step.meaning || _Step.fadeFull => 0,
+    _Step.fadeHint || _Step.fadeHidden || _Step.chainRecall => 1,
+    _Step.selfTest => 2,
+  };
 
   Widget _buildStep(
     BuildContext context,
@@ -247,7 +333,8 @@ class _NewMaterialFlowState extends ConsumerState<NewMaterialFlow> {
         return _ChainRecallStep(
           content: content,
           revealed: _chainRevealed,
-          onToggle: (i) => setState(() => _chainRevealed[i] = !_chainRevealed[i]),
+          onToggle: (i) =>
+              setState(() => _chainRevealed[i] = !_chainRevealed[i]),
           onContinue: () => _next(stepCount),
         );
       case _Step.selfTest:
@@ -256,6 +343,22 @@ class _NewMaterialFlowState extends ConsumerState<NewMaterialFlow> {
           revealed: _selfTestRevealed,
           onReveal: () => setState(() => _selfTestRevealed = true),
           onGraded: widget.onGraded,
+          canCheckRecitation: widget.item.contentType == 'quran',
+          onHearCorrect: _hasAudio ? _toggleListenAudio : null,
+          onRecited: (summary) {
+            // Recitation-driven reveal, and the attempt feeds the tracker.
+            if (mounted) setState(() => _selfTestRevealed = true);
+            ref.read(appDatabaseProvider).into(ref.read(appDatabaseProvider).itemAttempts).insert(
+                  ItemAttemptsCompanion.insert(
+                    track: widget.item.contentType,
+                    contentKey: widget.item.contentKey,
+                    at: DateTime.now(),
+                    kind: 'recite',
+                    accuracy: summary.accuracy,
+                    confidence: Value(summary.uncertain > summary.assessed ? 'low' : 'medium'),
+                  ),
+                ).catchError((_) => 0);
+          },
         );
     }
   }
@@ -293,8 +396,9 @@ class _ListenStepState extends State<_ListenStep> {
   @override
   Widget build(BuildContext context) {
     final content = widget.content;
-    final hasTranslit = content.transliterationSegments
-        .any((t) => t.trim().isNotEmpty);
+    final hasTranslit = content.transliterationSegments.any(
+      (t) => t.trim().isNotEmpty,
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -340,11 +444,12 @@ class _ListenStepState extends State<_ListenStep> {
                     i < content.transliterationSegments.length &&
                     content.transliterationSegments[i].trim().isNotEmpty) ...[
                   const SizedBox(height: 4),
-                  Text(content.transliterationSegments[i],
-                      style: Theme.of(context)
-                          .textTheme
-                          .bodyMedium
-                          ?.copyWith(fontStyle: FontStyle.italic)),
+                  Text(
+                    content.transliterationSegments[i],
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      fontStyle: FontStyle.italic,
+                    ),
+                  ),
                 ],
                 if (_showTranslation &&
                     showLatinReadingAids(Localizations.localeOf(context)) &&
@@ -357,33 +462,37 @@ class _ListenStepState extends State<_ListenStep> {
           ),
         const SizedBox(height: 16),
         Text(
-            AppLocalizations.of(context)
-                .flowRepeatedCount(widget.repeatCount, defaultRepeatTarget),
-            style: Theme.of(context).textTheme.bodyMedium),
+          AppLocalizations.of(
+            context,
+          ).flowRepeatedCount(widget.repeatCount, defaultRepeatTarget),
+          style: Theme.of(context).textTheme.bodyMedium,
+        ),
         const SizedBox(height: 8),
         if (widget.hasAudio)
           OutlinedButton.icon(
             onPressed: widget.onToggleAudio,
-            icon: Icon(widget.isPlayingAudio
-                ? Icons.stop_rounded
-                : Icons.play_arrow_rounded),
-            label: Text(widget.isPlayingAudio
-                ? AppLocalizations.of(context).commonStop
-                : AppLocalizations.of(context).flowPlayRecitation),
+            icon: AppIcon(
+              widget.isPlayingAudio ? WirdSymbol.stop : WirdSymbol.play,
+            ),
+            label: Text(
+              widget.isPlayingAudio
+                  ? AppLocalizations.of(context).commonStop
+                  : AppLocalizations.of(context).flowPlayRecitation,
+            ),
           )
         else
           OutlinedButton.icon(
             onPressed: widget.onRepeat,
-            icon: const Icon(Icons.replay_rounded),
+            icon: const AppIcon(WirdSymbol.refresh),
             label: Text(AppLocalizations.of(context).flowTapAfterRepeat),
           ),
         if (widget.audioError != null) ...[
           const SizedBox(height: 8),
-          Text(widget.audioError!,
-              style: TextStyle(color: Theme.of(context).colorScheme.error)),
+          Text(
+            widget.audioError!,
+            style: TextStyle(color: Theme.of(context).colorScheme.error),
+          ),
         ],
-        const SizedBox(height: 16),
-        FilledButton(onPressed: widget.onContinue, child: Text(AppLocalizations.of(context).commonContinue)),
       ],
     );
   }
@@ -400,8 +509,10 @@ class _MeaningStep extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(AppLocalizations.of(context).flowMeaning,
-            style: Theme.of(context).textTheme.titleSmall),
+        Text(
+          AppLocalizations.of(context).flowMeaning,
+          style: Theme.of(context).textTheme.titleSmall,
+        ),
         const SizedBox(height: 8),
         for (final translation in content.translationSegments)
           Padding(
@@ -410,14 +521,13 @@ class _MeaningStep extends StatelessWidget {
           ),
         if (content.meaningNote != null) ...[
           const SizedBox(height: 8),
-          Text(content.meaningNote!,
-              style: Theme.of(context)
-                  .textTheme
-                  .bodyMedium
-                  ?.copyWith(fontStyle: FontStyle.italic)),
+          Text(
+            content.meaningNote!,
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(fontStyle: FontStyle.italic),
+          ),
         ],
-        const SizedBox(height: 16),
-        FilledButton(onPressed: onContinue, child: Text(AppLocalizations.of(context).commonContinue)),
       ],
     );
   }
@@ -453,13 +563,13 @@ class _FadeStep extends StatelessWidget {
               child: WordCloakText(
                 text: content.arabicSegments[i],
                 revealedIndices: revealedIndicesFor(
-                    stage, wordCountOf(content.arabicSegments[i])),
+                  stage,
+                  wordCountOf(content.arabicSegments[i]),
+                ),
                 style: quranTextStyle,
               ),
             ),
           ),
-        const SizedBox(height: 8),
-        FilledButton(onPressed: onContinue, child: Text(AppLocalizations.of(context).commonContinue)),
       ],
     );
   }
@@ -479,8 +589,13 @@ class _ChainRecallStep extends StatelessWidget {
   final VoidCallback onContinue;
 
   String _lastWords(String text, int count) {
-    final words = text.split(RegExp(r'\s+')).where((w) => w.isNotEmpty).toList();
-    return words.length <= count ? text : words.sublist(words.length - count).join(' ');
+    final words = text
+        .split(RegExp(r'\s+'))
+        .where((w) => w.isNotEmpty)
+        .toList();
+    return words.length <= count
+        ? text
+        : words.sublist(words.length - count).join(' ');
   }
 
   @override
@@ -508,7 +623,9 @@ class _ChainRecallStep extends StatelessWidget {
                     child: Text(
                       '… ${_lastWords(segments[i - 1], 3)}',
                       style: quranTextStyle.copyWith(
-                          fontSize: 20, color: Theme.of(context).hintColor),
+                        fontSize: 20,
+                        color: Theme.of(context).hintColor,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -531,8 +648,6 @@ class _ChainRecallStep extends StatelessWidget {
               ),
             ),
           ),
-        const SizedBox(height: 8),
-        FilledButton(onPressed: onContinue, child: Text(AppLocalizations.of(context).commonContinue)),
       ],
     );
   }
@@ -544,8 +659,14 @@ class _SelfTestStep extends StatelessWidget {
     required this.revealed,
     required this.onReveal,
     required this.onGraded,
+    this.canCheckRecitation = false,
+    this.onHearCorrect,
+    this.onRecited,
   });
 
+  final bool canCheckRecitation;
+  final VoidCallback? onHearCorrect;
+  final RecitationResultCallback? onRecited;
   final SessionItemContent content;
   final bool revealed;
   final VoidCallback onReveal;
@@ -556,8 +677,10 @@ class _SelfTestStep extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(AppLocalizations.of(context).flowSelfTest,
-            style: Theme.of(context).textTheme.bodyMedium),
+        Text(
+          AppLocalizations.of(context).flowSelfTest,
+          style: Theme.of(context).textTheme.bodyMedium,
+        ),
         const SizedBox(height: 16),
         for (var i = 0; i < content.arabicSegments.length; i++)
           Padding(
@@ -569,7 +692,10 @@ class _SelfTestStep extends StatelessWidget {
               child: revealed
                   ? Directionality(
                       textDirection: TextDirection.rtl,
-                      child: Text(content.arabicSegments[i], style: quranTextStyle),
+                      child: Text(
+                        content.arabicSegments[i],
+                        style: quranTextStyle,
+                      ),
                     )
                   : WordCloakText(
                       text: content.arabicSegments[i],
@@ -578,30 +704,97 @@ class _SelfTestStep extends StatelessWidget {
                     ),
             ),
           ),
-        const SizedBox(height: 8),
-        if (!revealed)
-          FilledButton(
-              onPressed: onReveal,
-              child: Text(AppLocalizations.of(context).flowReveal))
-        else
+        // Optional beta: recite from memory and see which words were heard.
+        if (canCheckRecitation && !kIsWeb)
+          OutlinedButton.icon(
+            onPressed: () =>
+                showRecitationCheck(
+              context,
+              content.arabicSegments.join(' '),
+              onHearCorrect: onHearCorrect,
+              onResult: onRecited,
+            ),
+            icon: const Icon(Icons.mic_none_rounded),
+            label: Text(AppLocalizations.of(context).recitationTitle),
+          ),
+      ],
+    );
+  }
+}
+
+/// The session's bottom bar, pinned so the main action never moves:
+/// Continue for every step, then Reveal and the two self-grades.
+class _ActionBar extends StatelessWidget {
+  const _ActionBar({
+    required this.step,
+    required this.selfTestRevealed,
+    required this.onContinue,
+    required this.onReveal,
+    required this.onGraded,
+  });
+
+  final _Step step;
+  final bool selfTestRevealed;
+  final VoidCallback onContinue;
+  final VoidCallback onReveal;
+  final void Function(Grade grade) onGraded;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final Widget child;
+    if (step != _Step.selfTest) {
+      child = FilledButton(
+        onPressed: onContinue,
+        child: Text(l.commonContinue),
+      );
+    } else if (!selfTestRevealed) {
+      child = FilledButton(onPressed: onReveal, child: Text(l.flowReveal));
+    } else {
+      child = Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            l.flowGradeHint,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodySmall,
+          ),
+          const SizedBox(height: 8),
           Row(
             children: [
               Expanded(
                 child: OutlinedButton(
                   onPressed: () => onGraded(Grade.again),
-                  child: Text(AppLocalizations.of(context).flowNeedsWork),
+                  child: Text(l.flowNeedsWork),
                 ),
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: FilledButton(
                   onPressed: () => onGraded(Grade.good),
-                  child: Text(AppLocalizations.of(context).flowGotIt),
+                  child: Text(l.flowGotIt),
                 ),
               ),
             ],
           ),
-      ],
+        ],
+      );
+    }
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        border: Border(
+          top: BorderSide(color: theme.colorScheme.outlineVariant),
+        ),
+      ),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+          child: child,
+        ),
+      ),
     );
   }
 }

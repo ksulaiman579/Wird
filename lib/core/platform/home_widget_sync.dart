@@ -13,15 +13,17 @@ class HomeWidgetSync {
     required String title,
     required String detail,
     required String streak,
+    int progress = 0,
   }) async {
     if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
-    final key = '$title|$detail|$streak';
+    final key = '$title|$detail|$streak|$progress';
     if (key == _last) return;
     _last = key;
     try {
       await HomeWidget.saveWidgetData<String>('title', title);
       await HomeWidget.saveWidgetData<String>('detail', detail);
       await HomeWidget.saveWidgetData<String>('streak', streak);
+      await HomeWidget.saveWidgetData<int>('progress', progress.clamp(0, 100));
       await HomeWidget.updateWidget(
         qualifiedAndroidName: 'io.github.ksulaiman579.wird.WirdWidgetProvider',
       );

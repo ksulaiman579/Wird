@@ -8,6 +8,8 @@ import 'package:wird/core/audio/audio_download_manager.dart';
 import 'package:wird/core/db/database.dart';
 import 'package:wird/features/downloads/download_providers.dart';
 import 'package:wird/features/downloads/downloads_screen.dart';
+import 'package:wird/shared/ui/app_icon.dart';
+import '../test_helpers/find_symbol.dart';
 
 class _FakeDownloads implements AudioDownloads {
   final enqueued = <(int surah, List<int> ayahs, String reciter, bool wifiOnly)>[];
@@ -75,7 +77,7 @@ void main() {
     expect(find.text('Al-Fatihah'), findsOneWidget);
     expect(find.text('An-Nas'), findsNothing);
 
-    await tester.tap(find.byIcon(Icons.download_rounded));
+    await tester.tap(findSymbol(WirdSymbol.download));
     await tester.pump();
 
     expect(fakeDownloads.enqueued, hasLength(1));

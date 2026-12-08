@@ -1,6 +1,8 @@
+import '../../shared/ui/loading_skeleton.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import '../quran_reader/quran_language_pack.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:just_audio/just_audio.dart' show PlayerState, ProcessingState;
@@ -14,6 +16,8 @@ import '../../shared/ui/verse_roundel.dart';
 import '../session/session_audio_providers.dart';
 import 'mark_memorized_controller.dart';
 import 'quran_providers.dart';
+import '../../shared/ui/app_icon.dart';
+import '../../shared/ui/state_view.dart';
 
 class SurahScreen extends ConsumerStatefulWidget {
   const SurahScreen({super.key, required this.surahNumber});
@@ -66,7 +70,9 @@ class _SurahScreenState extends ConsumerState<SurahScreen> {
       if (!mounted) return;
       setState(() => _playingAyah = null);
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(formatAudioError(e, AppLocalizations.of(context)))),
+        SnackBar(
+          content: Text(formatAudioError(e, AppLocalizations.of(context))),
+        ),
       );
     }
   }
@@ -99,9 +105,9 @@ class _SurahScreenState extends ConsumerState<SurahScreen> {
       now: DateTime.now(),
     );
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(l.quranMarkedForRevision)),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(l.quranMarkedForRevision)));
   }
 
   @override
@@ -109,10 +115,12 @@ class _SurahScreenState extends ConsumerState<SurahScreen> {
     final surahAsync = ref.watch(surahProvider(widget.surahNumber));
     final metaAsync = ref.watch(quranMetaProvider);
 
+    final isArabicUi = Localizations.localeOf(context).languageCode == 'ar';
     final title = metaAsync.maybeWhen(
-      data: (meta) => meta.surahs
-          .firstWhere((s) => s.number == widget.surahNumber)
-          .nameTransliterated,
+      data: (meta) {
+        final s = meta.surahs.firstWhere((s) => s.number == widget.surahNumber);
+        return isArabicUi ? s.nameArabic : s.nameTransliterated;
+      },
       orElse: () => 'Surah ${widget.surahNumber}',
     );
 
@@ -122,7 +130,7 @@ class _SurahScreenState extends ConsumerState<SurahScreen> {
         title: Text(title),
         actions: [
           IconButton(
-            icon: const Icon(Icons.download_done_rounded),
+            icon: const AppIcon(WirdSymbol.check),
             tooltip: AppLocalizations.of(context).quranMarkMemorized,
             onPressed: _markMemorized,
           ),
@@ -131,7 +139,7 @@ class _SurahScreenState extends ConsumerState<SurahScreen> {
           // this view has no per-view toggles — it always shows Arabic,
           // transliteration and translation, and opens the full reader.
           IconButton(
-            icon: const Icon(Icons.auto_stories_rounded),
+            icon: const AppIcon(WirdSymbol.read),
             tooltip: AppLocalizations.of(context).surahOpenInReader,
             onPressed: () =>
                 context.push('/read?surah=${widget.surahNumber}&ayah=1'),
@@ -139,15 +147,19 @@ class _SurahScreenState extends ConsumerState<SurahScreen> {
         ],
       ),
       body: surahAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, stack) => Center(child: Text(AppLocalizations.of(context).commonFailedToLoad('$error'))),
+        loading: () => const LoadingSkeleton(),
+        error: (error, stack) => StateView(
+          kind: StateKind.error,
+          message: AppLocalizations.of(context).commonFailedToLoad('$error'),
+        ),
         data: (surah) => ListView.builder(
           padding: const EdgeInsets.all(16),
           itemCount: surah.ayahs.length,
           itemBuilder: (context, index) {
             final ayah = surah.ayahs[index];
-            final showAids =
-                showLatinReadingAids(Localizations.localeOf(context));
+            final showAids = showLatinReadingAids(
+              Localizations.localeOf(context),
+            );
             return Padding(
               padding: const EdgeInsets.only(bottom: 12),
               child: GlassCard(
@@ -161,13 +173,20 @@ class _SurahScreenState extends ConsumerState<SurahScreen> {
                         // as the memorization reader and hadith cards.
                         VerseRoundel(number: ayah.ayah, size: 34),
                         const SizedBox(width: 8),
-                        Text(AppLocalizations.of(context).commonJuzN(ayah.juz),
-                            style: Theme.of(context).textTheme.bodySmall),
+                        Text(
+                          AppLocalizations.of(context).commonJuzN(ayah.juz),
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
                         const Spacer(),
                         IconButton(
-                          icon: Icon(_playingAyah == ayah.ayah
-                              ? Icons.stop_rounded
-                              : Icons.play_arrow_rounded),
+                          tooltip: _playingAyah == ayah.ayah
+                              ? AppLocalizations.of(context).commonStop
+                              : AppLocalizations.of(context).commonPlay,
+                          icon: AppIcon(
+                            _playingAyah == ayah.ayah
+                                ? WirdSymbol.stop
+                                : WirdSymbol.play,
+                          ),
                           onPressed: () => _togglePlay(ayah.ayah),
                         ),
                       ],
@@ -179,6 +198,7 @@ class _SurahScreenState extends ConsumerState<SurahScreen> {
                         ayah.arabic,
                         style: const TextStyle(
                           fontFamily: 'UthmanicHafs',
+                          fontFamilyFallback: ['NotoNaskhArabicUI'],
                           fontSize: 26,
                           height: 2.0,
                         ),
@@ -190,13 +210,24 @@ class _SurahScreenState extends ConsumerState<SurahScreen> {
                       const SizedBox(height: 8),
                       Text(
                         ayah.transliteration,
-                        style: Theme.of(context)
-                            .textTheme
-                            .bodyMedium
-                            ?.copyWith(fontStyle: FontStyle.italic),
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          fontStyle: FontStyle.italic,
+                        ),
                       ),
                       const SizedBox(height: 8),
-                      Text(ayah.translation),
+                      Consumer(
+                        builder: (context, ref, _) => Text(
+                          ref
+                                  .watch(
+                                    ayahTranslationProvider((
+                                      widget.surahNumber,
+                                      ayah.ayah,
+                                    )),
+                                  )
+                                  .value ??
+                              ayah.translation,
+                        ),
+                      ),
                     ],
                   ],
                 ),

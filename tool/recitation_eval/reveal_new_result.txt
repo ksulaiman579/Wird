@@ -1,0 +1,71 @@
+== husary (47.6 s, 29 words)
+  t=3.0s read 3.0s took 0.38s -> revealed 4/29
+  t=6.0s read 4.5s took 0.32s -> revealed 4/29
+  t=9.0s read 4.5s took 0.38s -> revealed 8/29
+  t=12.0s read 4.5s took 0.33s -> revealed 8/29
+  t=15.0s read 4.5s took 0.34s -> revealed 10/29
+  t=18.0s read 4.5s took 0.29s -> revealed 10/29
+  t=21.0s read 4.5s took 0.33s -> revealed 13/29
+  t=24.0s read 4.5s took 0.36s -> revealed 16/29
+  t=27.0s read 4.5s took 0.37s -> revealed 17/29
+  t=30.0s read 4.5s took 0.32s -> revealed 17/29
+  t=33.0s read 4.5s took 0.33s -> revealed 20/29
+  t=36.0s read 4.5s took 0.37s -> revealed 23/29
+  t=39.0s read 4.5s took 0.42s -> revealed 26/29
+  t=42.0s read 4.5s took 0.39s -> revealed 29/29
+  t=45.0s read 4.5s took 0.31s -> revealed 29/29
+  t=47.6s read 4.1s took 0.31s -> revealed 29/29
+  final, old (whole audio): 18/29 ok, 4.9s
+  final, new (3 pieces): 23/29 ok, 2.35s
+== alafasy (46.1 s, 29 words)
+  t=3.0s read 3.0s took 1.95s -> revealed 3/29
+  t=6.0s read 4.5s took 0.35s -> revealed 4/29
+  t=9.0s read 4.5s took 0.37s -> revealed 7/29
+  t=12.0s read 4.5s took 0.35s -> revealed 8/29
+  t=15.0s read 4.5s took 0.37s -> revealed 10/29
+  t=18.0s read 4.5s took 0.35s -> revealed 13/29
+  t=21.0s read 4.5s took 0.35s -> revealed 13/29
+  t=24.0s read 4.5s took 0.41s -> revealed 16/29
+  t=27.0s read 4.5s took 0.36s -> revealed 17/29
+  t=30.0s read 4.5s took 0.39s -> revealed 20/29
+  t=33.0s read 4.5s took 0.36s -> revealed 20/29
+  t=36.0s read 4.5s took 0.37s -> revealed 23/29
+  t=39.0s read 4.5s took 0.45s -> revealed 27/29
+  t=42.0s read 4.5s took 0.39s -> revealed 28/29
+  t=45.0s read 4.5s took 0.29s -> revealed 28/29
+  final, old (whole audio): 17/29 ok, 4.49s
+  final, new (3 pieces): 24/29 ok, 1.61s
+== both_95s (93.8 s, 58 words)
+  t=3.0s read 3.0s took 0.37s -> revealed 4/58
+  t=6.0s read 4.5s took 0.35s -> revealed 4/58
+  t=9.0s read 4.5s took 0.4s -> revealed 8/58
+  t=12.0s read 4.5s took 0.34s -> revealed 8/58
+  t=15.0s read 4.5s took 0.34s -> revealed 10/58
+  t=18.0s read 4.5s took 0.32s -> revealed 10/58
+  t=21.0s read 4.5s took 0.35s -> revealed 13/58
+  t=24.0s read 4.5s took 0.37s -> revealed 16/58
+  t=27.0s read 4.5s took 0.37s -> revealed 17/58
+  t=30.0s read 4.5s took 0.32s -> revealed 17/58
+  t=33.0s read 4.5s took 0.37s -> revealed 20/58
+  t=36.0s read 4.5s took 0.39s -> revealed 23/58
+  t=39.0s read 4.5s took 0.43s -> revealed 26/58
+  t=42.0s read 4.5s took 0.4s -> revealed 29/58
+  t=45.0s read 4.5s took 0.33s -> revealed 29/58
+  t=48.0s read 4.5s took 0.31s -> revealed 29/58
+  t=51.0s read 4.5s took 0.37s -> revealed 33/58
+  t=54.0s read 4.5s took 0.34s -> revealed 33/58
+  t=57.0s read 4.5s took 0.39s -> revealed 37/58
+  t=60.0s read 4.5s took 0.37s -> revealed 37/58
+  t=63.0s read 4.5s took 0.36s -> revealed 39/58
+  t=66.0s read 4.5s took 0.37s -> revealed 42/58
+  t=69.0s read 4.5s took 0.34s -> revealed 42/58
+  t=72.0s read 4.5s took 0.4s -> revealed 46/58
+  t=75.0s read 4.5s took 0.35s -> revealed 46/58
+  t=78.0s read 4.5s took 0.37s -> revealed 49/58
+  t=81.0s read 4.5s took 0.36s -> revealed 49/58
+  t=84.0s read 4.5s took 0.41s -> revealed 53/58
+  t=87.0s read 4.5s took 0.44s -> revealed 56/58
+  t=90.0s read 4.5s took 0.38s -> revealed 57/58
+  t=93.0s read 4.5s took 0.32s -> revealed 57/58
+  final, old (whole audio): 24/58 ok, 19.17s
+  final, new (5 pieces): 50/58 ok, 3.64s

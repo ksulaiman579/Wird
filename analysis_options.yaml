@@ -32,3 +32,11 @@ linter:
 
 # Additional information about this file can be found at
 # https://dart.dev/guides/language/analysis-options
+
+# Generated code and downloaded reference packs are not ours to lint. The
+# generated translations deliberately contain bidi isolate marks (U+2066/9).
+analyzer:
+  exclude:
+    - lib/l10n/gen/**
+    - tool/downloads/**
+    - "**/*.g.dart"

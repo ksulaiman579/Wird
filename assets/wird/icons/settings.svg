@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 24 24" role="img" aria-label="Wird settings icon" >
+<defs>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C5A66A"/><stop offset="1" stop-color="#E4CF9E"/></linearGradient>
+</defs>
+<g fill="none" stroke="#174A3A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 3.1-.2-.1a1.8 1.8 0 0 0-1.8-.2 1.8 1.8 0 0 0-1 1.5v.2h-3.6v-.2a1.8 1.8 0 0 0-1-1.5 1.8 1.8 0 0 0-1.8.2l-.2.1-1.8-3.1.1-.1A1.7 1.7 0 0 0 7 15l-.2-.1v-3.8L7 11a1.7 1.7 0 0 0 .3-1.9l-.1-.1L9 5.9l.2.1a1.8 1.8 0 0 0 1.8.2 1.8 1.8 0 0 0 1-1.5v-.2h3.6v.2a1.8 1.8 0 0 0 1 1.5 1.8 1.8 0 0 0 1.8-.2l.2-.1 1.8 3.1-.1.1A1.7 1.7 0 0 0 20 11l.2.1v3.8z"/></g>
+</svg>

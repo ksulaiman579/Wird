@@ -11,13 +11,14 @@ GoRouter _hubRouter() => GoRouter(routes: [
       GoRoute(path: '/', builder: (context, state) => const ReadingHubScreen()),
       GoRoute(path: '/quran', builder: (context, state) => const Text('QURAN')),
       GoRoute(path: '/hadith', builder: (context, state) => const Text('HADITH')),
+      GoRoute(path: '/duas', builder: (context, state) => const Text('DUAS')),
       GoRoute(path: '/read', builder: (context, state) => const Text('READER')),
       GoRoute(
           path: '/session', builder: (context, state) => const Text('SESSION')),
     ]);
 
 void main() {
-  testWidgets('The Holy Quran hub links to the Quran and Hadith subtrees',
+  testWidgets('Read hub links to the Quran, Hadith and Duas subtrees',
       (tester) async {
     SharedPreferences.setMockInitialValues({});
     final router = _hubRouter();
@@ -32,12 +33,24 @@ void main() {
     // fresh start, not a resume (Item 1.10).
     expect(find.text('Start Reading'), findsOneWidget);
     expect(find.text('Continue Reading'), findsNothing);
-    expect(find.text('Surah index'), findsOneWidget);
 
-    // The Surah Index card's gold CTA opens the browser subtree.
-    await tester.tap(find.text('Index list'));
+    await tester.tap(find.text('Quran'));
     await tester.pumpAndSettle();
     expect(find.text('QURAN'), findsOneWidget);
+    router.pop();
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Hadith'));
+    await tester.pumpAndSettle();
+    expect(find.text('HADITH'), findsOneWidget);
+    router.pop();
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.text('Duas'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Duas'));
+    await tester.pumpAndSettle();
+    expect(find.text('DUAS'), findsOneWidget);
   });
 
   testWidgets('shows Continue Reading once a read has been persisted',

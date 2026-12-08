@@ -1,3 +1,5 @@
+import 'core/look_feel.dart';
+import 'core/platform/storage_estimate.dart' show requestPersistentStorage;
 import 'dart:async' show unawaited;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
@@ -52,8 +54,10 @@ class _DailyAppState extends ConsumerState<DailyApp> {
       // synchronous and used to run before anything was drawn (M27.6).
       if (!kIsWeb) unawaited(_initNotifications());
       if (!kIsWeb) unawaited(_maybeMonthlyBackup());
-      unawaited(
-          ref.read(hadithPackRepositoryProvider).refreshOutdatedPacks());
+      // Web (iPhone Safari above all): ask the browser to keep our saved
+      // progress instead of clearing it when space runs low.
+      if (kIsWeb) unawaited(requestPersistentStorage());
+      unawaited(ref.read(hadithPackRepositoryProvider).refreshOutdatedPacks());
     });
   }
 
@@ -61,9 +65,16 @@ class _DailyAppState extends ConsumerState<DailyApp> {
   /// actually writes one, in which case a brief snackbar notes it.
   Future<void> _maybeMonthlyBackup() async {
     try {
-      final wrote = await BackupService(ref.read(appDatabaseProvider))
-          .maybeRunMonthlyBackup();
-      if (wrote) {
+      // Nothing to back up before setup is finished (WQA-012: no "backup
+      // saved" message on a fresh install).
+      final db = ref.read(appDatabaseProvider);
+      if ((await db.select(db.userProfiles).get()).isEmpty) return;
+      final service = BackupService(db);
+      // The very first backup is written quietly; only later monthly ones
+      // get the short note.
+      final hadBackup = await service.lastLocalBackupAt() != null;
+      final wrote = await service.maybeRunMonthlyBackup();
+      if (wrote && hadBackup) {
         _messengerKey.currentState?.showSnackBar(
           SnackBar(
             content: Text(
@@ -106,6 +117,9 @@ class _DailyAppState extends ConsumerState<DailyApp> {
     final palette = ref.watch(paletteProvider).value ?? defaultPalette;
     final router = ref.watch(routerProvider);
     final localeCode = ref.watch(appLanguageProvider).value ?? 'en';
+    final lookFeel = ref.watch(lookFeelProvider).value ?? const LookFeel();
+    ThemeData withLook(ThemeData t) =>
+        t.copyWith(pageTransitionsTheme: lookFeel.transitions());
 
     return MaterialApp.router(
       title: 'Wird',
@@ -115,13 +129,19 @@ class _DailyAppState extends ConsumerState<DailyApp> {
       locale: Locale(localeCode),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      theme: withScriptFonts(AppTheme.light(palette), localeCode),
-      darkTheme: themeMode == AppThemeMode.amoled
-          ? withScriptFonts(AppTheme.amoled(palette), localeCode)
-          : withScriptFonts(AppTheme.dark(palette), localeCode),
+      theme: withLook(withScriptFonts(AppTheme.light(palette), localeCode)),
+      darkTheme: withLook(
+        themeMode == AppThemeMode.amoled
+            ? withScriptFonts(AppTheme.amoled(palette), localeCode)
+            : withScriptFonts(AppTheme.dark(palette), localeCode),
+      ),
       themeMode: AppTheme.flutterThemeMode(themeMode),
       routerConfig: router,
-      builder: (context, child) => _ResponsiveShell(child: child ?? const SizedBox()),
+      builder: (context, child) => applyLookFeel(
+        context,
+        lookFeel,
+        _ResponsiveShell(child: child ?? const SizedBox()),
+      ),
     );
   }
 }
@@ -157,11 +177,7 @@ class _ResponsiveShell extends StatelessWidget {
         child: ClipRect(
           child: SizedBox(
             width: _phoneWidth,
-            child: Material(
-              color: scheme.surface,
-              elevation: 8,
-              child: child,
-            ),
+            child: Material(color: scheme.surface, elevation: 8, child: child),
           ),
         ),
       ),

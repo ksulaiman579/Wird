@@ -1,3 +1,4 @@
+import '../ui/loading_skeleton.dart';
 import 'package:flutter/material.dart';
 import 'package:wird/l10n/gen/app_localizations.dart';
 
@@ -50,8 +51,8 @@ class _CityPickerScreenState extends ConsumerState<_CityPickerScreen> {
         ),
       ),
       body: citiesAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, stack) => Center(child: Text('Failed to load: $error')),
+        loading: () => const LoadingSkeleton(),
+        error: (error, stack) => Center(child: Text(AppLocalizations.of(context).commonFailedToLoad('$error'))),
         data: (cities) {
           final query = _query.trim().toLowerCase();
           final matches = query.isEmpty

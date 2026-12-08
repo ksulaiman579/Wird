@@ -1,15 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show SystemUiOverlayStyle;
+import 'package:go_router/go_router.dart';
 import 'package:wird/l10n/gen/app_localizations.dart';
 
-import 'package:go_router/go_router.dart';
-
 import '../../core/theme/app_theme.dart';
+import '../ui/app_icon.dart';
 
-/// The Home tab's chrome header (M23.2 design spec): a profile roundel
-/// (left, opens More/Settings), the calligraphic Arabic wordmark centered,
-/// and a bell (right, opens notification settings). Other screens keep
-/// [GlassAppBar] for now — the inner-screen header variant (back + title +
-/// subtitle + gold underline) arrives with the hub-page work in M23.4.
+/// The Today tab's header (Wird 2.0): the Wird mark and name on the start
+/// side, search and settings on the end side, on the plain page colour.
 class WirdHomeHeader extends StatelessWidget implements PreferredSizeWidget {
   const WirdHomeHeader({super.key});
 
@@ -18,53 +16,50 @@ class WirdHomeHeader extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    final glass = Theme.of(context).extension<GlassTheme>() ?? GlassTheme.light;
-    final gold = glass.chromeForeground;
+    final theme = Theme.of(context);
+    final glass = theme.extension<GlassTheme>() ?? GlassTheme.light;
+    final l = AppLocalizations.of(context);
+    final fg = glass.barForeground;
 
-    return Container(
-      color: glass.chromeColor,
-      child: SafeArea(
-        bottom: false,
-        child: SizedBox(
-          height: kToolbarHeight,
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              Align(
-                alignment: Alignment.center,
-                child: Text(
-                  'وِرد',
-                  style: TextStyle(
-                    fontFamily: 'UthmanicHafs',
-                    fontSize: 26,
-                    color: gold,
-                  ),
-                ),
+    return AppBar(
+      backgroundColor: glass.barColor,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      systemOverlayStyle: theme.brightness == Brightness.light
+          ? SystemUiOverlayStyle.dark
+          : SystemUiOverlayStyle.light,
+      titleSpacing: WirdSpace.lg,
+      title: Row(
+        children: [
+          const WirdLogo(size: 30),
+          const SizedBox(width: WirdSpace.sm),
+          ExcludeSemantics(
+            child: Text(
+              'WIRD',
+              style: TextStyle(
+                fontFamily: wirdUiFont,
+                fontWeight: FontWeight.w700,
+                fontSize: 18,
+                letterSpacing: 2.4,
+                color: theme.colorScheme.primary,
               ),
-              Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: IconButton(
-                  icon: CircleAvatar(
-                    radius: 16,
-                    backgroundColor: gold.withValues(alpha: 0.18),
-                    child: Icon(Icons.person_outline, color: gold, size: 18),
-                  ),
-                  tooltip: AppLocalizations.of(context).headerProfileTooltip,
-                  onPressed: () => context.push('/settings'),
-                ),
-              ),
-              Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: IconButton(
-                  icon: Icon(Icons.notifications_outlined, color: gold),
-                  tooltip: AppLocalizations.of(context).headerRemindersTooltip,
-                  onPressed: () => context.push('/settings'),
-                ),
-              ),
-            ],
+            ),
           ),
-        ),
+        ],
       ),
+      actions: [
+        IconButton(
+          tooltip: l.searchTitle,
+          icon: AppIcon(WirdSymbol.search, color: fg),
+          onPressed: () => context.push('/search'),
+        ),
+        IconButton(
+          tooltip: l.headerProfileTooltip,
+          icon: AppIcon(WirdSymbol.settings, color: fg),
+          onPressed: () => context.push('/settings'),
+        ),
+        const SizedBox(width: WirdSpace.xs),
+      ],
     );
   }
 }

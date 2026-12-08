@@ -12,6 +12,7 @@ import '../hadith_reader/hadith_chapter_detail_screen.dart' show GradeBadge;
 import '../../core/prefs/app_language_provider.dart';
 import 'hadith_providers.dart';
 import '../../shared/ui/arabic_prose_text.dart';
+import '../../shared/ui/state_view.dart';
 
 /// The narrator field sometimes already contains a full narration formula
 /// ("It is narrated on the authority of …"); prefixing "Narrated by" then
@@ -19,7 +20,12 @@ import '../../shared/ui/arabic_prose_text.dart';
 String narratorLine(String narrator, {String Function(String)? narratedBy}) {
   final t = narrator.trim();
   final lower = t.toLowerCase();
-  const formulas = ['it is narrated', 'narrated', 'it was narrated', 'on the authority'];
+  const formulas = [
+    'it is narrated',
+    'narrated',
+    'it was narrated',
+    'on the authority',
+  ];
   for (final f in formulas) {
     if (lower.startsWith(f)) return t;
   }
@@ -57,6 +63,8 @@ class _HadithDetailScreenState extends ConsumerState<HadithDetailScreen> {
     final trs = ref.watch(nawawiTranslationsProvider).value ?? const {};
     // Bengali text from the source already includes the narrator line.
     final ownText = trs['${widget.hadithId}']?[lang];
+    final summaries = ref.watch(nawawiSummariesProvider).value ?? const {};
+    final ownSummary = summaries['${widget.hadithId}']?[lang];
 
     return GlassScaffold(
       appBar: GlassAppBar(
@@ -66,23 +74,29 @@ class _HadithDetailScreenState extends ConsumerState<HadithDetailScreen> {
             children: [
               TextSpan(
                 text: '${AppLocalizations.of(context).hadithCollectionNawawi} ',
-                style: TextStyle(color: theme.colorScheme.secondary),
+                style: TextStyle(color: theme.colorScheme.primary),
               ),
               TextSpan(
-                text: AppLocalizations.of(context)
-                    .hadithNumbered(widget.hadithId),
+                text: AppLocalizations.of(
+                  context,
+                ).hadithNumbered(widget.hadithId),
               ),
             ],
           ),
         ),
       ),
       body: hadithAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, stack) => Center(child: Text(AppLocalizations.of(context).commonFailedToLoad('$error'))),
+        loading: () => const LoadingSkeleton(),
+        error: (error, stack) => StateView(
+          kind: StateKind.error,
+          message: AppLocalizations.of(context).commonFailedToLoad('$error'),
+        ),
         data: (hadith) => ListView(
           children: [
-            Text(titles['${widget.hadithId}']?[lang] ?? hadith.titleEnglish,
-                style: theme.textTheme.headlineSmall),
+            Text(
+              titles['${widget.hadithId}']?[lang] ?? hadith.titleEnglish,
+              style: theme.textTheme.headlineSmall,
+            ),
             const SizedBox(height: 8),
             // Authenticity badge (Item A4) — same vetting model as the
             // hadith collections reader (M23.11), derived from the source.
@@ -103,7 +117,9 @@ class _HadithDetailScreenState extends ConsumerState<HadithDetailScreen> {
                 ShareCardButton(
                   passage: () => SharePassage(
                     arabic: hadith.arabic,
-                    translation: showAids ? (ownText ?? hadith.translation) : '',
+                    translation: showAids
+                        ? (ownText ?? hadith.translation)
+                        : '',
                     reference:
                         '${l.hadithNawawiTitle} ${widget.hadithId} · ${hadith.source}',
                     route: '/hadith/nawawi/${widget.hadithId}',
@@ -122,26 +138,9 @@ class _HadithDetailScreenState extends ConsumerState<HadithDetailScreen> {
                 ),
               ],
             ),
-            if (showAids && ownText == null) ...[
-              const SizedBox(height: 8),
-              Text(
-                narratorLine(hadith.narrator, narratedBy: l.hadithNarratedBy),
-                // English text: keep it left-to-right in Urdu/Arabic UIs.
-                textDirection: lang == 'ar' || lang == 'ur'
-                    ? TextDirection.ltr
-                    : null,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: theme.colorScheme.secondary,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ],
             const SizedBox(height: 16),
             GlassCard(
               enableBlur: false,
-              fillColor: theme.brightness == Brightness.light
-                  ? const Color(0xFFF8F0D8)
-                  : null,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -152,22 +151,41 @@ class _HadithDetailScreenState extends ConsumerState<HadithDetailScreen> {
                       hadith.arabic,
                       style: TextStyle(
                         fontFamily: 'UthmanicHafs',
+                        fontFamilyFallback: const ['NotoNaskhArabicUI'],
                         fontSize: 24 * _scale,
                         height: 2.0,
                       ),
                     ),
                   ),
+                  if (showAids && ownText == null) ...[
+                    const SizedBox(height: 20),
+                    Text(
+                      narratorLine(
+                        hadith.narrator,
+                        narratedBy: l.hadithNarratedBy,
+                      ),
+                      // English text: keep it left-to-right in Urdu/Arabic UIs.
+                      textDirection: lang == 'ar' || lang == 'ur'
+                          ? TextDirection.ltr
+                          : null,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: theme.colorScheme.primary,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
                   if (showAids) ...[
                     const SizedBox(height: 20),
                     Text(
                       ownText ?? hadith.translation,
-                      textDirection: ownText == null &&
-                              (lang == 'ar' || lang == 'ur')
+                      textDirection:
+                          ownText == null && (lang == 'ar' || lang == 'ur')
                           ? TextDirection.ltr
                           : null,
                       style: theme.textTheme.bodyLarge?.copyWith(
                         fontSize:
-                            (theme.textTheme.bodyLarge?.fontSize ?? 16) * _scale,
+                            (theme.textTheme.bodyLarge?.fontSize ?? 16) *
+                            _scale,
                         height: 1.5,
                       ),
                     ),
@@ -177,23 +195,26 @@ class _HadithDetailScreenState extends ConsumerState<HadithDetailScreen> {
                 ],
               ),
             ),
-            const SizedBox(height: 16),
-            GlassCard(
-              enableBlur: false,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    l.hadithUnderstand,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
+            // Arabic UI: no English summary until an Arabic one exists.
+            if (ownSummary != null || lang != 'ar') ...[
+              const SizedBox(height: 16),
+              GlassCard(
+                enableBlur: false,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l.hadithUnderstand,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(hadith.summary),
-                ],
+                    const SizedBox(height: 8),
+                    Text(ownSummary ?? hadith.summary),
+                  ],
+                ),
               ),
-            ),
+            ],
           ],
         ),
       ),
@@ -201,6 +222,9 @@ class _HadithDetailScreenState extends ConsumerState<HadithDetailScreen> {
   }
 }
 
-final _isBookmarkedProvider = StreamProvider.autoDispose.family<bool, String>((ref, key) {
+final _isBookmarkedProvider = StreamProvider.autoDispose.family<bool, String>((
+  ref,
+  key,
+) {
   return ref.watch(bookmarkServiceProvider).watchIsBookmarked(key);
 });

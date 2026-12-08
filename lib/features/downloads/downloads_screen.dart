@@ -1,3 +1,4 @@
+import '../../shared/ui/loading_skeleton.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:wird/l10n/gen/app_localizations.dart';
@@ -11,6 +12,8 @@ import '../../core/db/database.dart';
 import '../quran_browser/quran_providers.dart';
 import '../today/today_providers.dart' show srsItemsStreamProvider;
 import 'download_providers.dart';
+import '../../shared/ui/app_icon.dart';
+import '../../shared/ui/state_view.dart';
 
 String _formatBytes(int bytes) {
   if (bytes >= 1024 * 1024 * 1024) {
@@ -38,7 +41,9 @@ class _DownloadsScreenState extends ConsumerState<DownloadsScreen> {
   Widget build(BuildContext context) {
     if (kIsWeb) {
       return Scaffold(
-        appBar: AppBar(title: Text(AppLocalizations.of(context).downloadsTitle)),
+        appBar: AppBar(
+          title: Text(AppLocalizations.of(context).downloadsTitle),
+        ),
         body: Center(
           child: Padding(
             padding: const EdgeInsets.all(24),
@@ -58,8 +63,11 @@ class _DownloadsScreenState extends ConsumerState<DownloadsScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(AppLocalizations.of(context).downloadsTitle)),
       body: metaAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, stack) => Center(child: Text(AppLocalizations.of(context).commonFailedToLoad('$error'))),
+        loading: () => const LoadingSkeleton(),
+        error: (error, stack) => StateView(
+          kind: StateKind.error,
+          message: AppLocalizations.of(context).commonFailedToLoad('$error'),
+        ),
         data: (meta) {
           final ayahCounts = {
             for (final s in meta.surahs) s.number: s.ayahCount,
@@ -77,8 +85,9 @@ class _DownloadsScreenState extends ConsumerState<DownloadsScreen> {
           );
           final states = statesAsync.value ?? const <DownloadStateData>[];
           final statesBySurah = {for (final s in states) s.surahNumber: s};
-          final downloadedCount =
-              plan.where((p) => statesBySurah[p.surah]?.status == 'downloaded').length;
+          final downloadedCount = plan
+              .where((p) => statesBySurah[p.surah]?.status == 'downloaded')
+              .length;
 
           return Column(
             children: [
@@ -98,8 +107,9 @@ class _DownloadsScreenState extends ConsumerState<DownloadsScreen> {
                   itemCount: plan.length,
                   itemBuilder: (context, index) {
                     final surahPlan = plan[index];
-                    final surahMeta =
-                        meta.surahs.firstWhere((s) => s.number == surahPlan.surah);
+                    final surahMeta = meta.surahs.firstWhere(
+                      (s) => s.number == surahPlan.surah,
+                    );
                     final state = statesBySurah[surahPlan.surah];
                     final manager = ref.read(audioDownloadManagerProvider);
 
@@ -161,20 +171,31 @@ class _SummaryCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(AppLocalizations.of(context).downloadsCount(downloadedCount, totalCount)),
+            Text(
+              totalCount == 0
+                  ? AppLocalizations.of(context).downloadsNoPlan
+                  : AppLocalizations.of(
+                      context,
+                    ).downloadsCount(downloadedCount, totalCount),
+            ),
             const SizedBox(height: 8),
-            Text(AppLocalizations.of(context).downloadsSize(_formatBytes(estimatedBytes)),
-                style: Theme.of(context).textTheme.bodySmall),
+            Text(
+              AppLocalizations.of(
+                context,
+              ).downloadsSize(_formatBytes(estimatedBytes)),
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
             const SizedBox(height: 12),
             SegmentedButton<String>(
               segments: [
                 ButtonSegment(
-                    value: 'plan',
-                    label: Text(AppLocalizations.of(context).downloadsMyPlan)),
+                  value: 'plan',
+                  label: Text(AppLocalizations.of(context).downloadsMyPlan),
+                ),
                 ButtonSegment(
-                    value: 'full',
-                    label:
-                        Text(AppLocalizations.of(context).downloadsFullQuran)),
+                  value: 'full',
+                  label: Text(AppLocalizations.of(context).downloadsFullQuran),
+                ),
               ],
               selected: {scope},
               onSelectionChanged: (s) => onScopeChanged(s.first),
@@ -182,11 +203,16 @@ class _SummaryCard extends StatelessWidget {
             const SizedBox(height: 12),
             DropdownButtonFormField<String>(
               initialValue: reciter,
+              isExpanded: true,
               decoration: InputDecoration(
-                  labelText: AppLocalizations.of(context).readerReciter),
+                labelText: AppLocalizations.of(context).readerReciter,
+              ),
               items: [
                 for (final entry in reciters.entries)
-                  DropdownMenuItem(value: entry.key, child: Text(entry.value)),
+                  DropdownMenuItem(
+                    value: entry.key,
+                    child: Text(entry.value, overflow: TextOverflow.ellipsis),
+                  ),
               ],
               onChanged: (v) {
                 if (v != null) onReciterChanged(v);
@@ -237,13 +263,26 @@ class _SurahDownloadRow extends StatelessWidget {
               _ => AppLocalizations.of(context).libraryNotDownloaded,
             }),
       trailing: switch (status) {
-        'downloading' =>
-          IconButton(icon: const Icon(Icons.pause_rounded), onPressed: onPause),
-        'paused' =>
-          IconButton(icon: const Icon(Icons.play_arrow_rounded), onPressed: onResume),
-        'downloaded' =>
-          IconButton(icon: const Icon(Icons.delete_outline_rounded), onPressed: onDelete),
-        _ => IconButton(icon: const Icon(Icons.download_rounded), onPressed: onDownload),
+        'downloading' => IconButton(
+          tooltip: AppLocalizations.of(context).commonPause,
+          icon: const AppIcon(WirdSymbol.pause),
+          onPressed: onPause,
+        ),
+        'paused' => IconButton(
+          tooltip: AppLocalizations.of(context).commonPlay,
+          icon: const AppIcon(WirdSymbol.play),
+          onPressed: onResume,
+        ),
+        'downloaded' => IconButton(
+          tooltip: AppLocalizations.of(context).commonDelete,
+          icon: const Icon(Icons.delete_outline_rounded),
+          onPressed: onDelete,
+        ),
+        _ => IconButton(
+          tooltip: AppLocalizations.of(context).commonDownload,
+          icon: const AppIcon(WirdSymbol.download),
+          onPressed: onDownload,
+        ),
       },
     );
   }

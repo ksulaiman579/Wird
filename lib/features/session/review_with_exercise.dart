@@ -1,3 +1,4 @@
+import '../../shared/ui/loading_skeleton.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -26,8 +27,7 @@ class ReviewWithExercise extends ConsumerStatefulWidget {
   final DateTime now;
 
   @override
-  ConsumerState<ReviewWithExercise> createState() =>
-      _ReviewWithExerciseState();
+  ConsumerState<ReviewWithExercise> createState() => _ReviewWithExerciseState();
 }
 
 class _ReviewWithExerciseState extends ConsumerState<ReviewWithExercise> {
@@ -39,12 +39,15 @@ class _ReviewWithExerciseState extends ConsumerState<ReviewWithExercise> {
       return ReviewFlow(item: widget.item, onGraded: widget.onGraded);
     }
 
-    final contentAsync = ref.watch(sessionItemContentProvider(
-      (widget.item.contentType, widget.item.contentKey),
-    ));
+    final contentAsync = ref.watch(
+      sessionItemContentProvider((
+        widget.item.contentType,
+        widget.item.contentKey,
+      )),
+    );
 
     return contentAsync.when(
-      loading: () => const Center(child: CircularProgressIndicator()),
+      loading: () => const LoadingSkeleton(),
       error: (_, _) => ReviewFlow(item: widget.item, onGraded: widget.onGraded),
       data: (content) {
         final seed = exerciseSeedFor(widget.item.contentKey, widget.now);

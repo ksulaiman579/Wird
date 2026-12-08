@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none"><defs>
+ <linearGradient id="green" x1="70" y1="55" x2="430" y2="470" gradientUnits="userSpaceOnUse"><stop stop-color="#24634E"/><stop offset="1" stop-color="#10382D"/></linearGradient>
+ <linearGradient id="gold" x1="120" y1="60" x2="390" y2="455" gradientUnits="userSpaceOnUse"><stop stop-color="#E8D6A9"/><stop offset=".5" stop-color="#C5A66A"/><stop offset="1" stop-color="#9F793B"/></linearGradient>
+ <linearGradient id="sage" x1="90" y1="50" x2="430" y2="440" gradientUnits="userSpaceOnUse"><stop stop-color="#DCE8DD"/><stop offset="1" stop-color="#8FAF9B"/></linearGradient>
+ <linearGradient id="ivory" x1="80" y1="70" x2="430" y2="450" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1EADB"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="8"/></filter>
+ <filter id="softshadow" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="4"/></filter>
+</defs>
+ <circle cx="256" cy="256" r="205" fill="url(#green)" stroke="url(#gold)" stroke-width="6"/>
+ <circle cx="256" cy="256" r="180" stroke="#E8D6A9" stroke-opacity=".5" stroke-width="3" stroke-dasharray="3 14"/>
+ <path d="M297 101 C250 116 222 158 227 207 C233 269 291 304 346 281 C324 324 277 352 226 335 C158 312 129 234 157 169 C184 108 246 80 297 101Z" fill="url(#gold)"/>
+ <path d="M361 290 V365 M329 365 H393 M341 290 H381 L373 262 H349 Z" stroke="#E8D6A9" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="#C5A66A"/>
+ <path d="M351 263 V225 Q361 209 371 225 V263" stroke="#E8D6A9" stroke-width="6" fill="none"/>
+ <path d="M361 238 C350 251 354 262 361 268 C368 262 372 251 361 238Z" fill="#F7F6F0"/>
+ <circle cx="129" cy="139" r="5" fill="#E8D6A9"/><circle cx="386" cy="165" r="7" fill="#E8D6A9"/><circle cx="168" cy="270" r="4" fill="#E8D6A9"/>
+ <path d="M112 388 Q146 360 170 385 M402 388 Q368 360 344 385" stroke="#8FAF9B" stroke-width="8" stroke-linecap="round" fill="none"/>
+</svg>

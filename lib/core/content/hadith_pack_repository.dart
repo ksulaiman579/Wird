@@ -31,7 +31,17 @@ const hadithCollections = <String, String>{
   'nasai': 'Sunan an-Nasai',
   'ibnmajah': 'Sunan Ibn Majah',
   'malik': 'Muwatta Malik',
+  'hadeethenc': 'Encyclopedia of Translated Prophetic Hadiths',
 };
+
+/// HadeethEnc (hadeethenc.com): authentic hadith with explanations, in every
+/// app language. Built by tool/build_hadeethenc_pack.py from its free API
+/// (free reuse with attribution) and served as one ready-made pack per
+/// language from the Wird GitHub release 'hadeethenc-v1'.
+const hadeethEncCollection = 'hadeethenc';
+const _hadeethEncBase =
+    'https://github.com/ksulaiman579/Wird/releases/download/hadeethenc-v1';
+const _hadeethEncLangs = {'en', 'ur', 'hi', 'bn', 'ml', 'fil'};
 
 const hadithCollectionDescriptions = <String, String>{
   'bukhari':
@@ -48,6 +58,8 @@ const hadithCollectionDescriptions = <String, String>{
       'The sixth canonical Hadith collection, compiled by Ibn Majah al-Qazwini.',
   'malik':
       'One of the earliest legal and Hadith compilations by Imam Malik ibn Anas.',
+  'hadeethenc':
+      'Simplified explanations and clear translations of the authentic Prophetic hadiths.',
 };
 
 /// Hadith actually shown per collection — the source's entries minus the
@@ -60,6 +72,7 @@ const hadithCollectionCounts = <String, int>{
   'nasai': 5679,
   'ibnmajah': 4340,
   'malik': 1829,
+  'hadeethenc': 2328,
 };
 
 /// App languages the source also translates every collection into
@@ -92,8 +105,20 @@ class HadithEntry {
     required this.grades,
     required this.sharh,
     this.translations = const {},
+    this.refNumber,
   });
   final num number;
+
+  /// The source's own second number ("arabicnumber") — for Sahih Muslim
+  /// this is Fuad ʿAbd al-Bāqī's numbering, the one people cite (8.01 =
+  /// hadith 8, first chain). Null when the source gives none (WQA-013).
+  final num? refNumber;
+
+  /// The commonly cited number (whole part of [refNumber]), or null.
+  int? get citedNumber {
+    final n = refNumber?.floor();
+    return (n == null || n <= 0) ? null : n;
+  }
   final String arabic;
   final String translation;
   final List<dynamic> grades;
@@ -166,6 +191,10 @@ class HadithPackRepository {
     }
     await _upsertStatus(collection, status: 'downloading', progress: 0);
 
+    if (collection == hadeethEncCollection) {
+      return _installHadeethEnc();
+    }
+
     try {
       // Supabase content bucket first, jsdelivr as fallback (Item 1.27).
       final arabic = await _fetchBody(ContentSource.candidates(
@@ -215,6 +244,43 @@ class HadithPackRepository {
       final hadCopy = (await _packRow(collection))?.data != null;
       await _upsertStatus(
         collection,
+        status: hadCopy ? 'downloaded' : 'failed',
+        progress: hadCopy ? 1 : 0,
+      );
+      rethrow;
+    }
+  }
+
+  /// HadeethEnc comes ready-made: one pack per app language (English for
+  /// any language it doesn't have), checked and stored as-is.
+  Future<void> _installHadeethEnc() async {
+    final lang = _currentLanguage();
+    final file = _hadeethEncLangs.contains(lang) ? lang : 'en';
+    try {
+      final pack = await _fetchBody(
+          ['$_hadeethEncBase/hadeethenc-$file.min.json']);
+      final decoded = await _offThread(_decodeMap, pack.length, pack);
+      final chapters = decoded['chapters'] as Map<String, dynamic>?;
+      final count = chapters?.values.fold<int>(
+              0, (n, c) => n + ((c as Map)['hadith'] as List).length) ??
+          0;
+      if (decoded['collection'] != hadeethEncCollection || count < 100) {
+        throw HadithPackValidationError('HadeethEnc pack looks incomplete');
+      }
+      await _upsertStatus(
+        hadeethEncCollection,
+        status: 'downloaded',
+        progress: 1,
+        data: pack,
+        sha256: sha256.convert(utf8.encode(pack)).toString(),
+        installedAt: DateTime.now(),
+      );
+      _decodedCache.remove(hadeethEncCollection);
+      _langsCache.remove(hadeethEncCollection);
+    } catch (_) {
+      final hadCopy = (await _packRow(hadeethEncCollection))?.data != null;
+      await _upsertStatus(
+        hadeethEncCollection,
         status: hadCopy ? 'downloaded' : 'failed',
         progress: hadCopy ? 1 : 0,
       );
@@ -334,6 +400,7 @@ class HadithPackRepository {
           translation: h['translation'] as String,
           grades: h['grades'] as List<dynamic>,
           sharh: h['sharh'] as String?,
+          refNumber: h['ref'] as num?,
           translations: {
             for (final e in ((h['tr'] as Map<String, dynamic>?) ?? const {})
                 .entries)
@@ -457,12 +524,13 @@ String buildHadithPackJson(Map<String, Object> args) {
 }
 
 /// Bumped when the way hadith are filed into books changes, so installed
-/// packs built the old way get rebuilt (2 = narrowest range, WQA-004).
-const hadithGroupingVersion = 2;
+/// packs built the old way get rebuilt (2 = narrowest range, WQA-004;
+/// 3-4 = keeps the source's ʿAbd al-Bāqī number for Muslim, WQA-013).
+const hadithGroupingVersion = 4;
 
 /// Collections whose upstream ranges overlap, so packs built before
 /// grouping version 2 have hadith under the wrong book.
-const _regroupCollections = {'tirmidhi', 'ibnmajah'};
+const _regroupCollections = {'tirmidhi', 'ibnmajah', 'muslim'};
 
 Map<String, dynamic> validateAndGroupHadith(
   Map<String, dynamic> arabic,
@@ -552,10 +620,16 @@ Map<String, dynamic> validateAndGroupHadith(
       'translation': englishText,
       'grades': englishByNum[n]!['grades'] ?? const [],
       'sharh': null,
+      'ref': ?_refNumber(arabicByNum[n]!['arabicnumber']),
     });
   }
   return chapters;
 }
+
+/// The source's second number; the Arabic edition stores it as text
+/// ("8.01"), others as a number.
+num? _refNumber(Object? v) =>
+    v is num ? v : (v is String ? num.tryParse(v.trim()) : null);
 
 bool _sameNumberSet(Iterable<num> a, Iterable<num> b) {
   final setA = a.toSet();

@@ -1,3 +1,4 @@
+import '../../shared/ui/loading_skeleton.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -12,6 +13,8 @@ import '../../core/l10n/dates.dart';
 import '../../core/l10n/format.dart';
 import '../../shared/glass/glass.dart';
 import '../../shared/share/share_card.dart';
+import '../../shared/ui/app_icon.dart';
+import '../../shared/ui/state_view.dart';
 
 /// The saved plan: start date + number of days, plus days ticked off.
 class KhatmahState {
@@ -192,7 +195,7 @@ class _KhatmahScreenState extends ConsumerState<KhatmahScreen> {
         const SizedBox(height: 8),
         TextButton.icon(
           onPressed: _pickDate,
-          icon: const Icon(Icons.event_rounded),
+          icon: const AppIcon(WirdSymbol.calendar),
           label: Text(l.khatmahPickDate),
         ),
         const SizedBox(height: 8),
@@ -222,8 +225,8 @@ class _PlanView extends ConsumerWidget {
     final notStarted = DateTime.now().isBefore(plan.start!);
 
     return portionsAsync.when(
-      loading: () => const Center(child: CircularProgressIndicator()),
-      error: (e, st) => Center(child: Text(l.commonFailedToLoad('$e'))),
+      loading: () => const LoadingSkeleton(),
+      error: (e, st) => StateView(kind: StateKind.error, message: l.commonFailedToLoad('$e')),
       data: (portions) => ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -241,7 +244,7 @@ class _PlanView extends ConsumerWidget {
             children: [
               Expanded(
                 child: OutlinedButton.icon(
-                  icon: const Icon(Icons.share_outlined),
+                  icon: const AppIcon(WirdSymbol.share),
                   label: Text(l.khatmahShare),
                   onPressed: () => SharePlus.instance.share(ShareParams(
                     text: '${l.khatmahShareText(plan.days!, formatDateLocalized(context, plan.start!))}\n'
@@ -344,7 +347,7 @@ class KhatmahTodayCard extends ConsumerWidget {
         onTap: () => context.push('/khatmah'),
         child: Row(
           children: [
-            Icon(done ? Icons.check_circle_rounded : Icons.menu_book_rounded,
+            AppIcon(done ? WirdSymbol.check : WirdSymbol.quran,
                 color: Theme.of(context).colorScheme.primary),
             const SizedBox(width: 12),
             Expanded(
@@ -358,7 +361,7 @@ class KhatmahTodayCard extends ConsumerWidget {
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right_rounded),
+            const AppIcon(WirdSymbol.chevronRight),
           ],
         ),
       ),

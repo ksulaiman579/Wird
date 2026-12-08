@@ -12,7 +12,13 @@ enum WirdGlyph { book, minaret, scale, compass, misbaha, scroll, palms }
 /// [color] (defaults to the current gold accent) — the icon used in
 /// [HubCard]s, section headers, and nav accents.
 class WirdIcon extends StatelessWidget {
-  const WirdIcon(this.glyph, {super.key, this.size = 32, this.color, this.strokeWidth = 1.6});
+  const WirdIcon(
+    this.glyph, {
+    super.key,
+    this.size = 32,
+    this.color,
+    this.strokeWidth = 1.6,
+  });
 
   final WirdGlyph glyph;
   final double size;
@@ -26,7 +32,11 @@ class WirdIcon extends StatelessWidget {
       width: size,
       height: size,
       child: CustomPaint(
-        painter: _WirdGlyphPainter(glyph: glyph, color: tint, strokeWidth: strokeWidth),
+        painter: _WirdGlyphPainter(
+          glyph: glyph,
+          color: tint,
+          strokeWidth: strokeWidth,
+        ),
       ),
     );
   }
@@ -92,7 +102,14 @@ class _WirdGlyphPainter extends CustomPainter {
     final w = s.width, h = s.height;
     canvas
       ..drawLine(Offset(w * 0.5, h * 0.06), Offset(w * 0.5, h * 0.18), p)
-      ..drawOval(Rect.fromCenter(center: Offset(w * 0.5, h * 0.22), width: w * 0.1, height: w * 0.1), p)
+      ..drawOval(
+        Rect.fromCenter(
+          center: Offset(w * 0.5, h * 0.22),
+          width: w * 0.1,
+          height: w * 0.1,
+        ),
+        p,
+      )
       ..drawLine(Offset(w * 0.38, h * 0.32), Offset(w * 0.62, h * 0.32), p)
       ..drawLine(Offset(w * 0.4, h * 0.32), Offset(w * 0.4, h * 0.72), p)
       ..drawLine(Offset(w * 0.6, h * 0.32), Offset(w * 0.6, h * 0.72), p)
@@ -148,7 +165,14 @@ class _WirdGlyphPainter extends CustomPainter {
       canvas.drawCircle(bead, w * 0.045, p);
     }
     canvas.drawLine(center, Offset(w * 0.5, h * 0.92), p);
-    canvas.drawOval(Rect.fromCenter(center: Offset(w * 0.5, h * 0.92), width: w * 0.08, height: h * 0.1), p);
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(w * 0.5, h * 0.92),
+        width: w * 0.08,
+        height: h * 0.1,
+      ),
+      p,
+    );
   }
 
   void _paintScroll(Canvas canvas, Size s, Paint p) {
@@ -158,10 +182,34 @@ class _WirdGlyphPainter extends CustomPainter {
       ..drawLine(Offset(w * 0.22, h * 0.8), Offset(w * 0.78, h * 0.8), p)
       ..drawLine(Offset(w * 0.22, h * 0.2), Offset(w * 0.22, h * 0.8), p)
       ..drawLine(Offset(w * 0.78, h * 0.2), Offset(w * 0.78, h * 0.8), p)
-      ..drawArc(Rect.fromCircle(center: Offset(w * 0.14, h * 0.2), radius: w * 0.08), 1.57, 3.14, false, p)
-      ..drawArc(Rect.fromCircle(center: Offset(w * 0.14, h * 0.8), radius: w * 0.08), -1.57, 3.14, false, p)
-      ..drawArc(Rect.fromCircle(center: Offset(w * 0.86, h * 0.2), radius: w * 0.08), -1.57, -3.14, false, p)
-      ..drawArc(Rect.fromCircle(center: Offset(w * 0.86, h * 0.8), radius: w * 0.08), 1.57, -3.14, false, p);
+      ..drawArc(
+        Rect.fromCircle(center: Offset(w * 0.14, h * 0.2), radius: w * 0.08),
+        1.57,
+        3.14,
+        false,
+        p,
+      )
+      ..drawArc(
+        Rect.fromCircle(center: Offset(w * 0.14, h * 0.8), radius: w * 0.08),
+        -1.57,
+        3.14,
+        false,
+        p,
+      )
+      ..drawArc(
+        Rect.fromCircle(center: Offset(w * 0.86, h * 0.2), radius: w * 0.08),
+        -1.57,
+        -3.14,
+        false,
+        p,
+      )
+      ..drawArc(
+        Rect.fromCircle(center: Offset(w * 0.86, h * 0.8), radius: w * 0.08),
+        1.57,
+        -3.14,
+        false,
+        p,
+      );
   }
 
   void _paintPalms(Canvas canvas, Size s, Paint p) {
@@ -172,10 +220,30 @@ class _WirdGlyphPainter extends CustomPainter {
     // (24px), unlike the earlier detached squiggles.
     final bowl = Path()
       ..moveTo(w * 0.5, h * 0.52) // deep top-centre notch where the palms part
-      ..quadraticBezierTo(w * 0.42, h * 0.26, w * 0.24, h * 0.30) // left fingers up to tip
-      ..quadraticBezierTo(w * 0.06, h * 0.42, w * 0.5, h * 0.86) // outer-left sweep to wrist
-      ..quadraticBezierTo(w * 0.94, h * 0.42, w * 0.76, h * 0.30) // outer-right up to tip
-      ..quadraticBezierTo(w * 0.58, h * 0.26, w * 0.5, h * 0.52) // right fingers back to notch
+      ..quadraticBezierTo(
+        w * 0.42,
+        h * 0.26,
+        w * 0.24,
+        h * 0.30,
+      ) // left fingers up to tip
+      ..quadraticBezierTo(
+        w * 0.06,
+        h * 0.42,
+        w * 0.5,
+        h * 0.86,
+      ) // outer-left sweep to wrist
+      ..quadraticBezierTo(
+        w * 0.94,
+        h * 0.42,
+        w * 0.76,
+        h * 0.30,
+      ) // outer-right up to tip
+      ..quadraticBezierTo(
+        w * 0.58,
+        h * 0.26,
+        w * 0.5,
+        h * 0.52,
+      ) // right fingers back to notch
       ..close();
     canvas.drawPath(bowl, p);
   }

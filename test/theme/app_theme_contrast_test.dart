@@ -121,7 +121,24 @@ void main() {
         }
       });
 
-      test('${entry.key}: chrome foreground (gold) on chrome (emerald) is AA',
+      test('${entry.key}: app/tab bar text and selected tab are AA', () {
+        expect(contrastRatio(glass.barForeground, glass.barColor),
+            greaterThanOrEqualTo(_minTextContrast));
+        expect(contrastRatio(glass.barSelected, glass.barColor),
+            greaterThanOrEqualTo(_minTextContrast));
+      });
+
+      test('${entry.key}: secondary text is AA on page and on cards', () {
+        final muted = theme.colorScheme.onSurfaceVariant;
+        expect(contrastRatio(muted, glass.backgroundGradient.first),
+            greaterThanOrEqualTo(_minTextContrast));
+        expect(contrastRatio(muted, glass.fillColor),
+            greaterThanOrEqualTo(_minTextContrast));
+        expect(contrastRatio(onSurface, theme.colorScheme.primaryContainer),
+            greaterThanOrEqualTo(_minTextContrast));
+      });
+
+      test('${entry.key}: chrome foreground on chrome band is AA',
           () {
         // App-bar titles and nav labels are normal-size text on the M21.5
         // chrome band — full 4.5:1, not the large-text discount.

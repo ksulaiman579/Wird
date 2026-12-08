@@ -5,6 +5,9 @@ import '../../core/content/dua_repository.dart';
 import '../../core/content/hadith_repository.dart';
 import '../../core/content/models/dua_models.dart';
 import '../../core/content/quran_repository.dart';
+import '../../core/content/translation_pack_service.dart';
+import '../../core/prefs/app_language_provider.dart';
+import '../hadith/hadith_providers.dart' show nawawiTitlesProvider;
 
 /// Display-ready content for one session queue entry, keyed by the item's
 /// (contentType, contentKey) so quran/hadith/dua all render through the
@@ -44,22 +47,26 @@ class SessionItemContent {
 }
 
 final sessionItemContentProvider =
-    FutureProvider.family<SessionItemContent, (String, String)>(
-        (ref, key) async {
-  final (contentType, contentKey) = key;
-  switch (contentType) {
-    case 'quran':
-      return _loadQuranContent(ref, contentKey);
-    case 'hadith':
-      return _loadHadithContent(ref, contentKey);
-    case 'dua':
-      return _loadDuaContent(ref, contentKey);
-    default:
-      throw ArgumentError('unknown contentType: $contentType');
-  }
-});
+    FutureProvider.family<SessionItemContent, (String, String)>((
+      ref,
+      key,
+    ) async {
+      final (contentType, contentKey) = key;
+      switch (contentType) {
+        case 'quran':
+          return _loadQuranContent(ref, contentKey);
+        case 'hadith':
+          return _loadHadithContent(ref, contentKey);
+        case 'dua':
+          return _loadDuaContent(ref, contentKey);
+        default:
+          throw ArgumentError('unknown contentType: $contentType');
+      }
+    });
 
 Future<SessionItemContent> _loadQuranContent(Ref ref, String contentKey) async {
+  // Watched before any await so the title follows a language change.
+  final lang = ref.watch(appLanguageProvider).value ?? 'en';
   final parsed = parseQuranContentKey(contentKey);
   if (parsed == null) {
     throw StateError('Unreadable Quran item "$contentKey"');
@@ -72,10 +79,11 @@ Future<SessionItemContent> _loadQuranContent(Ref ref, String contentKey) async {
   final meta = await quranRepo.loadMeta();
   final surahMeta = meta.surahs.firstWhere((s) => s.number == surahNumber);
   final surah = await quranRepo.loadSurah(surahNumber);
-  final ayahs = surah.ayahs
-      .where((a) => a.ayah >= startAyah && a.ayah <= endAyah)
-      .toList()
-    ..sort((a, b) => a.ayah.compareTo(b.ayah));
+  final ayahs =
+      surah.ayahs
+          .where((a) => a.ayah >= startAyah && a.ayah <= endAyah)
+          .toList()
+        ..sort((a, b) => a.ayah.compareTo(b.ayah));
 
   final distractorWordPool = [
     for (final a in surah.ayahs)
@@ -83,11 +91,17 @@ Future<SessionItemContent> _loadQuranContent(Ref ref, String contentKey) async {
         ...a.arabic.split(RegExp(r'\s+')).where((w) => w.isNotEmpty),
   ];
 
+  // Arabic-script UI shows the Arabic surah name, others the transliteration.
+  final surahName = (lang == 'ar' || lang == 'ur')
+      ? surahMeta.nameArabic
+      : surahMeta.nameTransliterated;
+
   return SessionItemContent(
-    title: '${surahMeta.nameTransliterated} '
+    title:
+        '$surahName '
         '$startAyah${endAyah != startAyah ? '-$endAyah' : ''}',
     arabicSegments: [for (final a in ayahs) a.arabic],
-    translationSegments: [for (final a in ayahs) a.translation],
+    translationSegments: await _translationsFor(ref, lang, surahNumber, ayahs),
     transliterationSegments: [for (final a in ayahs) a.transliteration],
     distractorWordPool: distractorWordPool,
     ayahNumbers: [for (final a in ayahs) a.ayah],
@@ -95,7 +109,10 @@ Future<SessionItemContent> _loadQuranContent(Ref ref, String contentKey) async {
 }
 
 Future<SessionItemContent> _loadHadithContent(
-    Ref ref, String contentKey) async {
+  Ref ref,
+  String contentKey,
+) async {
+  final lang = ref.watch(appLanguageProvider).value ?? 'en';
   // Format: h:<collection>:<n>, e.g. h:nawawi:1. Only the Nawawi 42 is
   // wired into SRS today (M13.5 wires the new downloadable collections
   // into the reader, not the review queue).
@@ -104,12 +121,17 @@ Future<SessionItemContent> _loadHadithContent(
   final id = int.parse(rest.substring(collection.length + 1));
   if (collection != 'nawawi') {
     throw UnimplementedError(
-        'SRS review for hadith collection "$collection" not yet supported');
+      'SRS review for hadith collection "$collection" not yet supported',
+    );
   }
   final hadith = await ref.read(hadithRepositoryProvider).loadById(id);
 
+  // Chapter title in the app language where the bundled titles have it.
+  final titles = await ref.read(nawawiTitlesProvider.future);
+  final title = titles['${hadith.id}']?[lang] ?? hadith.titleEnglish;
+
   return SessionItemContent(
-    title: 'Hadith ${hadith.id}: ${hadith.titleEnglish}',
+    title: '${hadith.id}. $title',
     arabicSegments: [hadith.arabic],
     translationSegments: [hadith.translation],
     meaningNote: hadith.summary,
@@ -117,6 +139,7 @@ Future<SessionItemContent> _loadHadithContent(
 }
 
 Future<SessionItemContent> _loadDuaContent(Ref ref, String contentKey) async {
+  final lang = ref.watch(appLanguageProvider).value ?? 'en';
   final id = contentKey.substring('d:'.length);
   final duaRepo = ref.read(duaRepositoryProvider);
 
@@ -140,7 +163,7 @@ Future<SessionItemContent> _loadDuaContent(Ref ref, String contentKey) async {
   return SessionItemContent(
     title: found.reference,
     arabicSegments: [found.arabic],
-    translationSegments: [found.translation],
+    translationSegments: [found.translationFor(lang)],
     meaningNote: found.reference,
   );
 }
@@ -150,4 +173,50 @@ Dua? _findDua(Iterable<Dua> duas, String id) {
     if (d.id == id) return d;
   }
   return null;
+}
+
+/// The meaning step in the learner's language: an installed translation
+/// pack for the app language if there is one, otherwise the bundled
+/// English (audit D4, 2026-11-27).
+Future<List<String>> _translationsFor(
+  Ref ref,
+  String lang,
+  int surah,
+  List<dynamic> ayahs,
+) async {
+  final english = [for (final a in ayahs) a.translation as String];
+  if (lang == 'en') return english;
+  const iso3 = {
+    'hi': 'hin',
+    'ml': 'mal',
+    'ur': 'urd',
+    'bn': 'ben',
+    'ar': 'ara',
+    'fil': 'fil',
+  };
+  try {
+    final svc = ref.read(translationPackServiceProvider);
+    final allow = await svc.loadAllowlist();
+    final installed = await svc.installedEditionIds();
+    final ed = allow.editions
+        .where(
+          (e) =>
+              installed.contains(e.id) &&
+              (e.languageCode == lang || e.languageCode == iso3[lang]),
+        )
+        .firstOrNull;
+    if (ed == null) return english;
+    final out = <String>[];
+    for (var i = 0; i < ayahs.length; i++) {
+      final t = await svc.extraTranslationFor(
+        editionId: ed.id,
+        surah: surah,
+        ayah: ayahs[i].ayah as int,
+      );
+      out.add((t == null || t.isEmpty) ? english[i] : t);
+    }
+    return out;
+  } catch (_) {
+    return english;
+  }
 }

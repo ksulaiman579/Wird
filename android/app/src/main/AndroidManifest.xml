@@ -4,10 +4,17 @@
          INTERNET into the debug/profile manifests, so a release build must
          declare it explicitly. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Background Quran recitation (audio_service): keeps playing with the
+         screen off, with a media notification. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <!-- In-app self-update: install the downloaded APK via the system installer. -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <!-- Coarse only: prayer times and qibla need city-level accuracy (WQA-023). -->
     <!-- Adhan (U9): surface the full-screen in-app adhan player at prayer time
          so the call can be silenced with one tap instead of playing as an
          un-stoppable notification channel sound. -->
@@ -24,6 +31,7 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <application
+        android:enableOnBackInvokedCallback="true"
         android:label="Wird"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
@@ -77,6 +85,23 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
+
+        <!-- audio_service: background recitation + lock-screen controls. -->
+        <service
+            android:name="com.ryanheise.audioservice.AudioService"
+            android:foregroundServiceType="mediaPlayback"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.media.browse.MediaBrowserService" />
+            </intent-filter>
+        </service>
+        <receiver
+            android:name="com.ryanheise.audioservice.MediaButtonReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MEDIA_BUTTON" />
+            </intent-filter>
+        </receiver>
 
         <!-- android_alarm_manager_plus: background alarm service + receivers
              for the periodic update/announcement check. -->

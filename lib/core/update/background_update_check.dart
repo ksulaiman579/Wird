@@ -74,7 +74,11 @@ Future<bool> runUpdateCheck() async {
     }
 
     final ann = await fetchAnnouncement(client);
-    if (ann != null &&
+    // New install: mark the current announcement seen, don't show it
+    // (WQA-038, same rule as the in-app gate).
+    if (ann != null && prefs.getInt(prefLastSeenAnnouncementId) == null) {
+      await prefs.setInt(prefLastSeenAnnouncementId, ann.id);
+    } else if (ann != null &&
         shouldNotifyAnnouncement(
           latestId: ann.id,
           lastSeenId: prefs.getInt(prefLastSeenAnnouncementId) ?? 0,

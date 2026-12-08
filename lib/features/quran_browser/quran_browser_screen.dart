@@ -1,3 +1,4 @@
+import '../../shared/ui/loading_skeleton.dart';
 import 'package:flutter/material.dart';
 import 'package:wird/l10n/gen/app_localizations.dart';
 
@@ -10,13 +11,15 @@ import '../../shared/glass/glass.dart';
 import 'mark_memorized_controller.dart';
 import 'quran_providers.dart';
 import '../../core/search/arabic_normalizer.dart';
+import '../../shared/ui/app_icon.dart';
+import '../../shared/ui/state_view.dart';
+import '../../shared/ui/peek_preview.dart';
 
 class QuranBrowserScreen extends ConsumerStatefulWidget {
   const QuranBrowserScreen({super.key});
 
   @override
-  ConsumerState<QuranBrowserScreen> createState() =>
-      _QuranBrowserScreenState();
+  ConsumerState<QuranBrowserScreen> createState() => _QuranBrowserScreenState();
 }
 
 class _QuranBrowserScreenState extends ConsumerState<QuranBrowserScreen> {
@@ -31,7 +34,7 @@ class _QuranBrowserScreenState extends ConsumerState<QuranBrowserScreen> {
         title: Text(AppLocalizations.of(context).quranTitle),
         actions: [
           IconButton(
-            icon: const Icon(Icons.download_done_rounded),
+            icon: const AppIcon(WirdSymbol.check),
             tooltip: AppLocalizations.of(context).quranMarkJuzMemorized,
             onPressed: _markJuzMemorized,
           ),
@@ -39,8 +42,11 @@ class _QuranBrowserScreenState extends ConsumerState<QuranBrowserScreen> {
       ),
       contentPadding: EdgeInsets.zero,
       body: metaAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, stack) => Center(child: Text(AppLocalizations.of(context).commonFailedToLoad('$error'))),
+        loading: () => const LoadingSkeleton(),
+        error: (error, stack) => StateView(
+          kind: StateKind.error,
+          message: AppLocalizations.of(context).commonFailedToLoad('$error'),
+        ),
         data: (meta) {
           final filtered = _filterSurahs(meta.surahs, _query);
           return Column(
@@ -49,7 +55,7 @@ class _QuranBrowserScreenState extends ConsumerState<QuranBrowserScreen> {
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
                 child: TextField(
                   decoration: InputDecoration(
-                    prefixIcon: const Icon(Icons.search_rounded),
+                    prefixIcon: const AppIcon(WirdSymbol.search),
                     hintText: AppLocalizations.of(context).quranSearchHint,
                     border: const OutlineInputBorder(
                       borderRadius: BorderRadius.all(Radius.circular(16)),
@@ -63,12 +69,69 @@ class _QuranBrowserScreenState extends ConsumerState<QuranBrowserScreen> {
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
                   itemCount: filtered.length,
                   itemBuilder: (context, index) {
+                    final langCode = Localizations.localeOf(
+                      context,
+                    ).languageCode;
+                    final isArabicUi = langCode == 'ar';
                     final surah = filtered[index];
+                    final meaning =
+                        ref
+                            .watch(surahMeaningsProvider)
+                            .value?['${surah.number}']?[langCode] ??
+                        surah.nameEnglish;
                     return Padding(
                       padding: const EdgeInsets.only(bottom: 8),
                       child: GlassCard(
                         enableBlur: false,
                         onTap: () => context.push('/quran/${surah.number}'),
+                        onLongPress: () => showPeekPreview(
+                          context,
+                          content: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                surah.nameArabic,
+                                textDirection: TextDirection.rtl,
+                                style: const TextStyle(
+                                  fontFamily: 'UthmanicHafs',
+                                  fontFamilyFallback: ['NotoNaskhArabicUI'],
+                                  fontSize: 34,
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              if (!isArabicUi)
+                                Text(
+                                  '${surah.number}. ${surah.nameTransliterated} — $meaning',
+                                  textAlign: TextAlign.center,
+                                  textDirection: TextDirection.ltr,
+                                  style: Theme.of(
+                                    context,
+                                  ).textTheme.titleMedium,
+                                ),
+                              const SizedBox(height: 4),
+                              Text(
+                                AppLocalizations.of(
+                                  context,
+                                ).quranAyahsCount(surah.ayahCount),
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                            ],
+                          ),
+                          actions: [
+                            PeekAction(
+                              const AppIcon(WirdSymbol.quran),
+                              AppLocalizations.of(context).surahOpenInReader,
+                              () => context.push(
+                                '/read?surah=${surah.number}&ayah=1',
+                              ),
+                            ),
+                            PeekAction(
+                              const AppIcon(WirdSymbol.read),
+                              AppLocalizations.of(context).commonOpen,
+                              () => context.push('/quran/${surah.number}'),
+                            ),
+                          ],
+                        ),
                         child: Row(
                           children: [
                             CircleAvatar(child: Text('${surah.number}')),
@@ -77,39 +140,62 @@ class _QuranBrowserScreenState extends ConsumerState<QuranBrowserScreen> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(
-                                    '${surah.nameTransliterated} — ${surah.nameEnglish}',
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
+                                  // Arabic UI: the Arabic name only, no English.
+                                  isArabicUi
+                                      ? Text(
+                                          surah.nameArabic,
+                                          style: const TextStyle(
+                                            fontFamily: 'UthmanicHafs',
+                                            fontFamilyFallback: [
+                                              'NotoNaskhArabicUI',
+                                            ],
+                                            fontSize: 20,
+                                          ),
+                                        )
+                                      : Text(
+                                          '${surah.nameTransliterated} — $meaning',
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
                                   Text(
                                     // bidiMetaRow (Item B) keeps each part in
                                     // order under RTL instead of scattering
                                     // the numbers ("ayahs · meccan · Juz 1 7").
                                     bidiMetaRow([
-                                      AppLocalizations.of(context)
-                                          .quranAyahsCount(surah.ayahCount),
+                                      AppLocalizations.of(
+                                        context,
+                                      ).quranAyahsCount(surah.ayahCount),
                                       surah.revelationType == 'meccan'
-                                          ? AppLocalizations.of(context).quranMeccan
-                                          : AppLocalizations.of(context).quranMedinan,
-                                      AppLocalizations.of(context)
-                                          .commonJuzN(surah.startJuz),
+                                          ? AppLocalizations.of(
+                                              context,
+                                            ).quranMeccan
+                                          : AppLocalizations.of(
+                                              context,
+                                            ).quranMedinan,
+                                      AppLocalizations.of(
+                                        context,
+                                      ).commonJuzN(surah.startJuz),
                                     ]),
-                                    style: Theme.of(context).textTheme.bodySmall,
+                                    style: Theme.of(
+                                      context,
+                                    ).textTheme.bodySmall,
                                   ),
                                 ],
                               ),
                             ),
-                            const SizedBox(width: 8),
-                            Directionality(
-                              textDirection: TextDirection.rtl,
-                              child: Text(
-                                surah.nameArabic,
-                                style: const TextStyle(
-                                  fontFamily: 'UthmanicHafs',
-                                  fontSize: 18,
+                            if (!isArabicUi) ...[
+                              const SizedBox(width: 8),
+                              Directionality(
+                                textDirection: TextDirection.rtl,
+                                child: Text(
+                                  surah.nameArabic,
+                                  style: const TextStyle(
+                                    fontFamily: 'UthmanicHafs',
+                                    fontFamilyFallback: ['NotoNaskhArabicUI'],
+                                    fontSize: 18,
+                                  ),
                                 ),
                               ),
-                            ),
+                            ],
                           ],
                         ),
                       ),
@@ -139,9 +225,9 @@ class _QuranBrowserScreenState extends ConsumerState<QuranBrowserScreen> {
       now: DateTime.now(),
     );
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(l.quranMarkedForRevision)),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(l.quranMarkedForRevision)));
   }
 
   List<SurahMeta> _filterSurahs(List<SurahMeta> surahs, String query) {
@@ -187,7 +273,8 @@ class _JuzPickerDialogState extends State<_JuzPickerDialog> {
                   label: Text(l.commonJuzN(n)),
                   selected: _selected.contains(n),
                   onSelected: (v) => setState(
-                      () => v ? _selected.add(n) : _selected.remove(n)),
+                    () => v ? _selected.add(n) : _selected.remove(n),
+                  ),
                 ),
             ],
           ),

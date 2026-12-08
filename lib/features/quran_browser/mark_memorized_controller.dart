@@ -63,7 +63,9 @@ Future<int> markQuranMemorized(
         : existing.map((e) => e.orderIndex).reduce((a, b) => a > b ? a : b) + 1;
 
     for (final group in groups) {
-      await db.into(db.srsItems).insert(
+      await db
+          .into(db.srsItems)
+          .insert(
             SrsItemsCompanion.insert(
               contentType: 'quran',
               contentKey: group.contentKey,

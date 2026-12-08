@@ -15,7 +15,10 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Dua {
 
- String get id; String get arabic; String? get transliteration; String get translation; String get reference; int get repetitions; int get wordCount;
+ String get id; String get arabic; String? get transliteration; String get translation;/// Sourced translations by language code (e.g. 'bn' from the IslamHouse
+/// Bengali edition). Missing languages fall back to [translation].
+ Map<String, String> get translations; String get reference;/// Hadith source from the book's own footnote (Arabic, verbatim).
+ String? get source; int get repetitions; int get wordCount;
 /// Create a copy of Dua
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +31,16 @@ $DuaCopyWith<Dua> get copyWith => _$DuaCopyWithImpl<Dua>(this as Dua, _$identity
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Dua&&(identical(other.id, id) || other.id == id)&&(identical(other.arabic, arabic) || other.arabic == arabic)&&(identical(other.transliteration, transliteration) || other.transliteration == transliteration)&&(identical(other.translation, translation) || other.translation == translation)&&(identical(other.reference, reference) || other.reference == reference)&&(identical(other.repetitions, repetitions) || other.repetitions == repetitions)&&(identical(other.wordCount, wordCount) || other.wordCount == wordCount));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Dua&&(identical(other.id, id) || other.id == id)&&(identical(other.arabic, arabic) || other.arabic == arabic)&&(identical(other.transliteration, transliteration) || other.transliteration == transliteration)&&(identical(other.translation, translation) || other.translation == translation)&&const DeepCollectionEquality().equals(other.translations, translations)&&(identical(other.reference, reference) || other.reference == reference)&&(identical(other.source, source) || other.source == source)&&(identical(other.repetitions, repetitions) || other.repetitions == repetitions)&&(identical(other.wordCount, wordCount) || other.wordCount == wordCount));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,arabic,transliteration,translation,reference,repetitions,wordCount);
+int get hashCode => Object.hash(runtimeType,id,arabic,transliteration,translation,const DeepCollectionEquality().hash(translations),reference,source,repetitions,wordCount);
 
 @override
 String toString() {
-  return 'Dua(id: $id, arabic: $arabic, transliteration: $transliteration, translation: $translation, reference: $reference, repetitions: $repetitions, wordCount: $wordCount)';
+  return 'Dua(id: $id, arabic: $arabic, transliteration: $transliteration, translation: $translation, translations: $translations, reference: $reference, source: $source, repetitions: $repetitions, wordCount: $wordCount)';
 }
 
 
@@ -48,7 +51,7 @@ abstract mixin class $DuaCopyWith<$Res>  {
   factory $DuaCopyWith(Dua value, $Res Function(Dua) _then) = _$DuaCopyWithImpl;
 @useResult
 $Res call({
- String id, String arabic, String? transliteration, String translation, String reference, int repetitions, int wordCount
+ String id, String arabic, String? transliteration, String translation, Map<String, String> translations, String reference, String? source, int repetitions, int wordCount
 });
 
 
@@ -65,14 +68,16 @@ class _$DuaCopyWithImpl<$Res>
 
 /// Create a copy of Dua
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? arabic = null,Object? transliteration = freezed,Object? translation = null,Object? reference = null,Object? repetitions = null,Object? wordCount = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? arabic = null,Object? transliteration = freezed,Object? translation = null,Object? translations = null,Object? reference = null,Object? source = freezed,Object? repetitions = null,Object? wordCount = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,arabic: null == arabic ? _self.arabic : arabic // ignore: cast_nullable_to_non_nullable
 as String,transliteration: freezed == transliteration ? _self.transliteration : transliteration // ignore: cast_nullable_to_non_nullable
 as String?,translation: null == translation ? _self.translation : translation // ignore: cast_nullable_to_non_nullable
-as String,reference: null == reference ? _self.reference : reference // ignore: cast_nullable_to_non_nullable
-as String,repetitions: null == repetitions ? _self.repetitions : repetitions // ignore: cast_nullable_to_non_nullable
+as String,translations: null == translations ? _self.translations : translations // ignore: cast_nullable_to_non_nullable
+as Map<String, String>,reference: null == reference ? _self.reference : reference // ignore: cast_nullable_to_non_nullable
+as String,source: freezed == source ? _self.source : source // ignore: cast_nullable_to_non_nullable
+as String?,repetitions: null == repetitions ? _self.repetitions : repetitions // ignore: cast_nullable_to_non_nullable
 as int,wordCount: null == wordCount ? _self.wordCount : wordCount // ignore: cast_nullable_to_non_nullable
 as int,
   ));
@@ -159,10 +164,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String arabic,  String? transliteration,  String translation,  String reference,  int repetitions,  int wordCount)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String arabic,  String? transliteration,  String translation,  Map<String, String> translations,  String reference,  String? source,  int repetitions,  int wordCount)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Dua() when $default != null:
-return $default(_that.id,_that.arabic,_that.transliteration,_that.translation,_that.reference,_that.repetitions,_that.wordCount);case _:
+return $default(_that.id,_that.arabic,_that.transliteration,_that.translation,_that.translations,_that.reference,_that.source,_that.repetitions,_that.wordCount);case _:
   return orElse();
 
 }
@@ -180,10 +185,10 @@ return $default(_that.id,_that.arabic,_that.transliteration,_that.translation,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String arabic,  String? transliteration,  String translation,  String reference,  int repetitions,  int wordCount)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String arabic,  String? transliteration,  String translation,  Map<String, String> translations,  String reference,  String? source,  int repetitions,  int wordCount)  $default,) {final _that = this;
 switch (_that) {
 case _Dua():
-return $default(_that.id,_that.arabic,_that.transliteration,_that.translation,_that.reference,_that.repetitions,_that.wordCount);case _:
+return $default(_that.id,_that.arabic,_that.transliteration,_that.translation,_that.translations,_that.reference,_that.source,_that.repetitions,_that.wordCount);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -200,10 +205,10 @@ return $default(_that.id,_that.arabic,_that.transliteration,_that.translation,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String arabic,  String? transliteration,  String translation,  String reference,  int repetitions,  int wordCount)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String arabic,  String? transliteration,  String translation,  Map<String, String> translations,  String reference,  String? source,  int repetitions,  int wordCount)?  $default,) {final _that = this;
 switch (_that) {
 case _Dua() when $default != null:
-return $default(_that.id,_that.arabic,_that.transliteration,_that.translation,_that.reference,_that.repetitions,_that.wordCount);case _:
+return $default(_that.id,_that.arabic,_that.transliteration,_that.translation,_that.translations,_that.reference,_that.source,_that.repetitions,_that.wordCount);case _:
   return null;
 
 }
@@ -215,14 +220,27 @@ return $default(_that.id,_that.arabic,_that.transliteration,_that.translation,_t
 @JsonSerializable()
 
 class _Dua implements Dua {
-  const _Dua({required this.id, required this.arabic, this.transliteration, required this.translation, required this.reference, required this.repetitions, required this.wordCount});
+  const _Dua({required this.id, required this.arabic, this.transliteration, required this.translation, final  Map<String, String> translations = const <String, String>{}, required this.reference, this.source, required this.repetitions, required this.wordCount}): _translations = translations;
   factory _Dua.fromJson(Map<String, dynamic> json) => _$DuaFromJson(json);
 
 @override final  String id;
 @override final  String arabic;
 @override final  String? transliteration;
 @override final  String translation;
+/// Sourced translations by language code (e.g. 'bn' from the IslamHouse
+/// Bengali edition). Missing languages fall back to [translation].
+ final  Map<String, String> _translations;
+/// Sourced translations by language code (e.g. 'bn' from the IslamHouse
+/// Bengali edition). Missing languages fall back to [translation].
+@override@JsonKey() Map<String, String> get translations {
+  if (_translations is EqualUnmodifiableMapView) return _translations;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_translations);
+}
+
 @override final  String reference;
+/// Hadith source from the book's own footnote (Arabic, verbatim).
+@override final  String? source;
 @override final  int repetitions;
 @override final  int wordCount;
 
@@ -239,16 +257,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Dua&&(identical(other.id, id) || other.id == id)&&(identical(other.arabic, arabic) || other.arabic == arabic)&&(identical(other.transliteration, transliteration) || other.transliteration == transliteration)&&(identical(other.translation, translation) || other.translation == translation)&&(identical(other.reference, reference) || other.reference == reference)&&(identical(other.repetitions, repetitions) || other.repetitions == repetitions)&&(identical(other.wordCount, wordCount) || other.wordCount == wordCount));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Dua&&(identical(other.id, id) || other.id == id)&&(identical(other.arabic, arabic) || other.arabic == arabic)&&(identical(other.transliteration, transliteration) || other.transliteration == transliteration)&&(identical(other.translation, translation) || other.translation == translation)&&const DeepCollectionEquality().equals(other._translations, _translations)&&(identical(other.reference, reference) || other.reference == reference)&&(identical(other.source, source) || other.source == source)&&(identical(other.repetitions, repetitions) || other.repetitions == repetitions)&&(identical(other.wordCount, wordCount) || other.wordCount == wordCount));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,arabic,transliteration,translation,reference,repetitions,wordCount);
+int get hashCode => Object.hash(runtimeType,id,arabic,transliteration,translation,const DeepCollectionEquality().hash(_translations),reference,source,repetitions,wordCount);
 
 @override
 String toString() {
-  return 'Dua(id: $id, arabic: $arabic, transliteration: $transliteration, translation: $translation, reference: $reference, repetitions: $repetitions, wordCount: $wordCount)';
+  return 'Dua(id: $id, arabic: $arabic, transliteration: $transliteration, translation: $translation, translations: $translations, reference: $reference, source: $source, repetitions: $repetitions, wordCount: $wordCount)';
 }
 
 
@@ -259,7 +277,7 @@ abstract mixin class _$DuaCopyWith<$Res> implements $DuaCopyWith<$Res> {
   factory _$DuaCopyWith(_Dua value, $Res Function(_Dua) _then) = __$DuaCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String arabic, String? transliteration, String translation, String reference, int repetitions, int wordCount
+ String id, String arabic, String? transliteration, String translation, Map<String, String> translations, String reference, String? source, int repetitions, int wordCount
 });
 
 
@@ -276,14 +294,16 @@ class __$DuaCopyWithImpl<$Res>
 
 /// Create a copy of Dua
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? arabic = null,Object? transliteration = freezed,Object? translation = null,Object? reference = null,Object? repetitions = null,Object? wordCount = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? arabic = null,Object? transliteration = freezed,Object? translation = null,Object? translations = null,Object? reference = null,Object? source = freezed,Object? repetitions = null,Object? wordCount = null,}) {
   return _then(_Dua(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,arabic: null == arabic ? _self.arabic : arabic // ignore: cast_nullable_to_non_nullable
 as String,transliteration: freezed == transliteration ? _self.transliteration : transliteration // ignore: cast_nullable_to_non_nullable
 as String?,translation: null == translation ? _self.translation : translation // ignore: cast_nullable_to_non_nullable
-as String,reference: null == reference ? _self.reference : reference // ignore: cast_nullable_to_non_nullable
-as String,repetitions: null == repetitions ? _self.repetitions : repetitions // ignore: cast_nullable_to_non_nullable
+as String,translations: null == translations ? _self._translations : translations // ignore: cast_nullable_to_non_nullable
+as Map<String, String>,reference: null == reference ? _self.reference : reference // ignore: cast_nullable_to_non_nullable
+as String,source: freezed == source ? _self.source : source // ignore: cast_nullable_to_non_nullable
+as String?,repetitions: null == repetitions ? _self.repetitions : repetitions // ignore: cast_nullable_to_non_nullable
 as int,wordCount: null == wordCount ? _self.wordCount : wordCount // ignore: cast_nullable_to_non_nullable
 as int,
   ));

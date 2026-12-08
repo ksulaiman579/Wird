@@ -29,9 +29,11 @@ class FilterChipRow<T> extends StatelessWidget {
             label: Text(labelOf(option)),
             selected: option == selected,
             onSelected: (_) => onChanged(option),
-            selectedColor: theme.colorScheme.secondary.withValues(alpha: 0.22),
+            selectedColor: theme.colorScheme.primaryContainer,
             labelStyle: TextStyle(
-              fontWeight: option == selected ? FontWeight.w700 : FontWeight.w500,
+              fontWeight: option == selected
+                  ? FontWeight.w700
+                  : FontWeight.w500,
             ),
           ),
       ],

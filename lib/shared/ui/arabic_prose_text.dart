@@ -13,7 +13,9 @@ List<InlineSpan> arabicProseSpans(String text, TextStyle? style) {
   var start = 0;
   final markStyle = (style ?? const TextStyle()).copyWith(fontFamily: 'Roboto');
   for (final m in _punctuation.allMatches(text)) {
-    if (m.start > start) spans.add(TextSpan(text: text.substring(start, m.start)));
+    if (m.start > start) {
+      spans.add(TextSpan(text: text.substring(start, m.start)));
+    }
     spans.add(TextSpan(text: m.group(0), style: markStyle));
     start = m.end;
   }
@@ -43,10 +45,10 @@ class ArabicProseText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Text.rich(
-        TextSpan(style: style, children: arabicProseSpans(text, style)),
-        maxLines: maxLines,
-        overflow: overflow,
-        textAlign: textAlign,
-        textDirection: textDirection,
-      );
+    TextSpan(style: style, children: arabicProseSpans(text, style)),
+    maxLines: maxLines,
+    overflow: overflow,
+    textAlign: textAlign,
+    textDirection: textDirection,
+  );
 }

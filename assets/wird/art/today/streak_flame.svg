@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none"><defs>
+ <linearGradient id="green" x1="70" y1="55" x2="430" y2="470" gradientUnits="userSpaceOnUse"><stop stop-color="#24634E"/><stop offset="1" stop-color="#10382D"/></linearGradient>
+ <linearGradient id="gold" x1="120" y1="60" x2="390" y2="455" gradientUnits="userSpaceOnUse"><stop stop-color="#E8D6A9"/><stop offset=".5" stop-color="#C5A66A"/><stop offset="1" stop-color="#9F793B"/></linearGradient>
+ <linearGradient id="sage" x1="90" y1="50" x2="430" y2="440" gradientUnits="userSpaceOnUse"><stop stop-color="#DCE8DD"/><stop offset="1" stop-color="#8FAF9B"/></linearGradient>
+ <linearGradient id="ivory" x1="80" y1="70" x2="430" y2="450" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1EADB"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="8"/></filter>
+ <filter id="softshadow" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="4"/></filter>
+</defs>
+ <circle cx="256" cy="256" r="205" fill="url(#green)" stroke="url(#gold)" stroke-width="9"/>
+ <circle cx="256" cy="256" r="184" stroke="#E8D6A9" stroke-opacity=".35" stroke-width="3" stroke-dasharray="4 12"/>
+ <path d="M265 100 C286 145 341 174 334 240 C329 299 295 353 250 367 C194 384 137 337 145 273 C150 230 178 201 201 176 C200 219 220 227 235 222 C266 211 274 160 265 100Z" fill="url(#gold)"/>
+ <path d="M254 226 C279 258 288 281 278 311 C268 340 232 345 214 320 C194 292 215 262 238 240 C239 272 255 274 254 226Z" fill="#F7F6F0"/>
+ <path d="M168 387 Q205 358 227 380 Q250 402 256 422 Q262 402 285 380 Q307 358 344 387" stroke="#AFC4B2" stroke-width="9" stroke-linecap="round" fill="none"/>
+</svg>

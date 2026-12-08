@@ -3,6 +3,7 @@ import 'dart:ui' show ImageFilter;
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/haptics.dart';
 
 /// A frosted-glass container: a blurred, translucent, gold-bordered surface
 /// over whatever sits behind it.
@@ -20,6 +21,7 @@ class GlassCard extends StatelessWidget {
     this.padding = const EdgeInsets.all(16),
     this.margin,
     this.onTap,
+    this.onLongPress,
     this.fillColor,
   });
 
@@ -28,6 +30,9 @@ class GlassCard extends StatelessWidget {
   final EdgeInsetsGeometry padding;
   final EdgeInsetsGeometry? margin;
   final VoidCallback? onTap;
+
+  /// Long-press action (e.g. a quick preview).
+  final VoidCallback? onLongPress;
 
   /// Overrides [GlassTheme.fillColor] — used by the Quran/Hadith readers'
   /// cream "mushaf page" cards (M21.5); null keeps the theme fill.
@@ -79,17 +84,67 @@ class GlassCard extends StatelessWidget {
               borderRadius: radius,
               boxShadow: glass.cardShadow,
             ),
-      child: onTap == null
+      child: (onTap == null && onLongPress == null)
           ? clipped
-          : Material(
-              color: Colors.transparent,
-              borderRadius: radius,
-              child: InkWell(
+          : _PressScale(
+              child: Material(
+                color: Colors.transparent,
                 borderRadius: radius,
-                onTap: onTap,
-                child: clipped,
+                child: InkWell(
+                  borderRadius: radius,
+                  onTap: onTap == null
+                      ? null
+                      : () {
+                          Haptics.click();
+                          onTap!();
+                        },
+                  onLongPress: onLongPress == null
+                      ? null
+                      : () {
+                          Haptics.press();
+                          onLongPress!();
+                        },
+                  child: clipped,
+                ),
               ),
             ),
+    );
+  }
+}
+
+/// Presses a tappable card down slightly while the finger is on it, like
+/// iOS. Skipped when the system asks for reduced motion.
+class _PressScale extends StatefulWidget {
+  const _PressScale({required this.child});
+
+  final Widget child;
+
+  @override
+  State<_PressScale> createState() => _PressScaleState();
+}
+
+class _PressScaleState extends State<_PressScale> {
+  bool _down = false;
+
+  void _set(bool v) {
+    if (_down != v) setState(() => _down = v);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) {
+      return widget.child;
+    }
+    return Listener(
+      onPointerDown: (_) => _set(true),
+      onPointerUp: (_) => _set(false),
+      onPointerCancel: (_) => _set(false),
+      child: AnimatedScale(
+        scale: _down ? 0.975 : 1,
+        duration: const Duration(milliseconds: 110),
+        curve: Curves.easeOut,
+        child: widget.child,
+      ),
     );
   }
 }

@@ -1,4 +1,6 @@
+import '../../shared/ui/loading_skeleton.dart';
 import 'package:flutter/material.dart';
+import '../../core/hadith/display_text.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wird/l10n/gen/app_localizations.dart';
 
@@ -16,9 +18,13 @@ import 'hadith_l10n.dart';
 import 'hadith_reader_providers.dart';
 import '../../core/search/arabic_normalizer.dart';
 import '../../shared/ui/arabic_prose_text.dart';
+import '../../shared/ui/app_icon.dart';
+import '../../shared/ui/state_view.dart';
 
-final _isBookmarkedProvider =
-    StreamProvider.autoDispose.family<bool, String>((ref, contentKey) {
+final _isBookmarkedProvider = StreamProvider.autoDispose.family<bool, String>((
+  ref,
+  contentKey,
+) {
   return ref.watch(bookmarkServiceProvider).watchIsBookmarked(contentKey);
 });
 
@@ -59,33 +65,42 @@ class _HadithChapterDetailScreenState
     return GlassScaffold(
       appBar: GlassAppBar(title: Text(title)),
       body: entriesAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, stack) => Center(child: Text(AppLocalizations.of(context).commonFailedToLoad('$error'))),
+        loading: () => const LoadingSkeleton(),
+        error: (error, stack) => StateView(
+          kind: StateKind.error,
+          message: AppLocalizations.of(context).commonFailedToLoad('$error'),
+        ),
         data: (allEntries) {
           // Some collections (e.g. Sahih Muslim's introduction) carry entries
           // with no Arabic and no translation — skip them so the reader never
           // shows blank cards.
           final entries = allEntries
-              .where((e) =>
-                  e.arabic.trim().isNotEmpty || e.translation.trim().isNotEmpty)
+              .where(
+                (e) =>
+                    e.arabic.trim().isNotEmpty ||
+                    e.translation.trim().isNotEmpty,
+              )
               .toList();
           // Match by exact hadith number or a translation-text substring.
           final filtered = q.isEmpty
               ? entries
               : entries
-                  .where((e) =>
-                      e.numberLabel == q ||
-                      searchMatches(e.translationFor(lang), q) ||
-                      searchMatches(e.translation, q) ||
-                      searchMatches(e.arabic, q))
-                  .toList();
+                    .where(
+                      (e) =>
+                          e.numberLabel == q ||
+                          '${e.citedNumber}' == q ||
+                          searchMatches(e.translationFor(lang), q) ||
+                          searchMatches(e.translation, q) ||
+                          searchMatches(e.arabic, q),
+                    )
+                    .toList();
           return Column(
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
                 child: TextField(
                   decoration: InputDecoration(
-                    prefixIcon: const Icon(Icons.search_rounded),
+                    prefixIcon: const AppIcon(WirdSymbol.search),
                     hintText: AppLocalizations.of(context).hadithSearchHint,
                     isDense: true,
                   ),
@@ -110,7 +125,9 @@ class _HadithChapterDetailScreenState
               ),
               Expanded(
                 child: filtered.isEmpty
-                    ? Center(child: Text(AppLocalizations.of(context).hadithNoMatch))
+                    ? Center(
+                        child: Text(AppLocalizations.of(context).hadithNoMatch),
+                      )
                     : ListView.builder(
                         padding: const EdgeInsets.all(16),
                         itemCount: filtered.length + 1,
@@ -119,28 +136,39 @@ class _HadithChapterDetailScreenState
                             // No vetted hadith translation in this language
                             // (Hindi, Malayalam, Filipino — or Urdu/Bengali
                             // packs downloaded before that text existed).
-                            final englishOnly = lang != 'en' &&
+                            final englishOnly =
+                                lang != 'en' &&
                                 lang != 'ar' &&
                                 !entries.any(
-                                    (e) => e.translations.containsKey(lang));
+                                  (e) => e.translations.containsKey(lang),
+                                );
                             return Column(
                               children: [
                                 _CollectionNote(
-                                    note: _collectionNote(
-                                        context, widget.collection)),
+                                  note: _collectionNote(
+                                    context,
+                                    widget.collection,
+                                  ),
+                                ),
                                 if (englishOnly)
                                   _CollectionNote(
-                                      note: AppLocalizations.of(context)
-                                          .hadithEnglishOnlyNote),
+                                    note: AppLocalizations.of(
+                                      context,
+                                    ).hadithEnglishOnlyNote,
+                                  ),
                               ],
                             );
                           }
                           return _HadithEntryCard(
-                              collection: widget.collection,
-                              chapterNumber: widget.chapterNumber,
-                              language: lang,
-                              entry: filtered[index - 1],
-                              scale: _scale);
+                            collection: widget.collection,
+                            chapterNumber: widget.chapterNumber,
+                            language: lang,
+                            hasLanguage: entries.any(
+                              (e) => e.translations.containsKey(lang),
+                            ),
+                            entry: filtered[index - 1],
+                            scale: _scale,
+                          );
                         },
                       ),
               ),
@@ -186,12 +214,17 @@ class _HadithEntryCard extends ConsumerStatefulWidget {
     required this.entry,
     required this.chapterNumber,
     required this.language,
+    this.hasLanguage = false,
     this.scale = 1.0,
   });
 
   final String collection;
   final String chapterNumber;
   final String language;
+
+  /// Whether this book has [language] text at all (else the chapter-level
+  /// English-only note already explains it).
+  final bool hasLanguage;
   final HadithEntry entry;
   final double scale;
 
@@ -216,9 +249,6 @@ class _HadithEntryCardState extends ConsumerState<_HadithEntryCard> {
         enableBlur: false,
         onTap: () => setState(() => _expanded = !_expanded),
         // Cream "mushaf page" card in light mode (M21.5).
-        fillColor: Theme.of(context).brightness == Brightness.light
-            ? const Color(0xFFF8F0D8)
-            : null,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -228,17 +258,21 @@ class _HadithEntryCardState extends ConsumerState<_HadithEntryCard> {
                 // ornamental signature the Nawawi cards use, so every
                 // collection reads consistently (D10).
                 VerseRoundel(
-                    number: entry.number.toInt(),
-                    label: entry.numberLabel,
-                    size: 34),
+                  number: entry.number.toInt(),
+                  label: entry.numberLabel,
+                  size: 34,
+                ),
                 const SizedBox(width: 8),
                 GradeBadge(grade: grade),
                 const Spacer(),
                 ShareCardButton(
                   passage: () => SharePassage(
                     arabic: entry.arabic,
-                    translation: entry.translationFor(widget.language),
-                    translationRtl: _rtl.contains(widget.language) &&
+                    translation: forDisplay(
+                      entry.translationFor(widget.language),
+                    ),
+                    translationRtl:
+                        _rtl.contains(widget.language) &&
                         entry.translations.containsKey(widget.language),
                     reference:
                         '${hadithCollectionName(context, collection)} ${entry.numberLabel}',
@@ -253,10 +287,9 @@ class _HadithEntryCardState extends ConsumerState<_HadithEntryCard> {
                         ? Icons.bookmark_rounded
                         : Icons.bookmark_outline_rounded,
                   ),
-                  onPressed: () => ref.read(bookmarkServiceProvider).toggle(
-                        contentType: 'hadith',
-                        contentKey: contentKey,
-                      ),
+                  onPressed: () => ref
+                      .read(bookmarkServiceProvider)
+                      .toggle(contentType: 'hadith', contentKey: contentKey),
                 ),
                 Icon(
                   _expanded
@@ -265,41 +298,102 @@ class _HadithEntryCardState extends ConsumerState<_HadithEntryCard> {
                 ),
               ],
             ),
-            Directionality(
-              textDirection: TextDirection.rtl,
-              child: ArabicProseText(
-                entry.arabic,
-                maxLines: _expanded ? null : 2,
-                overflow:
-                    _expanded ? TextOverflow.clip : TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontFamily: 'UthmanicHafs',
-                  fontSize: 24 * widget.scale,
-                  height: 2.0,
+            // Sahih Muslim: the number people cite (ʿAbd al-Bāqī), from the
+            // source's own field — never computed (WQA-013).
+            if (collection == 'muslim' && entry.citedNumber != null)
+              Padding(
+                padding: const EdgeInsetsDirectional.only(start: 4, top: 2),
+                child: Text(
+                  AppLocalizations.of(
+                    context,
+                  ).hadithCitedAs('${entry.citedNumber}'),
+                  style: Theme.of(context).textTheme.labelSmall,
                 ),
               ),
-            ),
+            // The source has no Arabic for a few narrations — say so rather
+            // than show an empty line (WQA-003). Nothing is filled in.
+            if (entry.arabic.trim().isEmpty)
+              _MissingNote(AppLocalizations.of(context).hadithArabicMissing)
+            else
+              Directionality(
+                textDirection: TextDirection.rtl,
+                child: ArabicProseText(
+                  entry.arabic,
+                  maxLines: _expanded ? null : 2,
+                  overflow: _expanded
+                      ? TextOverflow.clip
+                      : TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontFamily: 'UthmanicHafs',
+                    fontFamilyFallback: const ['NotoNaskhArabicUI'],
+                    fontSize: 24 * widget.scale,
+                    height: 2.0,
+                  ),
+                ),
+              ),
             // English translation hidden when the UI is Arabic (user request).
-            if (showLatinReadingAids(Localizations.localeOf(context))) ...[
+            if (showLatinReadingAids(Localizations.localeOf(context)) &&
+                entry.translation.trim().isEmpty &&
+                (entry.translations[widget.language] ?? '').trim().isEmpty) ...[
+              // No translation in the source (WQA-002).
               const SizedBox(height: 8),
+              _MissingNote(
+                AppLocalizations.of(context).hadithTranslationMissing,
+              ),
+            ] else if (showLatinReadingAids(
+              Localizations.localeOf(context),
+            )) ...[
+              const SizedBox(height: 8),
+              // This language exists for the book but not for this
+              // narration: English is shown — say so (WQA-005).
+              if (widget.language != 'en' &&
+                  widget.language != 'ar' &&
+                  widget.hasLanguage &&
+                  (entry.translations[widget.language] ?? '').trim().isEmpty)
+                _MissingNote(AppLocalizations.of(context).hadithShownInEnglish),
               Text(
-                entry.translationFor(widget.language),
+                forDisplay(entry.translationFor(widget.language)),
                 textDirection: _rtl.contains(widget.language)
                     ? TextDirection.rtl
                     : TextDirection.ltr,
                 maxLines: _expanded ? null : 2,
-                overflow:
-                    _expanded ? TextOverflow.clip : TextOverflow.ellipsis,
+                overflow: _expanded ? TextOverflow.clip : TextOverflow.ellipsis,
                 style: TextStyle(
                   fontSize:
                       (Theme.of(context).textTheme.bodyMedium?.fontSize ?? 14) *
-                          widget.scale,
+                      widget.scale,
                   height: 1.5,
                 ),
               ),
             ],
             if (_expanded) _GradeCaution(grade: grade),
             if (_expanded) _GraderLines(grade: grade),
+            // The source's own explanation (HadeethEnc), in the pack's
+            // language. Arabic UI: the pack's explanation isn't Arabic.
+            if (_expanded &&
+                widget.language != 'ar' &&
+                (entry.sharh ?? '').trim().isNotEmpty) ...[
+              const SizedBox(height: 12),
+              Text(
+                AppLocalizations.of(context).hadithUnderstand,
+                style: Theme.of(
+                  context,
+                ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                forDisplay(entry.sharh!),
+                textDirection: _rtl.contains(widget.language)
+                    ? TextDirection.rtl
+                    : TextDirection.ltr,
+                style: TextStyle(
+                  fontSize:
+                      (Theme.of(context).textTheme.bodyMedium?.fontSize ?? 14) *
+                      widget.scale,
+                  height: 1.5,
+                ),
+              ),
+            ],
           ],
         ),
       ),
@@ -325,8 +419,7 @@ class GradeBadge extends StatelessWidget {
       HadithAuthenticity.ungraded => (const Color(0xFF7A5F00), Colors.white),
     };
     final name = gradeLabel(context, grade.authenticity);
-    final label =
-        grade.rawGrade == null ? name : '$name · ${grade.rawGrade}';
+    final label = grade.rawGrade == null ? name : '$name · ${grade.rawGrade}';
     return Tooltip(
       message: grade.grader == null ? label : '$label (${grade.grader})',
       child: Container(
@@ -337,7 +430,11 @@ class GradeBadge extends StatelessWidget {
         ),
         child: Text(
           name,
-          style: TextStyle(color: fg, fontSize: 12, fontWeight: FontWeight.w600),
+          style: TextStyle(
+            color: fg,
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+          ),
         ),
       ),
     );
@@ -388,15 +485,14 @@ class _GradeCaution extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.warning_amber_rounded, size: 16, color: Color(0xFFC62828)),
+          const AppIcon(WirdSymbol.warning, size: 16, color: Color(0xFFC62828)),
           const SizedBox(width: 6),
           Expanded(
             child: Text(
               gradeCaution(context, grade.authenticity),
-              style: Theme.of(context)
-                  .textTheme
-                  .bodySmall
-                  ?.copyWith(fontStyle: FontStyle.italic),
+              style: Theme.of(
+                context,
+              ).textTheme.bodySmall?.copyWith(fontStyle: FontStyle.italic),
             ),
           ),
         ],
@@ -428,6 +524,24 @@ class _CollectionNote extends StatelessWidget {
             child: Text(note, style: Theme.of(context).textTheme.bodySmall),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// A quiet italic line saying a piece of text is missing in the source.
+class _MissingNote extends StatelessWidget {
+  const _MissingNote(this.text);
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Text(
+        text,
+        style: theme.textTheme.bodySmall?.copyWith(fontStyle: FontStyle.italic),
       ),
     );
   }

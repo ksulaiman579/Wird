@@ -57,7 +57,8 @@ String _fakeEditionBody(String textPrefix) {
       for (var n = 1; n <= 5; n++)
         {
           'hadithnumber': n,
-          'arabicnumber': n,
+          // The Arabic edition stores this as text ("8.01").
+          'arabicnumber': '$n',
           'text': '$textPrefix $n',
           'grades': <dynamic>[],
           'reference': {'book': 1, 'hadith': n},
@@ -252,6 +253,7 @@ void main() {
     await repo.refreshOutdatedPacks();
     final after = await (db.select(db.contentPacks)).getSingle();
     expect(after.data, contains('"grouping":$hadithGroupingVersion'));
+    expect(hadithGroupingVersion, 4);
   });
 
   test('chapterOf finds the chapter of a hadith (bookmarks, WQA-018)',
@@ -265,6 +267,19 @@ void main() {
     await repo.downloadAndInstall('bukhari');
     expect(await repo.chapterOf('bukhari', 4), '2');
     expect(await repo.chapterOf('bukhari', 1), '1');
+  });
+
+  test('keeps the source cited number (arabicnumber) for each hadith (WQA-013)',
+      () async {
+    final client = _FakeClient({
+      arabicUrl: http.Response(_fakeEditionBody('AR'), 200),
+      englishUrl: http.Response(_fakeEditionBody('EN'), 200),
+    });
+    final repo = HadithPackRepository(db, client: client);
+    await repo.downloadAndInstall('bukhari');
+    final hadith = await repo.hadithInChapter('bukhari', '2');
+    expect(hadith.first.refNumber, 3);
+    expect(hadith.first.citedNumber, 3);
   });
 
   test('numberLabel keeps sub-numbers like 402.2', () {

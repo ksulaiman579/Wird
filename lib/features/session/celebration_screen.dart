@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:wird/l10n/gen/app_localizations.dart';
 
-
 import '../../shared/glass/glass.dart';
+import '../../shared/ui/hero_art.dart';
 import '../../core/haptics.dart';
+import '../../core/audio/ui_sounds.dart';
 
 /// Shown once today's portion is fully completed — a brief celebration
 /// (scale-in animation + haptic) with the updated streak count.
@@ -33,6 +34,7 @@ class _CelebrationScreenState extends State<CelebrationScreen>
       duration: const Duration(milliseconds: 600),
     )..forward();
     Haptics.success();
+    UiSounds.complete();
   }
 
   @override
@@ -43,7 +45,10 @@ class _CelebrationScreenState extends State<CelebrationScreen>
 
   @override
   Widget build(BuildContext context) {
-    final scale = CurvedAnimation(parent: _controller, curve: Curves.elasticOut);
+    final scale = CurvedAnimation(
+      parent: _controller,
+      curve: Curves.elasticOut,
+    );
 
     return GlassScaffold(
       body: Center(
@@ -52,10 +57,11 @@ class _CelebrationScreenState extends State<CelebrationScreen>
           children: [
             ScaleTransition(
               scale: scale,
-              child: Icon(
-                Icons.local_fire_department_rounded,
-                size: 96,
-                color: Theme.of(context).colorScheme.tertiary,
+              child: Image.asset(
+                illusPath('trophy_milestone_illustration'),
+                width: 160,
+                height: 160,
+                excludeFromSemantics: true,
               ),
             ),
             const SizedBox(height: 16),
@@ -71,14 +77,22 @@ class _CelebrationScreenState extends State<CelebrationScreen>
             FadeTransition(
               opacity: _controller,
               child: Text(
-                AppLocalizations.of(context).celebrationStreak(widget.streakCount),
+                AppLocalizations.of(
+                  context,
+                ).celebrationStreak(widget.streakCount),
                 style: Theme.of(context).textTheme.titleLarge,
               ),
             ),
-            const SizedBox(height: 32),
-            FilledButton(
-              onPressed: widget.onContinue,
-              child: Text(AppLocalizations.of(context).commonContinue),
+            const SizedBox(height: 40),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: SizedBox(
+                width: double.infinity,
+                child: FilledButton(
+                  onPressed: widget.onContinue,
+                  child: Text(AppLocalizations.of(context).commonContinue),
+                ),
+              ),
             ),
           ],
         ),

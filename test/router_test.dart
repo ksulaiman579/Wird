@@ -53,7 +53,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Home'), findsWidgets);
+    expect(find.text('Today'), findsWidgets);
     expect(find.text('Welcome to Wird'), findsNothing);
 
     // TodayScreen holds live Drift .watch() stream subscriptions; dispose

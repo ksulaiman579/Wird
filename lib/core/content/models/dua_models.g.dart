@@ -11,7 +11,13 @@ _Dua _$DuaFromJson(Map<String, dynamic> json) => _Dua(
   arabic: json['arabic'] as String,
   transliteration: json['transliteration'] as String?,
   translation: json['translation'] as String,
+  translations:
+      (json['translations'] as Map<String, dynamic>?)?.map(
+        (k, e) => MapEntry(k, e as String),
+      ) ??
+      const <String, String>{},
   reference: json['reference'] as String,
+  source: json['source'] as String?,
   repetitions: (json['repetitions'] as num).toInt(),
   wordCount: (json['wordCount'] as num).toInt(),
 );
@@ -21,7 +27,9 @@ Map<String, dynamic> _$DuaToJson(_Dua instance) => <String, dynamic>{
   'arabic': instance.arabic,
   'transliteration': instance.transliteration,
   'translation': instance.translation,
+  'translations': instance.translations,
   'reference': instance.reference,
+  'source': instance.source,
   'repetitions': instance.repetitions,
   'wordCount': instance.wordCount,
 };
@@ -55,10 +63,10 @@ Map<String, dynamic> _$HisnulMuslimToJson(_HisnulMuslim instance) =>
 
 _AdhkarSet _$AdhkarSetFromJson(Map<String, dynamic> json) => _AdhkarSet(
   morning: (json['morning'] as List<dynamic>)
-      .map((e) => Dua.fromJson(e as Map<String, dynamic>))
+      .map((e) => Dhikr.fromJson(e as Map<String, dynamic>))
       .toList(),
   evening: (json['evening'] as List<dynamic>)
-      .map((e) => Dua.fromJson(e as Map<String, dynamic>))
+      .map((e) => Dhikr.fromJson(e as Map<String, dynamic>))
       .toList(),
 );
 

@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
+import 'core/build_flags.dart';
+import 'features/selftest/recording_set_screen.dart';
+import 'features/settings/look_feel_screen.dart';
+import 'features/selftest/guided_tests.dart';
+import 'features/selftest/self_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'core/content/hadith_pack_repository.dart' show hadithCollections;
 import 'core/db/database.dart';
 import 'features/bookmarks/bookmarks_screen.dart';
 import 'features/khatmah/khatmah_screen.dart';
@@ -44,6 +50,9 @@ import 'features/settings/settings_screen.dart';
 import 'features/today/today_screen.dart';
 import 'shared/widgets/app_shell.dart';
 import 'package:wird/l10n/gen/app_localizations.dart';
+import 'shared/ui/app_icon.dart';
+import 'features/shabab/shabab_hub_screen.dart';
+import 'features/shabab/shabab_player_screen.dart';
 
 /// Router is Riverpod-provided (rather than a bare top-level constant) so
 /// its redirect logic can read the database: no local profile yet always
@@ -72,7 +81,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               Icon(
                 Icons.explore_off_rounded,
                 size: 48,
-                color: Theme.of(context).colorScheme.secondary,
+                color: Theme.of(context).colorScheme.primary,
               ),
               const SizedBox(height: 16),
               Text(
@@ -88,7 +97,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               const SizedBox(height: 24),
               FilledButton.icon(
                 onPressed: () => context.go('/'),
-                icon: const Icon(Icons.home_rounded),
+                icon: const AppIcon(WirdSymbol.home),
                 label: Text(AppLocalizations.of(context).notFoundHome),
               ),
             ],
@@ -107,10 +116,19 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/read',
+        redirect: (context, state) {
+          final s = state.uri.queryParameters['surah'];
+          if (s == null) return null;
+          final n = int.tryParse(s);
+          return (n == null || n < 1 || n > 114) ? '/reading' : null;
+        },
         builder: (context, state) {
           final surahParam = state.uri.queryParameters['surah'];
           final ayahParam = state.uri.queryParameters['ayah'];
           return QuranReaderScreen(
+            // A new /read link must open a fresh reader; without a key the
+            // open one was reused and kept its old surah (audit 2026-11-27).
+            key: ValueKey(state.uri.query),
             initialSurah: int.tryParse(surahParam ?? ''),
             initialAyah: int.tryParse(ayahParam ?? ''),
           );
@@ -190,6 +208,20 @@ final routerProvider = Provider<GoRouter>((ref) {
       // hub and the More/Home cards — no longer a bottom-nav tab (removed the
       // swipe-to-reveal 6th tab per the HIG "don't hide tabs" guidance).
       GoRoute(
+        path: '/shabab',
+        builder: (context, state) => const ShababHubScreen(),
+      ),
+      GoRoute(
+        path: '/shabab/series/:id',
+        builder: (context, state) =>
+            ShababSeriesScreen(seriesId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: '/shabab/watch/:id',
+        builder: (context, state) =>
+            ShababPlayerScreen(videoId: state.pathParameters['id']!),
+      ),
+      GoRoute(
         path: '/almanhaj',
         builder: (context, state) => const AlManhajScreen(),
       ),
@@ -200,6 +232,26 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/settings/edit-plan',
         builder: (context, state) => const PlanEditScreen(),
+      ),
+      // Test build only: absent from production (see core/build_flags.dart).
+      if (kTestBuild)
+        GoRoute(
+          path: '/selftest',
+          builder: (context, state) => const SelfTestScreen(),
+        ),
+      if (kTestBuild)
+        GoRoute(
+          path: '/selftest/guided',
+          builder: (context, state) => const GuidedTestsScreen(),
+        ),
+      if (kTestBuild)
+        GoRoute(
+          path: '/selftest/recordings',
+          builder: (context, state) => const RecordingSetScreen(),
+        ),
+      GoRoute(
+        path: '/settings/look-feel',
+        builder: (context, state) => const LookFeelScreen(),
       ),
       GoRoute(
         path: '/settings/about',
@@ -225,9 +277,8 @@ final routerProvider = Provider<GoRouter>((ref) {
               ),
             ],
           ),
-          // "Read" tab (M16.2): Quran + Hadith share one bottom-nav slot
-          // now — both route subtrees are unchanged (`/quran`, `/hadith`),
-          // just grouped into a single branch with a hub landing screen.
+          // "Read" tab (Wird 2.0): Quran, Hadith and Duas share one tab
+          // with a hub landing screen; their route subtrees are unchanged.
           StatefulShellBranch(
             routes: [
               GoRoute(
@@ -269,6 +320,10 @@ final routerProvider = Provider<GoRouter>((ref) {
                   ),
                   GoRoute(
                     path: 'collections/:collection',
+                    redirect: (context, state) => hadithCollections
+                            .containsKey(state.pathParameters['collection'])
+                        ? null
+                        : '/hadith',
                     builder: (context, state) => HadithChapterListScreen(
                       collection: state.pathParameters['collection']!,
                     ),
@@ -284,22 +339,8 @@ final routerProvider = Provider<GoRouter>((ref) {
                   ),
                 ],
               ),
-            ],
-          ),
-          // "Explore" tab (M23.2): the renders' hub-page pattern for tools
-          // that don't have their own bottom-nav slot (Hadith collections,
-          // Qibla, Zakah, Tasbih, Al-Manhaj). Positioned between Quran and
-          // Duas so the nav order reads Home/Quran/Explore/Duas/More.
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: '/explore',
-                builder: (context, state) => const ExploreHubScreen(),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
+              // Duas live under the Read tab since Wird 2.0 (4 tabs);
+              // the paths are unchanged so old links keep working.
               GoRoute(
                 path: '/duas',
                 builder: (context, state) => const DuaCategoriesScreen(),
@@ -317,6 +358,16 @@ final routerProvider = Provider<GoRouter>((ref) {
                     ),
                   ),
                 ],
+              ),
+            ],
+          ),
+          // "Explore" tab: study resources and worship tools. Tab order
+          // is Today / Read / Explore / More.
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/explore',
+                builder: (context, state) => const ExploreHubScreen(),
               ),
             ],
           ),

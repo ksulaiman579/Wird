@@ -9,8 +9,7 @@ import '../../core/db/database.dart';
 import '../../core/gamification/achievements.dart';
 import '../../core/adhkar/adhkar_window.dart';
 
-final achievementsStreamProvider =
-    StreamProvider<List<Achievement>>((ref) {
+final achievementsStreamProvider = StreamProvider<List<Achievement>>((ref) {
   final db = ref.watch(appDatabaseProvider);
   return db.select(db.achievements).watch();
 });
@@ -22,11 +21,16 @@ bool _juzFullyMemorized(
   Map<int, Set<int>> memorizedAyahsBySurah,
   QuranMeta meta,
 ) {
-  for (var surahNum = span.start.surah; surahNum <= span.end.surah; surahNum++) {
+  for (
+    var surahNum = span.start.surah;
+    surahNum <= span.end.surah;
+    surahNum++
+  ) {
     final surahMeta = meta.surahs.firstWhere((s) => s.number == surahNum);
     final startAyah = surahNum == span.start.surah ? span.start.ayah : 1;
-    final endAyah =
-        surahNum == span.end.surah ? span.end.ayah : surahMeta.ayahCount;
+    final endAyah = surahNum == span.end.surah
+        ? span.end.ayah
+        : surahMeta.ayahCount;
     final memorized = memorizedAyahsBySurah[surahNum] ?? const <int>{};
     for (var ayah = startAyah; ayah <= endAyah; ayah++) {
       if (!memorized.contains(ayah)) return false;
@@ -83,7 +87,9 @@ Future<AchievementStats> computeAchievementStats(
     final parsed = parseQuranContentKey(item.contentKey);
     if (parsed == null || !_isMemorized(item.status)) continue;
     totalAyahGroupsMemorized++;
-    memorizedAyahsBySurah.putIfAbsent(parsed.surah, () => {}).addAll(parsed.ayahs);
+    memorizedAyahsBySurah
+        .putIfAbsent(parsed.surah, () => {})
+        .addAll(parsed.ayahs);
   }
 
   var completedSurahCount = 0;
@@ -117,6 +123,12 @@ Future<AchievementStats> computeAchievementStats(
     planFullyCompleted: planFullyCompleted,
     earlyBirdSession: earlyBirdSession,
     nightOwlSession: nightOwlSession,
+    retainedByTrack: {
+      for (final t in recallTracks)
+        t: items
+            .where((i) => i.contentType == t && i.intervalDays >= recallIntervalDays)
+            .length,
+    },
   );
 }
 
@@ -143,20 +155,15 @@ Future<List<AchievementRule>> evaluateAndUnlockAchievements(
     nightOwlSession: nightOwlSession,
   );
 
-  final newlyUnlockedIds =
-      unlockedAchievementIds(stats).difference(alreadyIds);
+  final newlyUnlockedIds = unlockedAchievementIds(stats).difference(alreadyIds);
   if (newlyUnlockedIds.isEmpty) return const [];
 
   final now = DateTime.now();
   await db.batch((batch) {
-    batch.insertAll(
-      db.achievements,
-      [
-        for (final id in newlyUnlockedIds)
-          AchievementsCompanion.insert(achievementId: id, unlockedAt: now),
-      ],
-      mode: InsertMode.insertOrIgnore,
-    );
+    batch.insertAll(db.achievements, [
+      for (final id in newlyUnlockedIds)
+        AchievementsCompanion.insert(achievementId: id, unlockedAt: now),
+    ], mode: InsertMode.insertOrIgnore);
   });
 
   final rulesById = {for (final r in buildAchievementRules()) r.id: r};

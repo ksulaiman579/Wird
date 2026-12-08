@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../shared/widgets/app_shell.dart' show TabScroll;
+import '../../core/build_flags.dart';
 import 'package:wird/l10n/gen/app_localizations.dart';
 
 import 'package:go_router/go_router.dart';
@@ -17,11 +19,14 @@ class MoreScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     return GlassScaffold(
-      appBar: GlassAppBar(title: Text(l.moreTitle)),
+      appBar: GlassAppBar(largeTitleScroll: TabScroll.of(context, 3), title: Text(l.moreTitle)),
       contentPadding: EdgeInsets.zero,
+      scrollUnderBars: true,
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        controller: TabScroll.of(context, 3),
+        padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + GlassScaffold.bottomBarInset(context)),
         children: [
+          LargeTitle(l.moreTitle),
           SectionHeader(
             l.moreYourJourney,
             padding: const EdgeInsets.only(bottom: 12),
@@ -30,6 +35,8 @@ class MoreScreen extends StatelessWidget {
             children: [
               HubCard(
                 glyph: WirdGlyph.compass,
+                symbol: WirdSymbol.progress,
+                art: 'reading/reading_progress',
                 title: l.moreProgressTitle,
                 description: l.moreProgressDesc,
                 ctaLabel: l.commonReview,
@@ -37,6 +44,8 @@ class MoreScreen extends StatelessWidget {
               ),
               HubCard(
                 glyph: WirdGlyph.book,
+                symbol: WirdSymbol.achievements,
+                art: 'celebrations/celebration_trophy',
                 title: l.moreAchievementsTitle,
                 description: l.moreAchievementsDesc,
                 ctaLabel: l.commonView,
@@ -44,6 +53,8 @@ class MoreScreen extends StatelessWidget {
               ),
               HubCard(
                 glyph: WirdGlyph.scroll,
+                symbol: WirdSymbol.bookmark,
+                art: 'reading/bookmark_ribbon',
                 title: l.bookmarksTitle,
                 description: l.bookmarksDesc,
                 ctaLabel: l.commonOpen,
@@ -56,6 +67,8 @@ class MoreScreen extends StatelessWidget {
             children: [
               HubCard(
                 glyph: WirdGlyph.book,
+                symbol: WirdSymbol.library,
+                art: 'reading/library_books',
                 title: l.knowledgeLibraryTitle,
                 description: l.moreKnowledgeDesc,
                 ctaLabel: l.commonExplore,
@@ -63,29 +76,31 @@ class MoreScreen extends StatelessWidget {
               ),
               HubCard(
                 glyph: WirdGlyph.scroll,
+                symbol: WirdSymbol.download,
+                art: 'explore_icons/offline_download',
                 title: l.moreContentLibraryTitle,
                 description: l.moreContentLibraryDesc,
                 ctaLabel: l.commonOpen,
                 onTap: () => context.push('/library'),
               ),
-              HubCard(
-                glyph: WirdGlyph.minaret,
-                title: l.alManhajTitle,
-                description: l.moreAlManhajDesc,
-                ctaLabel: l.moreDiscover,
-                onTap: () => context.push('/almanhaj'),
-              ),
             ],
           ),
+          if (kTestBuild)
+            const _MoreTile(
+              icon: WirdSymbol.settings,
+              label: 'Run self-test',
+              subtitle: 'Test version: checks the app and sends a report',
+              route: '/selftest',
+            ),
           SectionHeader(l.moreSettingsAbout),
           _MoreTile(
-            icon: Icons.settings_outlined,
+            icon: WirdSymbol.settings,
             label: l.commonSettings,
             subtitle: l.moreSettingsSubtitle,
             route: '/settings',
           ),
           _MoreTile(
-            icon: Icons.info_outline_rounded,
+            icon: WirdSymbol.about,
             label: l.aboutTitle,
             subtitle: l.moreAboutSubtitle,
             route: '/settings/about',
@@ -104,7 +119,7 @@ class _MoreTile extends StatelessWidget {
     this.subtitle,
   });
 
-  final IconData icon;
+  final WirdSymbol icon;
   final String label;
   final String? subtitle;
   final String route;
@@ -118,7 +133,7 @@ class _MoreTile extends StatelessWidget {
         onTap: () => context.push(route),
         child: Row(
           children: [
-            Icon(icon),
+            AppIcon(icon),
             const SizedBox(width: 16),
             Expanded(
               child: Column(
@@ -133,7 +148,9 @@ class _MoreTile extends StatelessWidget {
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right_rounded),
+            AppIcon(WirdSymbol.chevronRight,
+                size: 18,
+                color: Theme.of(context).colorScheme.onSurfaceVariant),
           ],
         ),
       ),

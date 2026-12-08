@@ -5,8 +5,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/db/database.dart';
 import '../../core/haptics.dart';
+import '../../core/i18n/bidi.dart';
 import '../../shared/glass/glass.dart';
+import '../../shared/ui/ui.dart';
 import 'tasbih_providers.dart';
+import '../../core/audio/ui_sounds.dart';
 
 /// One stage of a multi-stage preset (e.g. SubhanAllah x33, then
 /// Alhamdulillah x33, then Allahu Akbar x34).
@@ -16,40 +19,76 @@ class _TasbihStage {
   final int count;
 }
 
+/// Arabic wording of each dhikr, copied by tool from the bundled Hisn
+/// al-Muslim text (hm-1, hm-2, hm-66, hm-68, hm-91), never typed by hand.
+const _stageArabic = <String, String>{
+  "SubhanAllah": "سُبْحَانَ اللَّهِ",
+  "Alhamdulillah": "الْحَمْدُ للَّهِ",
+  "Allahu Akbar": "اللَّهُ أَكبَرُ",
+  "Astaghfirullah": "أَسْتَغْفِرُ اللَّهَ",
+  "SubhanAllahi wa bihamdihi": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+  "La ilaha illallahu wahdahu la sharika lah…": "لَا إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ…",
+};
+
 class _TasbihPreset {
-  const _TasbihPreset(this.label, this.stages);
+  const _TasbihPreset(this.label, this.stages, {this.source});
   final String label;
   final List<_TasbihStage> stages;
+
+  /// Where this wording and count are narrated (see
+  /// docs/wird2/TASBIH_SOURCES.md). null = a personal target, not a
+  /// narrated count, and the picker says so.
+  final String? source;
 
   int get total => stages.fold(0, (sum, s) => sum + s.count);
 }
 
-const _classicPreset =
-    _TasbihPreset('33 - 33 - 34 (SubhanAllah, Alhamdulillah, Allahu Akbar)', [
-      _TasbihStage('SubhanAllah', 33),
-      _TasbihStage('Alhamdulillah', 33),
-      _TasbihStage('Allahu Akbar', 34),
-    ]);
+const _classicPreset = _TasbihPreset(
+  '33 - 33 - 34 (SubhanAllah, Alhamdulillah, Allahu Akbar)',
+  [
+    _TasbihStage('SubhanAllah', 33),
+    _TasbihStage('Alhamdulillah', 33),
+    _TasbihStage('Allahu Akbar', 34),
+  ],
+  source: 'Sahih Muslim 596',
+);
+
+/// The other narrated after-prayer form: 33 + 33 + 33, completing 100 with
+/// the tahlil once (Muslim 597; Hisn al-Muslim, after the prayer).
+const _afterPrayer100 = _TasbihPreset(
+  '33 - 33 - 33 + 1 (SubhanAllah, Alhamdulillah, Allahu Akbar, La ilaha illallahu wahdahu…)',
+  [
+    _TasbihStage('SubhanAllah', 33),
+    _TasbihStage('Alhamdulillah', 33),
+    _TasbihStage('Allahu Akbar', 33),
+    _TasbihStage('La ilaha illallahu wahdahu la sharika lah…', 1),
+  ],
+  source: 'Sahih Muslim 597',
+);
 const _hundredPreset = _TasbihPreset('100', [_TasbihStage('Dhikr', 100)]);
 
 const _subhanAllah33 = _TasbihPreset('SubhanAllah (33)', [
   _TasbihStage('SubhanAllah', 33),
-]);
+], source: 'Sahih Muslim 596–597');
 const _alhamdulillah33 = _TasbihPreset('Alhamdulillah (33)', [
   _TasbihStage('Alhamdulillah', 33),
-]);
+], source: 'Sahih Muslim 596–597');
 const _allahuAkbar33 = _TasbihPreset('Allahu Akbar (33)', [
   _TasbihStage('Allahu Akbar', 33),
-]);
+], source: 'Sahih Muslim 597');
 const _astaghfirullah100 = _TasbihPreset('Astaghfirullah (100)', [
   _TasbihStage('Astaghfirullah', 100),
-]);
-const _tahleel100 = _TasbihPreset('La ilaha illallah (100)', [
-  _TasbihStage('La ilaha illallah', 100),
-]);
+], source: 'Muslim 4/2076 (Hisn al-Muslim)');
+// The narrated 100 is the full tahlil, not the short phrase alone.
+const _tahleel100 = _TasbihPreset(
+  'La ilaha illallahu wahdahu la sharika lah… (100)',
+  [_TasbihStage('La ilaha illallahu wahdahu la sharika lah…', 100)],
+  source: 'al-Bukhari 7/67, Muslim 4/2071 (Hisn al-Muslim)',
+);
 const _subhanAllahiWaBihamdihi100 = _TasbihPreset(
   'SubhanAllahi wa bihamdihi (100)',
   [_TasbihStage('SubhanAllahi wa bihamdihi', 100)],
+  source: 'al-Bukhari 7/168, Muslim 4/2071 (Hisn al-Muslim)',
 );
 const _ninetyNinePreset = _TasbihPreset('99', [_TasbihStage('Dhikr', 99)]);
 
@@ -62,7 +101,9 @@ class TasbihScreen extends ConsumerStatefulWidget {
 }
 
 class _TasbihScreenState extends ConsumerState<TasbihScreen> {
-  _TasbihPreset? _preset;
+  // Opens straight into the counter (the after-prayer tasbih); the list of
+  // presets is one tap away instead of standing in front of the counter.
+  _TasbihPreset? _preset = _classicPreset;
   int _stageIndex = 0;
   int _stageCount = 0;
   bool _recorded = false;
@@ -108,6 +149,7 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen> {
     if (_stageCount >= stage.count) return;
 
     Haptics.tick();
+    UiSounds.tick();
     setState(() {
       _stageCount++;
       if (_stageCount >= stage.count &&
@@ -121,6 +163,7 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen> {
     if (_totalCompleted >= preset.total && !_recorded) {
       _recorded = true;
       Haptics.success();
+      UiSounds.complete();
       recordTasbihSession(
         ref.read(appDatabaseProvider),
         presetLabel: preset.label,
@@ -163,71 +206,37 @@ class _PresetPicker extends ConsumerWidget {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
+        const HeroBanner(scene: HeroScene.tasbih, minHeight: 140),
+        const SizedBox(height: 16),
         Text(
           AppLocalizations.of(context).tasbihMultiStage,
           style: Theme.of(context).textTheme.titleMedium,
         ),
         const SizedBox(height: 8),
-        GlassCard(
-          enableBlur: false,
-          onTap: () => onSelect(_classicPreset),
-          child: const Text(
-            '33 - 33 - 34 (SubhanAllah, Alhamdulillah, Allahu Akbar)',
-          ),
-        ),
+        _PresetTile(preset: _classicPreset, onSelect: onSelect),
         const SizedBox(height: 8),
-        GlassCard(
-          enableBlur: false,
-          onTap: () => onSelect(_hundredPreset),
-          child: const Text('100'),
-        ),
+        _PresetTile(preset: _afterPrayer100, onSelect: onSelect),
         const SizedBox(height: 8),
-        GlassCard(
-          enableBlur: false,
-          onTap: () => onSelect(_ninetyNinePreset),
-          child: const Text('99'),
-        ),
+        _PresetTile(preset: _hundredPreset, onSelect: onSelect),
+        const SizedBox(height: 8),
+        _PresetTile(preset: _ninetyNinePreset, onSelect: onSelect),
         const SizedBox(height: 16),
         Text(
           AppLocalizations.of(context).tasbihIndividualPresets,
           style: Theme.of(context).textTheme.titleMedium,
         ),
         const SizedBox(height: 8),
-        GlassCard(
-          enableBlur: false,
-          onTap: () => onSelect(_subhanAllah33),
-          child: const Text('SubhanAllah (33)'),
-        ),
+        _PresetTile(preset: _subhanAllah33, onSelect: onSelect),
         const SizedBox(height: 8),
-        GlassCard(
-          enableBlur: false,
-          onTap: () => onSelect(_alhamdulillah33),
-          child: const Text('Alhamdulillah (33)'),
-        ),
+        _PresetTile(preset: _alhamdulillah33, onSelect: onSelect),
         const SizedBox(height: 8),
-        GlassCard(
-          enableBlur: false,
-          onTap: () => onSelect(_allahuAkbar33),
-          child: const Text('Allahu Akbar (33)'),
-        ),
+        _PresetTile(preset: _allahuAkbar33, onSelect: onSelect),
         const SizedBox(height: 8),
-        GlassCard(
-          enableBlur: false,
-          onTap: () => onSelect(_astaghfirullah100),
-          child: const Text('Astaghfirullah (100)'),
-        ),
+        _PresetTile(preset: _astaghfirullah100, onSelect: onSelect),
         const SizedBox(height: 8),
-        GlassCard(
-          enableBlur: false,
-          onTap: () => onSelect(_tahleel100),
-          child: const Text('La ilaha illallah (100)'),
-        ),
+        _PresetTile(preset: _tahleel100, onSelect: onSelect),
         const SizedBox(height: 8),
-        GlassCard(
-          enableBlur: false,
-          onTap: () => onSelect(_subhanAllahiWaBihamdihi100),
-          child: const Text('SubhanAllahi wa bihamdihi (100)'),
-        ),
+        _PresetTile(preset: _subhanAllahiWaBihamdihi100, onSelect: onSelect),
         const SizedBox(height: 16),
         const SizedBox(height: 8),
         GlassCard(
@@ -242,7 +251,7 @@ class _PresetPicker extends ConsumerWidget {
         ),
         const SizedBox(height: 8),
         historyAsync.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
+          loading: () => const LoadingSkeleton(),
           error: (e, st) =>
               Text(AppLocalizations.of(context).commonFailedToLoad('$e')),
           data: (sessions) => sessions.isEmpty
@@ -359,18 +368,59 @@ class _CounterView extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text(
-                stage.label,
-                style: Theme.of(context).textTheme.headlineSmall,
-                textAlign: TextAlign.center,
-              ),
+              if (preset.stages.length > 1) ...[
+                // Which part of a multi-part tasbih you are on.
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    for (var i = 0; i < preset.stages.length; i++)
+                      AnimatedContainer(
+                        duration: const Duration(milliseconds: 200),
+                        margin: const EdgeInsets.symmetric(horizontal: 4),
+                        width: i == stageIndex ? 22 : 8,
+                        height: 8,
+                        decoration: BoxDecoration(
+                          color: i <= stageIndex
+                              ? Theme.of(context).colorScheme.primary
+                              : Theme.of(context).colorScheme.outlineVariant,
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+              ],
+              if (_stageArabic[stage.label] case final arabic?)
+                Text(
+                  arabic,
+                  textDirection: TextDirection.rtl,
+                  style: Theme.of(context).textTheme.headlineSmall,
+                  textAlign: TextAlign.center,
+                ),
+              // Arabic and Urdu readers get the Arabic wording only.
+              if (_stageArabic[stage.label] == null ||
+                  !const {'ar', 'ur'}.contains(
+                    Localizations.localeOf(context).languageCode,
+                  ))
+                Directionality(
+                  textDirection: TextDirection.ltr,
+                  child: Text(
+                    stage.label == 'Dhikr'
+                        ? AppLocalizations.of(context).tasbihGenericDhikr
+                        : stage.label,
+                    style: _stageArabic[stage.label] == null
+                        ? Theme.of(context).textTheme.headlineSmall
+                        : Theme.of(context).textTheme.titleMedium,
+                    textAlign: TextAlign.center,
+                  ),
+                ),
               const SizedBox(height: 16),
               GlassProgressRing(
                 progress: stageCount / stage.count,
-                size: 200,
-                strokeWidth: 12,
+                size: 240,
+                strokeWidth: 14,
                 center: Text(
-                  '$stageCount / ${stage.count}',
+                  Bidi.isolate('$stageCount / ${stage.count}'),
                   style: Theme.of(context).textTheme.headlineMedium,
                 ),
               ),
@@ -384,13 +434,49 @@ class _CounterView extends StatelessWidget {
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
               const SizedBox(height: 24),
-              TextButton(
+              OutlinedButton.icon(
                 onPressed: onReset,
-                child: Text(AppLocalizations.of(context).tasbihChooseAnother),
+                icon: const AppIcon(WirdSymbol.tasbih, size: 18),
+                label: Text(AppLocalizations.of(context).tasbihChooseAnother),
               ),
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _PresetTile extends StatelessWidget {
+  const _PresetTile({required this.preset, required this.onSelect});
+
+  final _TasbihPreset preset;
+  final void Function(_TasbihPreset) onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    return GlassCard(
+      enableBlur: false,
+      onTap: () => onSelect(preset),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Directionality(
+            textDirection: TextDirection.ltr,
+            child: Text(preset.label, style: theme.textTheme.titleSmall),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            preset.source != null
+                ? l.tasbihSource(preset.source!)
+                : l.tasbihPersonalTarget,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ],
       ),
     );
   }

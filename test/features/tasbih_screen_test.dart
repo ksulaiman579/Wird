@@ -27,13 +27,18 @@ void main() {
     );
     await _settle(tester);
 
+    // Opens on the after-prayer counter; the presets are one tap away.
+    expect(find.text('SubhanAllah'), findsOneWidget);
+    await tester.tap(find.text('Choose another preset'));
+    await _settle(tester);
+    await tester.scrollUntilVisible(find.text('100'), 200);
     await tester.tap(find.text('100'));
     await _settle(tester);
 
-    expect(find.text('0 / 100'), findsOneWidget);
+    expect(find.textContaining('0 / 100'), findsOneWidget);
     await tester.tap(find.text('Tap anywhere'));
     await _settle(tester);
-    expect(find.text('1 / 100'), findsOneWidget);
+    expect(find.textContaining('1 / 100'), findsOneWidget);
 
     for (var i = 0; i < 99; i++) {
       await tester.tap(find.byType(GestureDetector).first);
@@ -63,8 +68,7 @@ void main() {
     );
     await _settle(tester);
 
-    await tester.tap(find.textContaining('33 - 33 - 34'));
-    await _settle(tester);
+    // The classic preset is the one the screen opens on.
 
     expect(find.text('SubhanAllah'), findsOneWidget);
     for (var i = 0; i < 33; i++) {

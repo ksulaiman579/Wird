@@ -7,7 +7,9 @@ final duaCategoriesProvider = FutureProvider<HisnulMuslim>((ref) {
   return ref.watch(duaRepositoryProvider).loadCategories();
 });
 
-final duaCategoryProvider =
-    FutureProvider.family<DuaCategory, String>((ref, categoryId) {
+final duaCategoryProvider = FutureProvider.family<DuaCategory, String>((
+  ref,
+  categoryId,
+) {
   return ref.watch(duaRepositoryProvider).loadCategory(categoryId);
 });

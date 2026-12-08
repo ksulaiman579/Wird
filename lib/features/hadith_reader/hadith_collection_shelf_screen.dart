@@ -11,6 +11,7 @@ import '../onboarding/onboarding_screen.dart' show hadithCollectionSizeMb;
 import '../../core/prefs/app_language_provider.dart';
 import 'hadith_l10n.dart';
 import 'hadith_reader_providers.dart';
+import '../../shared/ui/app_icon.dart';
 
 /// The Hadith tab root (M20.3, enhanced in Item 6.6 & 6.7): one unified shelf
 /// clubbing the bundled "40 Hadith of an-Nawawi" with canonical collections,
@@ -37,20 +38,23 @@ class _HadithCollectionShelfScreenState
       return entry.value.toLowerCase().contains(q) ||
           desc.toLowerCase().contains(q) ||
           hadithCollectionName(context, entry.key).toLowerCase().contains(q) ||
-          hadithCollectionDescription(context, entry.key)
-              .toLowerCase()
-              .contains(q);
+          hadithCollectionDescription(
+            context,
+            entry.key,
+          ).toLowerCase().contains(q);
     }).toList();
 
     return GlassScaffold(
-      appBar: GlassAppBar(title: Text(AppLocalizations.of(context).hadithCollectionsTitle)),
+      appBar: GlassAppBar(
+        title: Text(AppLocalizations.of(context).hadithCollectionsTitle),
+      ),
       contentPadding: EdgeInsets.zero,
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           TextField(
             decoration: InputDecoration(
-              prefixIcon: const Icon(Icons.search_rounded),
+              prefixIcon: const AppIcon(WirdSymbol.search),
               hintText: AppLocalizations.of(context).hadithSearchCollections,
               border: const OutlineInputBorder(
                 borderRadius: BorderRadius.all(Radius.circular(16)),
@@ -61,10 +65,9 @@ class _HadithCollectionShelfScreenState
           const SizedBox(height: 16),
           if (q.isEmpty ||
               '40 hadith of an-nawawi'.contains(q) ||
-              AppLocalizations.of(context)
-                  .hadithNawawiTitle
-                  .toLowerCase()
-                  .contains(q))
+              AppLocalizations.of(
+                context,
+              ).hadithNawawiTitle.toLowerCase().contains(q))
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
               child: GlassCard(
@@ -81,33 +84,21 @@ class _HadithCollectionShelfScreenState
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Row(
-                                children: [
-                                  Flexible(
-                                    child: Text(
-                                      AppLocalizations.of(context)
-                                          .hadithNawawiTitle,
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .titleMedium,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  _CountPillBadge(
-                                    label: AppLocalizations.of(context)
-                                        .hadithCount(42),
-                                  ),
-                                ],
+                              // Full name, allowed to wrap (no cut-off).
+                              Text(
+                                AppLocalizations.of(context).hadithNawawiTitle,
+                                style: Theme.of(context).textTheme.titleMedium,
                               ),
                               const SizedBox(height: 4),
                               Text(
-                                AppLocalizations.of(context).hadithNawawiDesc,
+                                '${AppLocalizations.of(context).hadithCount(42)} · '
+                                '${AppLocalizations.of(context).hadithNawawiDesc}',
                                 style: Theme.of(context).textTheme.bodySmall,
                               ),
                             ],
                           ),
                         ),
-                        const Icon(Icons.chevron_right_rounded),
+                        const AppIcon(WirdSymbol.chevronRight),
                       ],
                     ),
                   ],
@@ -123,30 +114,6 @@ class _HadithCollectionShelfScreenState
               ),
             ),
         ],
-      ),
-    );
-  }
-}
-
-class _CountPillBadge extends StatelessWidget {
-  const _CountPillBadge({required this.label});
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.primary.withValues(alpha: 0.15),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Text(
-        label,
-        style: theme.textTheme.labelSmall?.copyWith(
-          color: theme.colorScheme.primary,
-          fontWeight: FontWeight.bold,
-        ),
       ),
     );
   }
@@ -182,16 +149,14 @@ class _CollectionRowState extends ConsumerState<_CollectionRow> {
 
   @override
   Widget build(BuildContext context) {
-    final packAsync =
-        ref.watch(hadithPackStatusProvider(widget.collection));
+    final packAsync = ref.watch(hadithPackStatusProvider(widget.collection));
     final status = packAsync.value?.status ?? 'notDownloaded';
     final progress = packAsync.value?.progress ?? 0;
     final count = hadithCollectionCounts[widget.collection];
-    final description =
-        hadithCollectionDescription(context, widget.collection);
+    final description = hadithCollectionDescription(context, widget.collection);
     final lang = ref.watch(appLanguageProvider).value ?? 'en';
-    final langs = status == 'downloaded' &&
-            hadithExtraLanguages.containsKey(lang)
+    final langs =
+        status == 'downloaded' && hadithExtraLanguages.containsKey(lang)
         ? ref.watch(hadithPackLanguagesProvider(widget.collection)).value
         : null;
     final missingLanguage = langs != null && !langs.contains(lang);
@@ -212,36 +177,30 @@ class _CollectionRowState extends ConsumerState<_CollectionRow> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
-                      children: [
-                        Flexible(
-                          child: Text(
-                            widget.name,
-                            style: Theme.of(context).textTheme.titleMedium,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                        if (count != null) ...[
-                          const SizedBox(width: 8),
-                          _CountPillBadge(
-                            label: AppLocalizations.of(context).hadithCount(count),
-                          ),
-                        ],
-                      ],
+                    // Full book name, allowed to wrap (no cut-off).
+                    Text(
+                      widget.name,
+                      style: Theme.of(context).textTheme.titleMedium,
                     ),
                     const SizedBox(height: 4),
                     if (status == 'downloading')
                       LinearProgressIndicator(value: progress)
                     else
                       Text(
-                        switch (status) {
-                          'downloaded' =>
-                            AppLocalizations.of(context).hadithStatusDownloaded,
-                          'failed' =>
-                            AppLocalizations.of(context).hadithStatusFailed,
-                          _ => AppLocalizations.of(context)
-                              .hadithStatusNotDownloaded,
-                        },
+                        (count != null
+                                ? '${AppLocalizations.of(context).hadithCount(count)} · '
+                                : '') +
+                            switch (status) {
+                              'downloaded' => AppLocalizations.of(
+                                context,
+                              ).hadithStatusDownloaded,
+                              'failed' => AppLocalizations.of(
+                                context,
+                              ).hadithStatusFailed,
+                              _ => AppLocalizations.of(
+                                context,
+                              ).hadithStatusNotDownloaded,
+                            },
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
                   ],
@@ -258,23 +217,24 @@ class _CollectionRowState extends ConsumerState<_CollectionRow> {
                 tooltip: AppLocalizations.of(context).hadithCollectionDetails,
               ),
               switch (status) {
-                'downloaded' => const Icon(Icons.chevron_right_rounded),
+                'downloaded' => const AppIcon(WirdSymbol.chevronRight),
                 'downloading' => const SizedBox(
-                    width: 24,
-                    height: 24,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  ),
+                  width: 24,
+                  height: 24,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                ),
                 _ => IconButton(
-                    icon: const Icon(Icons.download_rounded),
-                    onPressed: () async {
-                      final ok = await confirmStorageBudget(
-                        context,
-                        estimatedMb:
-                            hadithCollectionSizeMb[widget.collection] ?? 10,
-                      );
-                      if (ok && context.mounted) await _download(context);
-                    },
-                  ),
+                  tooltip: AppLocalizations.of(context).commonDownload,
+                  icon: const AppIcon(WirdSymbol.download),
+                  onPressed: () async {
+                    final ok = await confirmStorageBudget(
+                      context,
+                      estimatedMb:
+                          hadithCollectionSizeMb[widget.collection] ?? 10,
+                    );
+                    if (ok && context.mounted) await _download(context);
+                  },
+                ),
               },
             ],
           ),
@@ -282,12 +242,14 @@ class _CollectionRowState extends ConsumerState<_CollectionRow> {
             Align(
               alignment: AlignmentDirectional.centerStart,
               child: TextButton.icon(
-                icon: const Icon(Icons.translate_rounded, size: 18),
-                label: Text(AppLocalizations.of(context).hadithGetLanguageText(
-                  supportedAppLanguages
-                      .firstWhere((o) => o.code == lang)
-                      .nativeName,
-                )),
+                icon: const AppIcon(WirdSymbol.languages, size: 18),
+                label: Text(
+                  AppLocalizations.of(context).hadithGetLanguageText(
+                    supportedAppLanguages
+                        .firstWhere((o) => o.code == lang)
+                        .nativeName,
+                  ),
+                ),
                 onPressed: () => _download(context),
               ),
             ),
@@ -297,17 +259,16 @@ class _CollectionRowState extends ConsumerState<_CollectionRow> {
               width: double.infinity,
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: Theme.of(context)
-                    .colorScheme
-                    .surface
-                    .withValues(alpha: 0.5),
+                color: Theme.of(
+                  context,
+                ).colorScheme.surface.withValues(alpha: 0.5),
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Text(
                 description,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      fontStyle: FontStyle.italic,
-                    ),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.copyWith(fontStyle: FontStyle.italic),
               ),
             ),
           ],

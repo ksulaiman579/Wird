@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:wird/l10n/gen/app_localizations.dart';
 
-
 import '../../core/exercises/micro_exercises.dart';
 import '../../core/theme/app_theme.dart';
 import '../../shared/glass/glass.dart';
@@ -46,8 +45,9 @@ class MicroExerciseCard extends StatelessWidget {
             ? _ImmediateDone(onDone: onDone)
             : _FillBlankView(exercise: exercise, onDone: onDone);
       case MicroExerciseKind.firstLetter:
-        final exercise =
-            buildFirstLetterExercise(arabicText: content.arabicSegments.first);
+        final exercise = buildFirstLetterExercise(
+          arabicText: content.arabicSegments.first,
+        );
         return exercise == null
             ? _ImmediateDone(onDone: onDone)
             : _FirstLetterView(exercise: exercise, onDone: onDone);
@@ -86,10 +86,7 @@ class _ImmediateDoneState extends State<_ImmediateDone> {
 }
 
 class _ExerciseScaffold extends StatelessWidget {
-  const _ExerciseScaffold({
-    required this.instructions,
-    required this.children,
-  });
+  const _ExerciseScaffold({required this.instructions, required this.children});
 
   final String instructions;
   final List<Widget> children;
@@ -273,7 +270,10 @@ class _FirstLetterViewState extends State<_FirstLetterView> {
             child: Text(AppLocalizations.of(context).sessionShowFullText),
           )
         else
-          FilledButton(onPressed: widget.onDone, child: Text(AppLocalizations.of(context).commonContinue)),
+          FilledButton(
+            onPressed: widget.onDone,
+            child: Text(AppLocalizations.of(context).commonContinue),
+          ),
       ],
     );
   }
@@ -316,8 +316,10 @@ class _OrderAyahsViewState extends State<_OrderAyahsView> {
         if (_wrong)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
-            child: Text(AppLocalizations.of(context).sessionNotQuite,
-                style: const TextStyle(color: Colors.red)),
+            child: Text(
+              AppLocalizations.of(context).sessionNotQuite,
+              style: const TextStyle(color: Colors.red),
+            ),
           ),
         SizedBox(
           height: 260,
@@ -350,8 +352,9 @@ class _OrderAyahsViewState extends State<_OrderAyahsView> {
         ),
         const SizedBox(height: 12),
         FilledButton(
-            onPressed: _check,
-            child: Text(AppLocalizations.of(context).sessionCheckOrder)),
+          onPressed: _check,
+          child: Text(AppLocalizations.of(context).sessionCheckOrder),
+        ),
       ],
     );
   }

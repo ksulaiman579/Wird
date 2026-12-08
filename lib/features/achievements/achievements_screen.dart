@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
+import '../../core/i18n/bidi.dart';
 import 'package:wird/l10n/gen/app_localizations.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../core/gamification/achievements.dart';
 import '../../shared/glass/glass.dart';
 import '../../shared/ui/ui.dart';
+import 'achievement_l10n.dart';
 import 'achievement_providers.dart';
+import '../../shared/ui/state_view.dart';
 
 /// Which themed journey an achievement rule belongs to (M23.7, render
 /// qz6f2v) — derived from the rule id so it stays in sync with
@@ -14,7 +18,10 @@ import 'achievement_providers.dart';
 enum _Journey { quran, hadith, devotion, consistency }
 
 _Journey _journeyOf(String id) {
-  if (id.startsWith('hadith_')) return _Journey.hadith;
+  if (id.startsWith('hadith_') || id.startsWith('recall_hadith')) {
+    return _Journey.hadith;
+  }
+  if (id.startsWith('recall_dua')) return _Journey.devotion;
   if (id.startsWith('streak_')) return _Journey.consistency;
   if (id.startsWith('dua_') ||
       id == 'adhkar_7day' ||
@@ -42,11 +49,16 @@ class AchievementsScreen extends ConsumerWidget {
     final achievementsAsync = ref.watch(achievementsStreamProvider);
 
     return GlassScaffold(
-      appBar: GlassAppBar(title: Text(AppLocalizations.of(context).achievementsTitle)),
+      appBar: GlassAppBar(
+        title: Text(AppLocalizations.of(context).achievementsTitle),
+      ),
       contentPadding: EdgeInsets.zero,
       body: achievementsAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, stack) => Center(child: Text(AppLocalizations.of(context).commonFailedToLoad('$error'))),
+        loading: () => const LoadingSkeleton(),
+        error: (error, stack) => StateView(
+          kind: StateKind.error,
+          message: AppLocalizations.of(context).commonFailedToLoad('$error'),
+        ),
         data: (unlocked) {
           final unlockedIds = unlocked.map((a) => a.achievementId).toSet();
           final rules = buildAchievementRules();
@@ -80,23 +92,88 @@ class AchievementsScreen extends ConsumerWidget {
     if (inJourney.isEmpty) return const [];
     return [
       SectionHeader(_journeyTitle(journey, AppLocalizations.of(context))),
-      GridView.builder(
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 3,
-          mainAxisSpacing: 12,
-          crossAxisSpacing: 12,
-          childAspectRatio: 0.8,
-        ),
-        itemCount: inJourney.length,
-        itemBuilder: (context, i) => _BadgeTile(
-          rule: inJourney[i],
-          isUnlocked: unlockedIds.contains(inJourney[i].id),
-          stats: stats,
-        ),
-      ),
+      _JourneyGrid(rules: inJourney, unlockedIds: unlockedIds, stats: stats),
     ];
+  }
+}
+
+/// One journey's badges: earned first, then the closest locked ones. Long
+/// journeys (the 30 juz) show 9 and fold the rest behind "Show all", so the
+/// screen isn't a wall of identical grey badges.
+class _JourneyGrid extends StatefulWidget {
+  const _JourneyGrid({
+    required this.rules,
+    required this.unlockedIds,
+    required this.stats,
+  });
+
+  final List<AchievementRule> rules;
+  final Set<String> unlockedIds;
+  final AchievementStats? stats;
+
+  @override
+  State<_JourneyGrid> createState() => _JourneyGridState();
+}
+
+class _JourneyGridState extends State<_JourneyGrid> {
+  static const _folded = 9;
+  bool _all = false;
+
+  double _closeness(AchievementRule r) {
+    final st = widget.stats;
+    final p = st == null ? null : r.progressOf?.call(st);
+    if (p == null || p.$2 == 0) return 0;
+    return p.$1 / p.$2;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final earned = widget.rules
+        .where((r) => widget.unlockedIds.contains(r.id))
+        .toList();
+    final locked =
+        widget.rules.where((r) => !widget.unlockedIds.contains(r.id)).toList()
+          ..sort((a, b) {
+            // Closest first; ties keep the book order (List.sort isn't stable).
+            final c = _closeness(b).compareTo(_closeness(a));
+            return c != 0
+                ? c
+                : widget.rules.indexOf(a).compareTo(widget.rules.indexOf(b));
+          });
+    final ordered = [...earned, ...locked];
+    final shown = _all || ordered.length <= _folded
+        ? ordered
+        : ordered.take(_folded).toList();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        GridView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 3,
+            mainAxisSpacing: 12,
+            crossAxisSpacing: 12,
+            childAspectRatio: 0.78,
+          ),
+          itemCount: shown.length,
+          itemBuilder: (context, i) => _BadgeTile(
+            rule: shown[i],
+            isUnlocked: widget.unlockedIds.contains(shown[i].id),
+            stats: widget.stats,
+          ),
+        ),
+        if (ordered.length > _folded)
+          TextButton(
+            onPressed: () => setState(() => _all = !_all),
+            child: Text(
+              _all
+                  ? AppLocalizations.of(context).commonShowLess
+                  : AppLocalizations.of(context).commonShowAll(ordered.length),
+            ),
+          ),
+      ],
+    );
   }
 }
 
@@ -113,33 +190,52 @@ class _OverallBar extends StatelessWidget {
     final ratio = total == 0 ? 0.0 : done / total;
     return GlassCard(
       enableBlur: false,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Row(
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(AppLocalizations.of(context).achievementsUnlocked,
-                  style: theme.textTheme.titleMedium),
-              Text(
-                '$done / $total',
-                style: theme.textTheme.titleMedium?.copyWith(
-                  color: theme.colorScheme.secondary,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ],
+          Image.asset(
+            illusPath('trophy_milestone_illustration'),
+            width: 64,
+            height: 64,
+            excludeFromSemantics: true,
           ),
-          const SizedBox(height: 10),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(4),
-            child: LinearProgressIndicator(
-              value: ratio,
-              minHeight: 8,
-              color: theme.colorScheme.secondary,
-              backgroundColor: theme.colorScheme.secondary.withValues(
-                alpha: 0.18,
-              ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        AppLocalizations.of(context).achievementsUnlocked,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.titleMedium,
+                      ),
+                    ),
+                    Text(
+                      Bidi.isolate('$done / $total'),
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        color: theme.colorScheme.primary,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(4),
+                  child: LinearProgressIndicator(
+                    value: ratio,
+                    minHeight: 8,
+                    color: theme.colorScheme.primary,
+                    backgroundColor: theme.colorScheme.primary.withValues(
+                      alpha: 0.18,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ],
@@ -149,51 +245,36 @@ class _OverallBar extends StatelessWidget {
 }
 
 class _BadgeTile extends StatelessWidget {
-  const _BadgeTile({
-    required this.rule,
-    required this.isUnlocked,
-    this.stats,
-  });
+  const _BadgeTile({required this.rule, required this.isUnlocked, this.stats});
 
   final AchievementRule rule;
   final bool isUnlocked;
   final AchievementStats? stats;
 
-  IconData _iconForAchievement(String id) {
-    if (id.startsWith('first_ayah') ||
-        id.startsWith('first_surah') ||
-        id.startsWith('juz_')) {
-      return Icons.menu_book_rounded;
-    }
-    if (id.startsWith('hadith_')) {
-      return Icons.auto_stories_rounded;
-    }
-    if (id.startsWith('dua_')) {
-      return Icons.volunteer_activism_rounded;
-    }
-    if (id.startsWith('streak_')) {
-      return Icons.local_fire_department_rounded;
-    }
-    if (id.startsWith('early_bird')) {
-      return Icons.wb_sunny_rounded;
-    }
-    if (id.startsWith('night_owl')) {
-      return Icons.nightlight_round;
-    }
-    return Icons.workspace_premium_rounded;
+  /// The Wird asset-pack badge for each rule (12 designs for 47 rules).
+  /// Badge art from the Wird 2.0 pack (`assets/wird/art/badges`). The pack
+  /// had two identical pairs; juz_master and morning_remembrance were
+  /// redrawn in the pack's style (2026-11-27), so no two rules share art
+  /// used for one kind of achievement only.
+  static String _badgeFor(String id) => achievementBadgeAsset(id);
+
+  static int? _juzNumber(String id) {
+    if (!id.startsWith('juz_')) return null;
+    final n = int.tryParse(id.substring(4));
+    return (n == null || n == 1 || n == 30) ? null : n;
   }
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final iconData = _iconForAchievement(rule.id);
 
     // "how close am I" hint for still-locked, countable badges (Item 1.23).
-    final (int, int)? progress =
-        (!isUnlocked && stats != null) ? rule.progressOf?.call(stats!) : null;
+    final (int, int)? progress = (!isUnlocked && stats != null)
+        ? rule.progressOf?.call(stats!)
+        : null;
 
     return Tooltip(
-      message: rule.description,
+      message: achievementDescription(AppLocalizations.of(context), rule),
       child: GlassCard(
         enableBlur: false,
         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 12),
@@ -203,52 +284,110 @@ class _BadgeTile extends StatelessWidget {
             Stack(
               alignment: AlignmentDirectional.bottomEnd,
               children: [
+                // Locked badges are greyed out, not hidden.
                 Opacity(
-                  opacity: isUnlocked ? 1.0 : 0.35,
-                  child: Icon(
-                    iconData,
-                    size: 38,
-                    color: isUnlocked ? scheme.secondary : scheme.outline,
+                  opacity: isUnlocked ? 1.0 : 0.45,
+                  child: ColorFiltered(
+                    colorFilter: isUnlocked
+                        ? const ColorFilter.mode(
+                            Colors.transparent,
+                            BlendMode.dst,
+                          )
+                        : const ColorFilter.matrix(<double>[
+                            0.2126,
+                            0.7152,
+                            0.0722,
+                            0,
+                            0,
+                            0.2126,
+                            0.7152,
+                            0.0722,
+                            0,
+                            0,
+                            0.2126,
+                            0.7152,
+                            0.0722,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            1,
+                            0,
+                          ]),
+                    child: SvgPicture.asset(
+                      _badgeFor(rule.id),
+                      width: 60,
+                      height: 60,
+                      excludeFromSemantics: true,
+                    ),
                   ),
                 ),
-                Container(
-                  padding: const EdgeInsets.all(2),
-                  decoration: BoxDecoration(
-                    color: scheme.surface,
-                    shape: BoxShape.circle,
+                // The 28 middle juz share one design; the number tells
+                // them apart at a glance.
+                if (_juzNumber(rule.id) case final n?)
+                  PositionedDirectional(
+                    top: 0,
+                    start: 0,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 6,
+                        vertical: 1,
+                      ),
+                      decoration: BoxDecoration(
+                        color: isUnlocked
+                            ? scheme.secondary
+                            : scheme.surfaceContainerHighest,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Text(
+                        '$n',
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          color: isUnlocked
+                              ? scheme.onSecondary
+                              : scheme.onSurfaceVariant,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
                   ),
-                  child: Icon(
-                    isUnlocked
-                        ? Icons.check_circle_rounded
-                        : Icons.lock_rounded,
-                    size: 14,
-                    color: isUnlocked
-                        ? Colors.green.shade600
-                        : scheme.outline.withValues(alpha: 0.8),
+                if (!isUnlocked)
+                  Container(
+                    padding: const EdgeInsets.all(3),
+                    decoration: BoxDecoration(
+                      color: scheme.surface,
+                      shape: BoxShape.circle,
+                    ),
+                    child: AppIcon(
+                      WirdSymbol.lock,
+                      size: 13,
+                      color: scheme.onSurfaceVariant,
+                    ),
                   ),
-                ),
               ],
             ),
             const SizedBox(height: 8),
-            Text(
-              rule.title,
-              textAlign: TextAlign.center,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: isUnlocked
-                        ? null
-                        : scheme.onSurface.withValues(alpha: 0.5),
-                  ),
+            Flexible(
+              child: Text(
+                achievementTitle(AppLocalizations.of(context), rule),
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: isUnlocked
+                      ? null
+                      : scheme.onSurface.withValues(alpha: 0.5),
+                ),
+              ),
             ),
             if (progress != null) ...[
               const SizedBox(height: 2),
               Text(
-                '${progress.$1} / ${progress.$2}',
+                Bidi.isolate('${progress.$1} / ${progress.$2}'),
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      color: scheme.secondary,
-                      fontWeight: FontWeight.w700,
-                    ),
+                  color: scheme.primary,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ],
           ],
@@ -258,3 +397,30 @@ class _BadgeTile extends StatelessWidget {
   }
 }
 
+/// Badge art for an achievement rule id (Wird 2.0 pack).
+String achievementBadgeAsset(String id) {
+  final f = switch (id) {
+    'first_ayah' => 'learning_sprout',
+    'first_surah' => 'surah_complete',
+    'juz_1' => 'quran_first_page',
+    'juz_30' => 'quran_khatmah',
+    'hadith_10' => 'hadith_explorer',
+    'hadith_20' => 'knowledge_tree',
+    'hadith_30' => 'wisdom_seeker',
+    'hadith_40' => 'scholar_crown',
+    'dua_5' => 'dua_practitioner',
+    'dua_15' => 'guidance_light',
+    'dua_30' => 'gift_of_effort',
+    'streak_7' => 'daily_streak',
+    'streak_30' => 'calendar_commitment',
+    'streak_100' => 'consistency_champion',
+    'streak_365' => 'diamond_effort',
+    'early_bird' => 'morning_remembrance',
+    'night_owl' => 'evening_remembrance',
+    'adhkar_7day' => 'dhikr_streak',
+    'plan_complete' => 'goal_achiever',
+    _ when id.startsWith('juz_') => 'juz_master',
+    _ => 'retention_builder',
+  };
+  return 'assets/wird/art/badges/$f.svg';
+}

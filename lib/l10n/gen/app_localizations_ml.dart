@@ -130,7 +130,7 @@ class AppLocalizationsMl extends AppLocalizations {
   String get todayAllDone => 'ഇന്നത്തേക്ക് എല്ലാം പൂർത്തിയായി';
 
   @override
-  String get todayStartSession => 'സെഷൻ ആരംഭിക്കുക';
+  String get todayStartSession => 'വിർദ് ആരംഭിക്കുക';
 
   @override
   String get todayContinueReading => 'വായന തുടരുക';
@@ -221,10 +221,10 @@ class AppLocalizationsMl extends AppLocalizations {
   String get achievementsTitle => 'നേട്ടങ്ങൾ';
 
   @override
-  String get sessionTitle => 'സെഷൻ';
+  String get sessionTitle => 'ഇന്നത്തെ വിർദ്';
 
   @override
-  String get aboutTitle => 'കുറിച്ച്';
+  String get aboutTitle => 'ആമുഖം';
 
   @override
   String get downloadsTitle => 'ഡൗൺലോഡുകൾ';
@@ -260,83 +260,86 @@ class AppLocalizationsMl extends AppLocalizations {
   String get readingMemorizationDesc => 'നിങ്ങളുടെ ഇടവേളയുള്ള ആവർത്തിക്കൽ സെഷൻ';
 
   @override
-  String get commonOpen => 'തുറന്നിരിക്കുന്നു';
+  String get commonOpen => 'തുറക്കുക';
 
   @override
-  String get commonBrowse => 'ബ്രൌസുചെയ്യുക';
+  String get commonBrowse => 'ബ്രൗസ് ചെയ്യുക';
 
   @override
-  String get commonExplore => 'പര്യവേക്ഷണം';
+  String get commonExplore => 'പര്യവേക്ഷണം ചെയ്യുക';
 
   @override
   String get commonReview => 'അവലോകനം';
 
   @override
-  String get commonView => 'കാഴ്ച';
+  String get commonView => 'കാണുക';
 
   @override
-  String get exploreSearchHint => 'സൂറാ, ദൌസ്, ഹദീഥുകൾ എന്നിവ തിരയുക';
+  String get exploreSearchHint => 'സൂറത്തുകൾ, ദുആകൾ, ഹദീസുകൾ തിരയുക';
 
   @override
-  String get exploreSectionCalcNavigate => 'കണക്കുകൂട്ടലും നാവിഗേഷനും';
+  String get exploreSectionCalcNavigate => 'കണക്കും ദിശയും';
 
   @override
-  String get exploreSectionReminders => 'സമയബന്ധിതമായി ഓർമ്മപ്പെടുത്തലുകൾ';
+  String get exploreSectionReminders =>
+      'സമയത്തിനനുസരിച്ചുള്ള ഓർമ്മപ്പെടുത്തലുകൾ';
 
   @override
-  String get exploreSectionDhikr => 'ധിക്കാരവും ഭക്തിയും';
+  String get exploreSectionDhikr => 'ദിക്റും ഇബാദത്തും';
 
   @override
-  String get exploreHadithDesc => 'സഹീഹ് ബുഖാരി, മുസ്ലിം & കൂടുതൽ';
+  String get exploreHadithDesc => 'സ്വഹീഹ് ബുഖാരി, മുസ്‌ലിം തുടങ്ങിയവ';
 
   @override
   String get exploreKnowledgeDesc =>
-      'അഖിദ, ഫിഖ്, തഫ്സിർ തുടങ്ങിയ വിഷയങ്ങളെക്കുറിച്ചുള്ള പുസ്തകങ്ങൾ';
+      'അഖീദ, ഫിഖ്ഹ്, തഫ്സീർ തുടങ്ങിയ വിഷയങ്ങളിലെ പുസ്തകങ്ങൾ';
 
   @override
-  String get exploreZakahDesc => 'നിഷ്ഠൂരമായ സകാത്ത് നിങ്ങള് നല് കുക.';
+  String get exploreZakahDesc => 'നിങ്ങളുടെ നിർബന്ധ സകാത്ത് കണക്കാക്കുക';
 
   @override
   String get exploreCalculate => 'കണക്കുകൂട്ടുക';
 
   @override
-  String get exploreQiblaDesc => 'കഅ്ബയുടെ ദിശ കണ്ടെത്തുക.';
+  String get exploreQiblaDesc => 'കഅ്ബയുടെ ദിശ കണ്ടെത്തുക';
 
   @override
   String get exploreFindQibla => 'ഖിബ്ല കണ്ടെത്തുക';
 
   @override
-  String get exploreMorningAdhkarTitle => 'രാവിലെ അദ്ഖര്';
+  String get exploreMorningAdhkarTitle => 'രാവിലത്തെ ദിക്റുകൾ';
 
   @override
-  String get exploreMorningAdhkarDesc => 'ഹിസ്ന് അൽ മുസ്ലിം പ്രഭാത സ്മരണ';
+  String get exploreMorningAdhkarDesc =>
+      'ഹിസ്നുൽ മുസ്‌ലിമിലെ രാവിലത്തെ ദിക്റുകൾ';
 
   @override
-  String get exploreEveningAdhkarTitle => 'സായാഹ്ന അദ്ഖര്';
+  String get exploreEveningAdhkarTitle => 'വൈകുന്നേരത്തെ ദിക്റുകൾ';
 
   @override
-  String get exploreEveningAdhkarDesc => 'ഹിസ്ന് അൽ മുസ്ലിം സായാഹ്ന സ്മരണ';
+  String get exploreEveningAdhkarDesc =>
+      'ഹിസ്നുൽ മുസ്‌ലിമിലെ വൈകുന്നേരത്തെ ദിക്റുകൾ';
 
   @override
-  String get exploreRecite => 'വായിച്ചു പറയൂ.';
+  String get exploreRecite => 'ചൊല്ലുക';
 
   @override
-  String get exploreTasbihTitle => 'തസ്ബിഹ് കൌണ്ടർ';
+  String get exploreTasbihTitle => 'തസ്ബീഹ് എണ്ണൽ';
 
   @override
-  String get exploreTasbihDesc => 'ദൈനംദിന ദിക്കറിനു ഡിജിറ്റൽ കൌണ്ടർ';
+  String get exploreTasbihDesc => 'ദിവസേനയുള്ള ദിക്റിനുള്ള ഡിജിറ്റൽ കൗണ്ടർ';
 
   @override
-  String get exploreOpenTasbih => 'തുറന്ന താസ്ബിഹ്';
+  String get exploreOpenTasbih => 'തസ്ബീഹ് തുറക്കുക';
 
   @override
-  String get exploreNamesDesc => 'അസ്മാ ഉൽ ഹുസ്ന എന്നതിന്റെ അർത്ഥങ്ങൾ';
+  String get exploreNamesDesc => 'അർത്ഥങ്ങളോടെ അസ്മാഉൽ ഹുസ്‌നാ';
 
   @override
-  String get exploreOpenNames => 'തുറന്ന പേരുകൾ';
+  String get exploreOpenNames => 'നാമങ്ങൾ തുറക്കുക';
 
   @override
-  String get moreLibraryDownloads => 'ലൈബ്രറി & ഡൌൺലോഡുകൾ';
+  String get moreLibraryDownloads => 'ലൈബ്രറിയും ഡൗൺലോഡുകളും';
 
   @override
   String get moreContentLibraryTitle => 'ഉള്ളടക്ക ലൈബ്രറി';
@@ -348,16 +351,16 @@ class AppLocalizationsMl extends AppLocalizations {
   String get moreKnowledgeDesc => 'ഓഫ്ലൈനിൽ വായിക്കാൻ ഇസ്ലാമിക പുസ്തകങ്ങൾ';
 
   @override
-  String get moreAlManhajDesc => 'ഗൈഡഡ് പഠനം  ഉടൻ വരുന്നു';
+  String get moreAlManhajDesc => 'മാർഗനിർദ്ദേശത്തോടെയുള്ള പഠനം — ഉടൻ വരുന്നു';
 
   @override
   String get moreDiscover => 'കണ്ടെത്തുക';
 
   @override
-  String get moreSettingsAbout => 'ക്രമീകരണങ്ങളും കുറിച്ച്';
+  String get moreSettingsAbout => 'ക്രമീകരണങ്ങളും ആമുഖവും';
 
   @override
-  String get moreSettingsSubtitle => 'പദ്ധതി, പ്രഭാഷണം, വിഷയം, അറിയിപ്പുകൾ';
+  String get moreSettingsSubtitle => 'പദ്ധതി, ഖാരി, നിറം, അറിയിപ്പുകൾ';
 
   @override
   String get moreAboutSubtitle => 'സ്ഥാപനം, ലൈസൻസ്, ക്രെഡിറ്റുകൾ';
@@ -368,16 +371,16 @@ class AppLocalizationsMl extends AppLocalizations {
   }
 
   @override
-  String get todayGoalDone => 'ഇന്നത്തെ ലക്ഷ്യം: ചെയ്തു!';
+  String get todayGoalDone => 'ഇന്നത്തെ ഭാഗങ്ങൾ പൂർത്തിയായി';
 
   @override
   String todayGoalProgress(Object done, Object planned) {
-    return 'ഇന്നത്തെ ലക്ഷ്യം: $done/$planned';
+    return 'ഇന്നത്തെ $planned ഭാഗങ്ങളിൽ $done എണ്ണം പൂർത്തിയായി';
   }
 
   @override
   String todayBreakdown(Object newCount, Object reviews, Object minutes) {
-    return '$newCount പുതിയത് · $reviews അവലോകനങ്ങൾ · ~$minutes മിനിറ്റ്';
+    return '$newCount പുതിയത് · $reviews ആവർത്തനം · ~$minutes മിനിറ്റ്';
   }
 
   @override
@@ -386,13 +389,13 @@ class AppLocalizationsMl extends AppLocalizations {
   }
 
   @override
-  String get todaySabaq => 'സബാക് (പുതിയത്)';
+  String get todaySabaq => 'സബഖ് (പുതിയത്)';
 
   @override
-  String get todaySabqi => 'സബ്കി (അടുത്തിടെയുള്ള പരിഷ്കരണം)';
+  String get todaySabqi => 'സബ്ഖി (അടുത്തിടെയുള്ള ആവർത്തനം)';
 
   @override
-  String get todayManzil => 'മൻസിൽ (ദീർഘകാല പുനരവലോകനം)';
+  String get todayManzil => 'മൻസിൽ (പഴയ ആവർത്തനം)';
 
   @override
   String get todaySectionContinue => 'തുടരുക';
@@ -401,66 +404,70 @@ class AppLocalizationsMl extends AppLocalizations {
   String get todaySectionRecent => 'സമീപകാല പ്രവർത്തനം';
 
   @override
-  String get todaySectionStreak => 'സ്ട്രീക്ക് & ഇൻസൈറ്റുകൾ';
+  String get todaySectionStreak => 'തുടർച്ചയും വിവരങ്ങളും';
 
   @override
-  String get todaySectionRemembrance => 'സ്മരണ';
+  String get todaySectionRemembrance => 'ദിക്റുകൾ';
 
   @override
   String get todaySectionTools => 'ഉപകരണങ്ങൾ';
 
   @override
-  String get todaySessionInProgress =>
-      'ഇന്നത്തെ സമ്മേളനം നടന്നു കൊണ്ടിരിക്കുകയാണ്';
+  String get todaySessionInProgress => 'ഇന്നത്തെ വിർദ് തുടരുന്നു';
 
   @override
-  String get todaySessionCompleted => 'ഇന്നത്തെ സമ്മേളനം അവസാനിച്ചു';
+  String get todaySessionCompleted => 'ഇന്നത്തെ വിർദ് പൂർത്തിയായി';
 
   @override
   String todayUnlocked(Object title) {
-    return 'തുറന്നു: $title';
+    return 'ലഭിച്ചു: $title';
   }
 
   @override
-  String get todayCurrentStreak => 'നിലവിലെ സ്ട്രീറ്റ്';
+  String get todayCurrentStreak => 'ഹിഫ്ളിന്റെ തുടർച്ച';
 
   @override
-  String get todayReadingStreak => 'വായന സ്ട്രീക്ക്';
+  String get todayReadingStreak => 'പാരായണത്തിന്റെ തുടർച്ച';
 
   @override
-  String todayStreakDays(Object streak) {
-    return '$streak ദിവസങ്ങൾ';
+  String todayStreakDays(int streak) {
+    String _temp0 = intl.Intl.pluralLogic(
+      streak,
+      locale: localeName,
+      other: '$streak ദിവസങ്ങൾ',
+      one: '1 ദിവസം',
+    );
+    return '$_temp0';
   }
 
   @override
   String get todayInsightsEmpty =>
-      'നിങ്ങളുടെ 7 ദിവസത്തെ പ്രവർത്തന ചാർട്ട് ആരംഭിക്കുന്നതിന് ഒരു സെഷൻ പൂർത്തിയാക്കുക';
+      'നിങ്ങളുടെ 7 ദിവസത്തെ പ്രവർത്തന ചാർട്ട് തുടങ്ങാൻ\nഒരു സെഷൻ പൂർത്തിയാക്കുക';
 
   @override
   String get todayWelcomeBack =>
-      'സ്വാഗതം, ഇന്നത്തെ പുതിയ ഉള്ളടക്കം പകുതിയായി കുറച്ചിട്ടുണ്ട്.';
+      'വീണ്ടും സ്വാഗതം! എളുപ്പത്തിൽ തിരിച്ചുവരാൻ ഇന്നത്തെ പുതിയ ഭാഗം പകുതിയാക്കിയിട്ടുണ്ട്.';
 
   @override
-  String get todayAlManhajTeaser => 'അൽ-മൻഹാജിനെ കണ്ടെത്തുക  ഉടൻ വരുന്നു';
+  String get todayAlManhajTeaser => 'അൽ-മൻഹജ് — ഉടൻ വരുന്നു';
 
   @override
-  String get zakahShort => 'Zakah';
+  String get zakahShort => 'സകാത്ത്';
 
   @override
-  String get readerOptions => 'വായനക്കാരുടെ ഓപ്ഷനുകൾ';
+  String get readerOptions => 'വായനാ ഓപ്ഷനുകൾ';
 
   @override
-  String get readerMushafMode => 'ക്ലാസിക് മഷാഫ് മോഡ്';
+  String get readerMushafMode => 'ക്ലാസിക് മുസ്ഹഫ് മോഡ്';
 
   @override
   String get readerMushafModeDesc => 'തുടർച്ചയായ അറബിക് പേജ് ലേഔട്ട്';
 
   @override
-  String get readerTajweed => 'താജ് വിദ് ഹൈലൈറ്റ് ചെയ്യുന്നു';
+  String get readerTajweed => 'തജ്‌വീദ് നിറങ്ങൾ';
 
   @override
-  String get readerTajweedDesc =>
-      'നിറം കോഡുചെയ്ത വാക്ഫ് & എലൊന്ഗതിഒന് അടയാളങ്ങൾ';
+  String get readerTajweedDesc => 'തജ്‌വീദ് നിയമങ്ങൾ നിറങ്ങളിൽ';
 
   @override
   String get readerTranslation => 'പരിഭാഷ';
@@ -469,7 +476,7 @@ class AppLocalizationsMl extends AppLocalizations {
   String get readerTranslationLabel => 'പരിഭാഷ:';
 
   @override
-  String get readerTransliteration => 'അക്ഷരമാറ്റം';
+  String get readerTransliteration => 'ഉച്ചാരണം (ലിപ്യന്തരണം)';
 
   @override
   String get readerTranslationLanguage => 'പരിഭാഷാ ഭാഷ';
@@ -481,14 +488,14 @@ class AppLocalizationsMl extends AppLocalizations {
   String get readerFontSize => 'ഫോണ്ട് വലുപ്പം';
 
   @override
-  String get readerReciter => 'വായനക്കാരൻ';
+  String get readerReciter => 'ഖാരി';
 
   @override
   String get readerAutoPlaySwipe => 'സ്വൈപ്പ് ചെയ്യുമ്പോൾ ഓട്ടോ-പ്ലേ ചെയ്യുക';
 
   @override
   String get readerAutoPlaySwipeDesc =>
-      'മറ്റൊരു ആയാസിലേക്ക് വിളിച്ചാൽ അത് ഓട്ടോമാറ്റിക്കായി പ്ലേ ചെയ്യും.';
+      'അടുത്ത ആയത്തിലേക്ക് പോയാൽ അതിന്റെ പാരായണം തനിയെ തുടങ്ങും';
 
   @override
   String readerLangNotDownloaded(Object language) {
@@ -496,7 +503,7 @@ class AppLocalizationsMl extends AppLocalizations {
   }
 
   @override
-  String get readerPlaySample => 'കളി സാമ്പിൾ';
+  String get readerPlaySample => 'സാമ്പിൾ കേൾക്കുക';
 
   @override
   String get commonDownload => 'ഡൌൺലോഡ് ചെയ്യുക';
@@ -511,7 +518,7 @@ class AppLocalizationsMl extends AppLocalizations {
   String get bookSearchHint => 'ശീർഷകങ്ങളും രചയിതാക്കളും തിരയുക';
 
   @override
-  String get bookNoMatch => 'പുസ്തകങ്ങളൊന്നും പൊരുത്തപ്പെടുന്നില്ല.';
+  String get bookNoMatch => 'പൊരുത്തപ്പെടുന്ന പുസ്തകങ്ങളില്ല';
 
   @override
   String get bookDownloadConfirmTitle => 'പുസ്തകം ഡൌൺലോഡ് ചെയ്യണോ?';
@@ -522,7 +529,7 @@ class AppLocalizationsMl extends AppLocalizations {
   }
 
   @override
-  String get surahOpenInReader => 'വായനക്കാരന് തുറന്നിരിക്കുന്നു';
+  String get surahOpenInReader => 'റീഡറിൽ തുറക്കുക';
 
   @override
   String get duaUnknownGroup => 'ഗ്രൂപ്പ് അജ്ഞാതമാണ്';
@@ -535,10 +542,10 @@ class AppLocalizationsMl extends AppLocalizations {
   String get hadithNoMatch => 'അനുയോജ്യമായ ഹദീഥുകളില്ല.';
 
   @override
-  String get duasDailyAdhkar => 'ദിനപത്രം';
+  String get duasDailyAdhkar => 'ദിവസേനയുള്ള ദിക്റുകൾ';
 
   @override
-  String get duasSearchHint => 'തിരയൽ അവസരങ്ങൾ (ഉദാ. \"യാത്ര\", \"ഉറങ്ങൽ\")';
+  String get duasSearchHint => 'സന്ദർഭം തിരയുക (ഉദാ. \"യാത്ര\", \"ഉറക്കം\")';
 
   @override
   String get duasEssential => 'അവശ്യമായത്';
@@ -547,19 +554,19 @@ class AppLocalizationsMl extends AppLocalizations {
   String get duasByCircumstance => 'സാഹചര്യങ്ങൾ അനുസരിച്ച്';
 
   @override
-  String get duasNoMatch => 'അനുയോജ്യമായ അവസരങ്ങളില്ല';
+  String get duasNoMatch => 'സന്ദർഭങ്ങൾ കണ്ടെത്തിയില്ല';
 
   @override
   String get duasCompletedToday => 'ഇന്ന് പൂർത്തിയായി';
 
   @override
-  String get duasNotDoneToday => 'ഇന്ന് അത് തീർന്നിട്ടില്ല.';
+  String get duasNotDoneToday => 'ഇന്ന് ഇതുവരെ ചെയ്തിട്ടില്ല';
 
   @override
-  String get duasViewMorning => 'രാവിലെ അഡ്ഹക്കർ കാണുക';
+  String get duasViewMorning => 'രാവിലത്തെ ദിക്റുകൾ കാണുക';
 
   @override
-  String get duasViewEvening => 'വൈകുന്നേരം അഡ്ഹക്കർ കാണുക';
+  String get duasViewEvening => 'വൈകുന്നേരത്തെ ദിക്റുകൾ കാണുക';
 
   @override
   String get hadithSearchCollections =>
@@ -575,11 +582,11 @@ class AppLocalizationsMl extends AppLocalizations {
       'ഇസ്ലാമിന്റെ അടിസ്ഥാന തത്വങ്ങൾ ഉൾക്കൊള്ളുന്ന അവശ്യ സമാഹാരം';
 
   @override
-  String get hadithStatusDownloaded => 'ഡൌൺലോഡ് ചെയ്തു  തുറക്കാൻ ടാപ്പുചെയ്യുക';
+  String get hadithStatusDownloaded => 'ഡൗൺലോഡ് ചെയ്തു — തുറക്കാൻ അമർത്തുക';
 
   @override
   String get hadithStatusFailed =>
-      'ഡൌൺലോഡ് പരാജയപ്പെട്ടു  വീണ്ടും ശ്രമിയ്ക്കാൻ ടാപ്പുചെയ്യുക';
+      'ഡൗൺലോഡ് പരാജയപ്പെട്ടു — വീണ്ടും ശ്രമിക്കാൻ അമർത്തുക';
 
   @override
   String get hadithStatusNotDownloaded => 'ഡൌൺലോഡ് ചെയ്തിട്ടില്ല';
@@ -594,19 +601,19 @@ class AppLocalizationsMl extends AppLocalizations {
   String get commonAll => 'എല്ലാം';
 
   @override
-  String get commonBookmarked => 'ബുക്ക്മാർക്ക് ചെയ്തിരിക്കുന്നു';
+  String get commonBookmarked => 'ബുക്ക്മാർക്ക് ചെയ്തു';
 
   @override
-  String get hadithListNoMatch => 'ഹദീസിൽ നിന്ന് ഒന്നും കിട്ടിയില്ല.';
+  String get hadithListNoMatch => 'ഹദീസുകളൊന്നും പൊരുത്തപ്പെടുന്നില്ല';
 
   @override
-  String get tasbihMultiStage => 'മൾട്ടി-സ്റ്റേജ് മെമ്മറി';
+  String get tasbihMultiStage => 'ഘട്ടംഘട്ടമായ ദിക്ർ';
 
   @override
-  String get tasbihIndividualPresets => 'വ്യക്തിഗത ധിക്ര് പ്രീസെറ്റുകൾ';
+  String get tasbihIndividualPresets => 'വ്യക്തിഗത ദിക്ർ പ്രീസെറ്റുകൾ';
 
   @override
-  String get tasbihTapAnywhere => 'എവിടെ വേണമെങ്കിലും ടാപ്പുചെയ്യുക';
+  String get tasbihTapAnywhere => 'എവിടെ വേണമെങ്കിലും അമർത്തുക';
 
   @override
   String get tasbihChooseAnother => 'മറ്റൊരു പ്രീസെറ്റ് തിരഞ്ഞെടുക്കുക';
@@ -618,7 +625,7 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get qiblaSetCity =>
-      'നിങ്ങളുടെ നഗരം ക്വിബ്ല ദിശ  പ്രാർത്ഥന സമയങ്ങളിൽ ഉപയോഗിക്കുന്ന അതേ സ്ഥലം കണക്കുകൂട്ടാൻ സജ്ജമാക്കുക.';
+      'പ്രാർത്ഥന സമയങ്ങൾക്ക് ഉപയോഗിക്കുന്ന അതേ സ്ഥലം തിരഞ്ഞെടുത്ത് ഖിബ്‌ല ദിശ സജ്ജമാക്കുക.';
 
   @override
   String qiblaBasedOn(Object city) {
@@ -648,22 +655,21 @@ class AppLocalizationsMl extends AppLocalizations {
   String get asmaNoMatch => 'അനുയോജ്യമായ പേര് ഇല്ല';
 
   @override
-  String get adhkarAllDone => 'എല്ലാം ചെയ്തു!';
+  String get adhkarAllDone => 'എല്ലാം പൂർത്തിയായി!';
 
   @override
-  String get adhkarMarkCompleted =>
-      'പൂരിപ്പിച്ചിരിക്കുന്ന പോലെ അടയാളപ്പെടുത്തുക';
+  String get adhkarMarkCompleted => 'പൂർത്തിയായതായി അടയാളപ്പെടുത്തുക';
 
   @override
-  String get adhkarReadAgain => 'വീണ്ടും വായിക്കുക.';
+  String get adhkarReadAgain => 'വീണ്ടും വായിക്കുക';
 
   @override
   String get adhkarCompletedMorning =>
-      'നിങ്ങൾ ഇന്നത്തെ രാവിലെ അദ്ഖര് പൂർത്തിയാക്കി.';
+      'നിങ്ങൾ ഇന്നത്തെ രാവിലത്തെ അദ്കാർ പൂർത്തിയാക്കി.';
 
   @override
   String get adhkarCompletedEvening =>
-      'നിങ്ങൾ ഇന്നത്തെ സായാഹ്ന അദ്ഖര് പൂർത്തിയാക്കി.';
+      'നിങ്ങൾ ഇന്നത്തെ സായാഹ്ന അദ്കാർ പൂർത്തിയാക്കി.';
 
   @override
   String adhkarAchievementUnlocked(String names) {
@@ -671,16 +677,16 @@ class AppLocalizationsMl extends AppLocalizations {
   }
 
   @override
-  String get progressCurrentStreak => 'നിലവിലെ സ്ട്രീറ്റ്';
+  String get progressCurrentStreak => 'നിലവിലെ തുടർച്ച';
 
   @override
-  String get progressLongestStreak => 'ഏറ്റവും നീളം കൂടിയ പരമ്പര';
+  String get progressLongestStreak => 'ഏറ്റവും നീണ്ട തുടർച്ച';
 
   @override
-  String get progressDaysConsistent => 'അനുയോജ്യമായ ദിവസങ്ങൾ';
+  String get progressDaysConsistent => 'സ്ഥിരമായ ദിവസങ്ങൾ';
 
   @override
-  String get progressAyahs => 'അയ്യാ';
+  String get progressAyahs => 'ആയത്തുകൾ';
 
   @override
   String get progressHadith => 'ഹദീസ്';
@@ -689,31 +695,31 @@ class AppLocalizationsMl extends AppLocalizations {
   String get progressDuas => 'ദുആകൾ';
 
   @override
-  String get progressReviewAccuracy => 'അവലോകനത്തിന്റെ കൃത്യത';
+  String get progressReviewAccuracy => 'ആവർത്തനത്തിന്റെ കൃത്യത';
 
   @override
-  String get progressNoReviews => 'ഇതുവരെ അവലോകനങ്ങളൊന്നും ഇല്ല.';
+  String get progressNoReviews => 'ഇതുവരെ ആവർത്തനങ്ങളില്ല';
 
   @override
-  String get progressEstimatedCompletion => 'പ്രവചിച്ച പൂർത്തീകരണം';
+  String get progressEstimatedCompletion => 'പ്രതീക്ഷിക്കുന്ന പൂർത്തീകരണം';
 
   @override
   String get progressNoPaceData => 'ഇനിയും മതിയായ വേഗത ഡാറ്റയില്ല.';
 
   @override
-  String get achievementsQuranicJourney => 'ഖുറാനിലെ യാത്ര';
+  String get achievementsQuranicJourney => 'ഖുർആൻ യാത്ര';
 
   @override
   String get achievementsPathOfHadith => 'ഹദീസിന്റെ പാത';
 
   @override
-  String get achievementsDhikrDevotion => 'ധിക്കാരവും ഭക്തിയും';
+  String get achievementsDhikrDevotion => 'ദിക്റും ഇബാദത്തും';
 
   @override
   String get achievementsConsistency => 'സ്ഥിരത';
 
   @override
-  String get achievementsUnlocked => 'പൂട്ടിയിട്ടില്ല';
+  String get achievementsUnlocked => 'നേടിയവ';
 
   @override
   String get knowledgePublishedBy =>
@@ -723,16 +729,16 @@ class AppLocalizationsMl extends AppLocalizations {
   String get knowledgeNoBooks => 'ഈ ഭാഷയില് ഇതുവരെ പുസ്തകങ്ങളൊന്നും ഇല്ല.';
 
   @override
-  String get libraryQuranAudio => 'ഖുര് ആന് ഓഡിയോ';
+  String get libraryQuranAudio => 'ഖുർആൻ ഓഡിയോ';
 
   @override
-  String get libraryRecitationDownloads => 'പ്രഭാഷണ ഓഡിയോ ഡൌൺലോഡുകൾ';
+  String get libraryRecitationDownloads => 'പാരായണ ഓഡിയോ ഡൗൺലോഡുകൾ';
 
   @override
   String get libraryQuranTranslations => 'ഖുറാൻ പരിഭാഷകൾ';
 
   @override
-  String get librarySearchLanguages => 'തിരയൽ ഭാഷകൾ';
+  String get librarySearchLanguages => 'ഭാഷകൾ തിരയുക';
 
   @override
   String get libraryHadithCollections => 'ഹദീഥുകളുടെ ശേഖരം';
@@ -742,25 +748,25 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get libraryDownloadFailed =>
-      'ഡൌൺലോഡ് പരാജയപ്പെട്ടു  വീണ്ടും ശ്രമിയ്ക്കാൻ ടാപ്പുചെയ്യുക';
+      'ഡൗൺലോഡ് പരാജയപ്പെട്ടു — വീണ്ടും ശ്രമിക്കാൻ അമർത്തുക';
 
   @override
   String get libraryNotDownloaded => 'ഡൌൺലോഡ് ചെയ്തിട്ടില്ല';
 
   @override
   String get almanhajComingSoon =>
-      'സലാഫുകളുടെ ധാരണയെ അടിസ്ഥാനമാക്കി ഖുർആനിലും സുന്നത്തിലും അടിസ്ഥാനമാക്കിയുള്ള ക്രമീകരിച്ച കോഴ്സുകൾ വാഗ്ദാനം ചെയ്യുംഃ ഗൈഡഡ് പഠന ട്രാക്കുകൾ, പരിശോധിച്ച ടെക്സ്റ്റുകളും ഓഡിയോയും, അധ്യാപകരുടെ കമന്ററി  എല്ലാം വൈർഡിന്റെ അതേ ന്യൂട്രൽ, അഖിദാ-സുരക്ഷിത മനോഭാവത്തിൽ.';
+      'ഇസ്‌ലാമിക പഠനത്തിനായുള്ള ഒരു ചിട്ടയായ പ്ലാറ്റ്‌ഫോം — ഉടൻ വരുന്നു, ഇൻ ശാ അല്ലാഹ്. സലഫുകളുടെ ധാരണയനുസരിച്ച് ഖുർആനിലും സുന്നത്തിലും അധിഷ്ഠിതമായ ക്രമീകരിച്ച കോഴ്സുകൾ ഇതിൽ ഉണ്ടാകും: ഗൈഡഡ് പഠന ട്രാക്കുകൾ, പരിശോധിച്ച പാഠങ്ങളും ഓഡിയോയും, അധ്യാപകരുടെ വ്യാഖ്യാനവും — എല്ലാം വിർദിന്റെ അതേ നിഷ്പക്ഷവും അഖീദാ-സുരക്ഷിതവുമായ സമീപനത്തിൽ.';
 
   @override
   String get almanhajOfflineNote =>
-      'വയര് ഡ് തന്നെ പൂർണമായും ഓഫ്ലൈന് ആയിരിക്കും, അക്കൌണ്ട് രഹിതമായിരിക്കും, ഒരിക്കലും സൈനിന്ഗ് ഇൻ ചെയ്യരുത്.';
+      'വിർദ് എപ്പോഴും ഓഫ്‌ലൈനും അക്കൗണ്ട് ഇല്ലാത്തതുമായി തുടരും — ഒരിക്കലും സൈൻ-ഇൻ വേണ്ട.';
 
   @override
-  String get almanhajSupportTitle => 'ഈ പദ്ധതിക്ക് പിന്തുണ നല് കുക';
+  String get almanhajSupportTitle => 'ഈ പദ്ധതിയെ പിന്തുണയ്ക്കുക';
 
   @override
   String get almanhajSupportBody =>
-      'വിർഡിന് അക്കൌണ്ടില്ല, പരസ്യങ്ങളില്ല, സെർവറുമില്ല  ഇത് സൌജന്യമായി തുടരുന്നു. ഇത് ഉപയോഗപ്രദമാണെങ്കിൽ, നിങ്ങൾക്ക് ഇവിടെ വികസനത്തെ പിന്തുണയ്ക്കാൻ കഴിയുംഃ';
+      'വിർദ്-ന് അക്കൗണ്ടോ പരസ്യങ്ങളോ സെർവറോ ഇല്ല — ഇത് സൗജന്യമായി തുടരും. ഉപകാരപ്പെട്ടെങ്കിൽ ഇവിടെ ഇതിന്റെ വികസനത്തെ പിന്തുണയ്ക്കാം:';
 
   @override
   String knowledgeBooksCount(Object count) {
@@ -768,16 +774,16 @@ class AppLocalizationsMl extends AppLocalizations {
   }
 
   @override
-  String get commonCopy => 'മനസ്സിലായി';
+  String get commonCopy => 'പകർത്തുക';
 
   @override
   String get commonShare => 'പങ്കുവെക്കുക';
 
   @override
-  String get commonClear => 'ശുദ്ധം';
+  String get commonClear => 'മായ്ക്കുക';
 
   @override
-  String get commonSurahWord => 'Surah';
+  String get commonSurahWord => 'സൂറത്ത്';
 
   @override
   String get sessionNothingToDo => 'ഇപ്പോൾ ഒന്നും ചെയ്യാനില്ല.';
@@ -787,62 +793,61 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get flowFirstWord =>
-      'ഓരോ വരിയുടെയും ആദ്യ വാക്ക് മാത്രം. ബാക്കി ഓർമിക്കുക.';
+      'ഇപ്പോൾ ഓരോ വരിയുടെയും ആദ്യ വാക്ക് മാത്രം — ബാക്കി ഓർമ്മയിൽ നിന്ന് ചൊല്ലുക.';
 
   @override
   String get flowFullyHidden =>
-      'പൂർണ്ണമായും മറഞ്ഞിരിക്കുന്നു. അത് ഓർമ്മയിൽ നിന്ന് തിരിച്ചുവിളിക്കുക.';
+      'പൂർണ്ണമായും മറച്ചത് — ഓർമ്മയിൽ നിന്ന് ചൊല്ലുക.';
 
   @override
   String get flowListenRepeatAudio =>
-      'കേൾക്കുക & ആവർത്തിക്കുക  വായന പ്ലേ ചെയ്യുക, അല്ലെങ്കിൽ സ്വയം വായന ചെയ്യുക, തയ്യാറാകുമ്പോൾ തുടരുക അമർത്തുക.';
+      'കേട്ട് ആവർത്തിക്കുക — പാരായണം പ്ലേ ചെയ്യുക, അല്ലെങ്കിൽ സ്വയം ചൊല്ലുക; തയ്യാറായാൽ «തുടരുക» അമർത്തുക.';
 
   @override
   String get flowListenRepeatText =>
-      'ശ്രവിക്കുക & ആവർത്തിക്കുക  വാചകം ഉറക്കെ വായിക്കുക, തുടർന്ന് തുടരുക.';
+      'കേട്ട് ആവർത്തിക്കുക — ഉറക്കെ വായിക്കുക, പിന്നെ തുടരുക.';
 
   @override
-  String get flowPlayRecitation => 'കളി വായിക്കുക';
+  String get flowPlayRecitation => 'പാരായണം പ്ലേ ചെയ്യുക';
 
   @override
-  String get flowTapAfterRepeat => 'ഓരോ ആവർത്തിക്കലിനും ശേഷം ടാപ്പുചെയ്യുക';
+  String get flowTapAfterRepeat => 'ഓരോ ആവർത്തനത്തിനു ശേഷവും അമർത്തുക';
 
   @override
   String get flowMeaning => 'അർത്ഥം';
 
   @override
   String get flowChainRecall =>
-      'ചങ്ങല തിരിച്ചുവിളിക്കുക  ഓരോ വരിയും തുറക്കാൻ ടാപ്പുചെയ്യുക, അടുത്ത വരിയുടെ ആരംഭം മുമ്പത്തെ വരിയുടെ അവസാനത്തിൽ നിന്ന് തിരിച്ചുവിളിക്കുക.';
+      'തുടർച്ചയായ ഓർമ്മ — ഓരോ വരിയും കാണാൻ അതിൽ അമർത്തുക; മുൻ വരിയുടെ അവസാനത്തിൽ നിന്ന് അടുത്തതിന്റെ തുടക്കം ഓർക്കുക.';
 
   @override
   String get flowSelfTest =>
-      'സ്വയം പരിശോധന  അത് പൂർണ്ണമായും മനഃപാഠമാക്കി വായിക്കുക, എന്നിട്ട് പരിശോധിക്കാൻ വെളിപ്പെടുത്തുക.';
+      'സ്വയം പരിശോധന — മുഴുവൻ ഓർമ്മയിൽ നിന്ന് ചൊല്ലുക, പിന്നെ ഒത്തുനോക്കാൻ കാണിക്കുക.';
 
   @override
-  String get flowReveal => 'വെളിപ്പെടുത്തൽ';
+  String get flowReveal => 'കാണിക്കുക';
 
   @override
-  String get flowNeedsWork => 'ജോലി വേണം';
+  String get flowNeedsWork => 'കൂടുതൽ പരിശീലനം';
 
   @override
   String get downloadsWebNote =>
-      'ഓഡിയോ  ഓഫ് ലൈൻ വായനയ്ക്കായി ആൻഡ്രോയിഡ് ആപ്ലിക്കേഷൻ ഇൻസ്റ്റാൾ ചെയ്യുക.';
+      'വെബ് ആപ്പ് ഓഡിയോ സ്ട്രീം ചെയ്യുന്നു — ഓഫ്‌ലൈൻ പാരായണത്തിന് ആൻഡ്രോയിഡ് ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക.';
 
   @override
   String get downloadsMyPlan => 'എന്റെ പ്ലാൻ';
 
   @override
-  String get downloadsFullQuran => 'ഖുര് ആന് മുഴുവന്';
+  String get downloadsFullQuran => 'മുഴുവൻ ഖുർആനും';
 
   @override
   String get downloadsWifiOnly => 'വൈഫൈ മാത്രം';
 
   @override
-  String get downloadsPaused => 'നിർത്തി';
+  String get downloadsPaused => 'നിർത്തിവെച്ചു';
 
   @override
-  String get downloadsFailed =>
-      'വീണ്ടും ശ്രമിക്കാന്  ടാപ്പ് ചെയ്യുക പരാജയപ്പെട്ടു';
+  String get downloadsFailed => 'പരാജയപ്പെട്ടു — വീണ്ടും ശ്രമിക്കാൻ അമർത്തുക';
 
   @override
   String get dataSourcesTitle => 'ഡാറ്റാ ഉറവിടങ്ങളും ലൈസൻസുകളും';
@@ -851,7 +856,7 @@ class AppLocalizationsMl extends AppLocalizations {
   String get logsTitle => 'രോഗനിർണയവും ലോഗുകളും';
 
   @override
-  String get logsCopied => 'പകർത്തിയ ലോഗ്സ്';
+  String get logsCopied => 'ലോഗുകൾ പകർത്തി';
 
   @override
   String get logsEmpty => 'ഇതുവരെ രേഖകളൊന്നും പിടിച്ചെടുത്തിട്ടില്ല.';
@@ -863,7 +868,7 @@ class AppLocalizationsMl extends AppLocalizations {
   String get planSelection => 'തിരഞ്ഞെടുപ്പ്';
 
   @override
-  String get planWholeQuran => 'ഖുര് ആന് മുഴുവന്';
+  String get planWholeQuran => 'മുഴുവൻ ഖുർആനും';
 
   @override
   String get planSpecificJuz => 'പ്രത്യേക ജുസ് (പാരാ)';
@@ -897,13 +902,13 @@ class AppLocalizationsMl extends AppLocalizations {
   }
 
   @override
-  String get commonStop => 'നിർത്തൂ';
+  String get commonStop => 'നിർത്തുക';
 
   @override
-  String get flowGotIt => 'എനിക്കറിയാം.';
+  String get flowGotIt => 'ഹൃദിസ്ഥമായി';
 
   @override
-  String get settingsResetSure => 'നിനക്ക് ഉറപ്പുണ്ടോ?';
+  String get settingsResetSure => 'ഉറപ്പാണോ?';
 
   @override
   String settingsResetBody(Object label) {
@@ -914,43 +919,42 @@ class AppLocalizationsMl extends AppLocalizations {
   String get settingsPlan => 'പദ്ധതി';
 
   @override
-  String get settingsNoQuranSelection =>
-      'നിങ്ങളുടെ നിലവിലെ പ്ലാനിൽ ഖുര് ആന് തിരഞ്ഞെടുക്കലില്ല.';
+  String get settingsNoQuranSelection => 'നിലവിലെ പദ്ധതിയിൽ ഖുർആൻ ഇല്ല.';
 
   @override
   String get settingsColour => 'നിറം';
 
   @override
-  String get settingsPrayerTimes => 'പ്രാർത്ഥന സമയം';
+  String get settingsPrayerTimes => 'നമസ്കാര സമയങ്ങൾ';
 
   @override
   String get settingsNotifications => 'അറിയിപ്പുകൾ';
 
   @override
   String get settingsWebNotifNote =>
-      'വെബ് ആപ്ലിക്കേഷന് തുറന്നിരിക്കാത്ത സമയത്ത് ഓർമ്മപ്പെടുത്തലുകൾ വിശ്വസനീയമായി പോസ്റ്റുചെയ്യാൻ കഴിയില്ല  ദൈനംദിന, അഡ്ഹക്കർ ഓർമ്മപ്പെടുത്തലുകൾക്കായി Android ആപ്ലിക്കേഷൻ ഇൻസ്റ്റാൾ ചെയ്യുക. ഡ്യുവൽ ടാബ് ഇപ്പോഴും ഏത് അഡ്ഹക്കർ കാലയളവാണ് ഇപ്പോൾ കാണിക്കുന്നത്.';
+      'വെബ് ആപ്പ് തുറന്നിരിക്കാത്തപ്പോൾ ഓർമ്മപ്പെടുത്തലുകൾ കൃത്യമായി നൽകാൻ കഴിയില്ല — ദൈനംദിന, അദ്കാർ ഓർമ്മപ്പെടുത്തലുകൾക്ക് ആൻഡ്രോയിഡ് ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക. ഇപ്പോൾ ഏത് അദ്കാർ സമയമാണെന്ന് ദുആ ടാബിൽ കാണാം.';
 
   @override
   String get settingsExportData => 'എന്റെ ഡാറ്റ എക്സ്പോർട്ട് ചെയ്യുക';
 
   @override
   String get settingsBackupsMonthly =>
-      'ഈ ഉപകരണത്തില് എല്ലാ മാസവും ഓട്ടോമാറ്റിക് ബാക്കപ്പുകള് നടത്തുന്നു.';
+      'ഈ ഉപകരണത്തിൽ എല്ലാ മാസവും ഓട്ടോമാറ്റിക് ബാക്കപ്പ് നടക്കും.';
 
   @override
-  String get settingsResetProgress => 'പുരോഗതി പുനഃസ്ഥാപിക്കുക';
+  String get settingsResetProgress => 'പുരോഗതി പുനഃസജ്ജമാക്കുക';
 
   @override
   String get settingsResetEverything => 'എല്ലാം റീസെറ്റ് ചെയ്യുക';
 
   @override
-  String get settingsAboutDataSources => 'വിവരങ്ങളും ഡാറ്റാ ഉറവിടങ്ങളും';
+  String get settingsAboutDataSources => 'ആമുഖവും ഡാറ്റാ ഉറവിടങ്ങളും';
 
   @override
   String get settingsPrayerMethodAuto => 'ഓട്ടോ (സ്ഥലത്തെ അടിസ്ഥാനമാക്കി)';
 
   @override
-  String get settingsPrayerMethodOnline => 'ഓൺലൈൻ (അൽ അധാൻ കലണ്ടർ)';
+  String get settingsPrayerMethodOnline => 'ഓൺലൈൻ (AlAdhan കലണ്ടർ)';
 
   @override
   String get settingsPrayerMethodOffline =>
@@ -963,35 +967,35 @@ class AppLocalizationsMl extends AppLocalizations {
   String get settingsReminderTime => 'ഓർമ്മപ്പെടുത്തൽ സമയം';
 
   @override
-  String get settingsMorningReminder => 'രാവിലെ അദ്ഖര് ഓർമ്മപ്പെടുത്തൽ';
+  String get settingsMorningReminder => 'രാവിലത്തെ ദിക്റുകളുടെ ഓർമ്മപ്പെടുത്തൽ';
 
   @override
   String get settingsMorningReminderDesc =>
-      'അത് തീരുന്നതുവരെ ഫജ്റിൽ നിന്ന് ഒരു നിശബ്ദ, തുടർച്ചയായ ഓർമ്മപ്പെടുത്തൽ';
+      'ഒരു നിശബ്ദ ഓർമ്മപ്പെടുത്തൽ, ഫജ്ർ മുതൽ പൂർത്തിയാകും വരെ';
 
   @override
-  String get settingsEveningReminder => 'സായാഹ്ന അധ്ഖര് ഓർമ്മപ്പെടുത്തൽ';
+  String get settingsEveningReminder =>
+      'വൈകുന്നേരത്തെ ദിക്റുകളുടെ ഓർമ്മപ്പെടുത്തൽ';
 
   @override
   String get settingsEveningReminderDesc =>
-      'അത് പൂർത്തിയാകുന്നതുവരെ അസ്രിന്റെ നിശബ്ദമായ ഓർമ്മപ്പെടുത്തൽ.';
+      'ഒരു നിശബ്ദ ഓർമ്മപ്പെടുത്തൽ, അസ്ർ മുതൽ പൂർത്തിയാകും വരെ';
 
   @override
-  String get settingsStreakReminder =>
-      'അപകടസാധ്യതയുള്ള സ്ട്രീക്ക് ഓർമ്മപ്പെടുത്തൽ';
+  String get settingsStreakReminder => 'തുടർച്ച മുറിയാനുള്ള ഓർമ്മപ്പെടുത്തൽ';
 
   @override
-  String get settingsAdhanTone => 'അദാൻ ടോൺ';
+  String get settingsAdhanTone => 'ബാങ്കിന്റെ ശബ്ദം';
 
   @override
-  String get settingsChooseAdhanTone => 'അധാൻ ടോൺ തിരഞ്ഞെടുക്കുക';
+  String get settingsChooseAdhanTone => 'ബാങ്കിന്റെ ശബ്ദം തിരഞ്ഞെടുക്കുക';
 
   @override
-  String get settingsPreviewAdhan => 'പ്രിവ്യൂ അധാൻ';
+  String get settingsPreviewAdhan => 'ബാങ്ക് കേൾക്കുക';
 
   @override
   String get settingsRemindAdhanFor =>
-      'അദാനിനായി എന്നെ ഓർമ്മിപ്പിക്കുക (മുകളിൽ ഒരു സ്ഥാനം സജ്ജമാക്കേണ്ടതുണ്ട്):';
+      'ഈ നമസ്കാരങ്ങൾക്ക് ബാങ്കിലൂടെ ഓർമ്മിപ്പിക്കുക (മുകളിൽ സ്ഥലം സജ്ജമാക്കണം):';
 
   @override
   String settingsResetTitle(Object label) {
@@ -1018,34 +1022,33 @@ class AppLocalizationsMl extends AppLocalizations {
       'ഇന്നത്തെ ഭാഗം തീരാത്ത പക്ഷം 2 മണിക്കൂർ മുൻപേ മുന്നറിയിപ്പ്.';
 
   @override
-  String get obDisclaimerTitle => 'സ്വാഗതം  ഒരു ചെറിയ കുറിപ്പ്';
+  String get obDisclaimerTitle => 'സ്വാഗതം — ഒരു ചെറിയ കുറിപ്പ്';
 
   @override
   String get obDisclaimerBody =>
-      'വയർഡ് പൂർണ്ണമായും ഓഫ്ലൈനിലാണ്. നിങ്ങളുടെ പുരോഗതി ഈ ഉപകരണത്തിൽ ജീവിക്കുന്നു  ആപ്ലിക്കേഷന്റെ ഏതെങ്കിലും ഭാഗം ഉപയോഗിക്കാൻ നിങ്ങൾക്ക് ഒരിക്കലും ഒരു അക്കൌണ്ട് ആവശ്യമില്ല.';
+      'വിർദ് പൂർണ്ണമായും ഓഫ്‌ലൈനാണ്. നിങ്ങളുടെ പുരോഗതി ഈ ഉപകരണത്തിൽ തന്നെ — ആപ്പിന്റെ ഒരു ഭാഗത്തിനും അക്കൗണ്ട് വേണ്ട.';
 
   @override
   String get commonGotIt => 'മനസ്സിലായി.';
 
   @override
-  String get commonFinish => 'തീർക്കൂ';
+  String get commonFinish => 'പൂർത്തിയാക്കുക';
 
   @override
   String get obLanguageTitle => 'ഭാഷ തിരഞ്ഞെടുക്കുക';
 
   @override
-  String get obLanguageSubtitle =>
-      'വയർഡിനായി നിങ്ങളുടെ ഇഷ്ടപ്പെട്ട പ്രദർശന ഭാഷ തിരഞ്ഞെടുക്കുക.';
+  String get obLanguageSubtitle => 'വിർദ്-നുള്ള നിങ്ങളുടെ ഭാഷ തിരഞ്ഞെടുക്കുക.';
 
   @override
-  String get obWelcomeTitle => 'വയര് ഡില് സ്വാഗതം';
+  String get obWelcomeTitle => 'വിർദിലേക്ക് സ്വാഗതം';
 
   @override
   String get obWelcomeBody =>
-      'ഖുറാൻ, നവവിയുടെ 40 ഹദീസുകൾ, ദിനചര്യകൾ എന്നിവ നിങ്ങളുടെ സ്വന്തം വേഗതയിൽ ഓഫ് ലൈനിൽ പഠിക്കുക.';
+      'ഖുർആൻ, ഇമാം നവവിയുടെ 40 ഹദീസുകൾ, ദിവസേനയുള്ള ദുആകൾ എന്നിവ സ്വന്തം വേഗതയിൽ മനഃപാഠമാക്കുക — പൂർണ്ണമായും ഓഫ്‌ലൈനിൽ.';
 
   @override
-  String get obNameTitle => 'എന്താ നിങ്ങളുടെ പേര്?';
+  String get obNameTitle => 'നിങ്ങളുടെ പേര് എന്താണ്?';
 
   @override
   String get obName => 'പേര്';
@@ -1067,34 +1070,35 @@ class AppLocalizationsMl extends AppLocalizations {
   }
 
   @override
-  String get obScopeTitle => 'നിനക്ക് എന്തൊക്കെ മനസ്സില് സൂക്ഷിക്കണം?';
+  String get obScopeTitle => 'നിങ്ങൾ എന്താണ് മനഃപാഠമാക്കാൻ ആഗ്രഹിക്കുന്നത്?';
 
   @override
-  String get obScopeHadith => '40 അൻ-നവവി ഹദീസ്';
+  String get obScopeHadith => 'ഇമാം നവവിയുടെ 40 ഹദീസുകൾ';
 
   @override
-  String get obScopeAlsoDuas => 'രാവിലെ/രാത്രി രണ്ട് തവണയും തുടങ്ങുക';
+  String get obScopeAlsoDuas =>
+      'രാവിലെയും വൈകുന്നേരവുമുള്ള ദിക്റുകളും ചേർക്കുക';
 
   @override
   String get obScopeAlsoDuasDesc =>
-      'നിങ്ങളുടെ മെമ്മറി ക്യൂവിൽ അഡ്കാർ സെറ്റ് ചേർക്കുന്നു  നിങ്ങൾക്ക് ഡ്യൂസ് ടാബിൽ നിന്ന് എപ്പോൾ വേണമെങ്കിലും വ്യക്തിഗത ഡ്യൂസ് ചേർക്കാനോ നീക്കംചെയ്യാനോ കഴിയും.';
+      'ദിക്റുകൾ നിങ്ങളുടെ മനഃപാഠ പട്ടികയിൽ ചേരും — ദുആകൾ വിഭാഗത്തിൽ നിന്ന് ഏത് സമയത്തും ഏത് ദുആയും ചേർക്കാനോ ഒഴിവാക്കാനോ കഴിയും.';
 
   @override
-  String get obScopeChooseOne => 'കുറഞ്ഞത് ഒരു ഖുര് ആനോ ഹദീസോ തെരഞ്ഞെടുക്കുക.';
+  String get obScopeChooseOne =>
+      'ഖുർആനോ ഹദീസോ ഏതെങ്കിലും ഒന്നെങ്കിലും തിരഞ്ഞെടുക്കുക.';
 
   @override
   String get obQuranSelTitle => 'ഖുർആൻ തിരഞ്ഞെടുപ്പ്';
 
   @override
-  String get obQuranSkip =>
-      'ഖുര് ആന് മനഃപാഠമാക്കുന്നത് ഒഴിവാക്കാനാണ് നീ തീരുമാനിച്ചത്.';
+  String get obQuranSkip => 'ഖുർആൻ മനഃപാഠമാക്കേണ്ടെന്ന് നിങ്ങൾ തിരഞ്ഞെടുത്തു.';
 
   @override
-  String get obQuranHowMuch => 'ഖുര് ആനില് എത്ര ഭാഗം?';
+  String get obQuranHowMuch => 'ഖുർആനിന്റെ എത്ര ഭാഗം?';
 
   @override
   String get obReversedNote =>
-      'വിപരീത ക്രമത്തിൽ പരമ്പരാഗത \"പിറകിൽ നിന്ന്\" രീതി പിന്തുടരുന്നുഃ ജൂസ് 30 ആദ്യം, ഏറ്റവും ചെറിയ സുറകൾ ആദ്യം  തുടക്കത്തിൽ തന്നെ ആക്കം കൂട്ടാൻ മികച്ചത്.';
+      'വിപരീത ക്രമം പരമ്പരാഗതമായ \"പിന്നിൽ നിന്ന്\" രീതിയാണ്: ആദ്യം മുപ്പതാം ജുസ്‌അ്, ആദ്യം ചെറിയ സൂറത്തുകൾ — തുടക്കത്തിൽ വേഗത നേടാൻ നല്ലത്.';
 
   @override
   String get obTimeTitle => 'ഒരു ദിവസം എത്ര സമയം?';
@@ -1109,40 +1113,40 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get obNotifWeb =>
-      'വെബ് ആപ്ലിക്കേഷനിൽ അറിയിപ്പുകൾ ലഭ്യമല്ല  ഓർമ്മപ്പെടുത്തലുകൾക്കായി ആൻഡ്രോയിഡ് ആപ്ലിക്കേഷൻ ഇൻസ്റ്റാൾ ചെയ്യുക.';
+      'വെബ് ആപ്പിൽ അറിയിപ്പുകൾ ലഭ്യമല്ല — ഓർമ്മപ്പെടുത്തലുകൾക്ക് ആൻഡ്രോയിഡ് ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക.';
 
   @override
-  String get obMorningReminderDesc => 'പ്രഭാതത്തിനു ശേഷം 30 മിനിറ്റ്';
+  String get obMorningReminderDesc => 'ഫജ്റിന് 30 മിനിറ്റ് ശേഷം';
 
   @override
-  String get obEveningReminderDesc => '30 മിനിറ്റ് കഴിഞ്ഞ്';
+  String get obEveningReminderDesc => 'അസ്റിന് 30 മിനിറ്റ് ശേഷം';
 
   @override
-  String get obPrayerAdhan => 'പ്രാര് ത്ഥന സമയത്തെ അധാന്';
+  String get obPrayerAdhan => 'നമസ്കാര സമയത്തെ ബാങ്ക്';
 
   @override
   String get obPrayerAdhanDesc =>
-      'അഞ്ച് പ്രാർത്ഥന സമയങ്ങളിൽ ഓരോ സമയത്തും പ്രാർത്ഥനയ്ക്കുള്ള ആഹ്വാനം പ്ലേ ചെയ്യുക (നിങ്ങളുടെ സ്ഥാനം ആവശ്യമാണ്; ക്രമീകരണങ്ങളിൽ ഓരോ പ്രാർത്ഥനയും മികച്ച രീതിയിൽ ട്യൂൺ ചെയ്യുക)';
+      'അഞ്ച് നമസ്കാര സമയങ്ങളിലും ബാങ്ക് പ്ലേ ചെയ്യുക (സ്ഥലം വേണം; ഓരോ നമസ്കാരവും ക്രമീകരണങ്ങളിൽ മാറ്റാം).';
 
   @override
-  String get obAllSet => 'എല്ലാം സജ്ജമായിരിക്കുന്നു.';
+  String get obAllSet => 'എല്ലാം തയ്യാർ';
 
   @override
   String get obWebAudioNote =>
-      'വെബ് ആപ്ലിക്കേഷൻ ഓഡിയോ സ്ട്രീം ചെയ്യുന്നു, അതിനാൽ ഇവിടെ ഡൌൺലോഡ് ചെയ്യേണ്ട ഒന്നുമില്ല  നിങ്ങൾക്ക് പൂർണ്ണമായും ഓഫ്ലൈൻ വേണമെങ്കിൽ ആൻഡ്രോയിഡ് ആപ്ലിക്കേഷൻ ഇൻസ്റ്റാൾ ചെയ്യുക.';
+      'വെബ് ആപ്പ് പാരായണ ഓഡിയോ സ്ട്രീം ചെയ്യുന്നു, അതിനാൽ ഇവിടെ ഒന്നും ഡൗൺലോഡ് ചെയ്യാനില്ല — പൂർണ്ണ ഓഫ്‌ലൈനിനായി ആൻഡ്രോയിഡ് ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക.';
 
   @override
   String get obDownloadTitle => 'ഓഫ്ലൈൻ ഉപയോഗത്തിനായി ഡൌൺലോഡ് ചെയ്യുക';
 
   @override
   String get obDownloadDesc =>
-      'നിങ്ങളുടെ പ്ലാനിനുള്ള ഓഡിയോ ഇപ്പോൾ ഡൌൺലോഡ് ചെയ്യുക, അങ്ങനെ എല്ലാം ഇന്റർനെറ്റ് കണക്ഷൻ ഇല്ലാതെ പ്രവർത്തിക്കും. നിങ്ങൾക്ക് ഇത് പിന്നീട് സജ്ജീകരണങ്ങൾ → ഡൌൺലോഡുകൾ എന്നതിൽ നിന്ന് ചെയ്യാൻ കഴിയും.';
+      'നിങ്ങളുടെ പ്ലാനിനുള്ള പാരായണ ഓഡിയോ ഇപ്പോൾ ഡൗൺലോഡ് ചെയ്യുക, അങ്ങനെ ഇന്റർനെറ്റ് ഇല്ലാതെയും എല്ലാം പ്രവർത്തിക്കും. ക്രമീകരണങ്ങൾ → ഡൗൺലോഡുകൾ വഴി പിന്നീടും ചെയ്യാം.';
 
   @override
   String get obDownloadNow => 'ഇപ്പോൾ ഡൌൺലോഡ് ചെയ്യുക';
 
   @override
-  String get obSkipForNow => 'ഇപ്പൊ ഒഴിവാക്കുക';
+  String get obSkipForNow => 'ഇപ്പോൾ വേണ്ട';
 
   @override
   String get obAddlTranslation => 'അധിക പരിഭാഷ (ഓപ്ഷണൽ)';
@@ -1153,28 +1157,28 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String obSelectTranslation(Object label) {
-    return 'വിവർത്തനം തിരഞ്ഞെടുക്കുക… ($label)';
+    return 'പരിഭാഷ തിരഞ്ഞെടുക്കുക… ($label)';
   }
 
   @override
-  String get commonBack => 'തിരിച്ചു പോ';
+  String get commonBack => 'പിന്നിലേക്ക്';
 
   @override
   String get commonNext => 'അടുത്തത്';
 
   @override
-  String get commonNone => 'ഒന്നും ഇല്ല.';
+  String get commonNone => 'ഒന്നുമില്ല';
 
   @override
-  String get obSelectJuz => 'ജുസ് (പാരാ) തിരഞ്ഞെടുക്കുക . . .';
+  String get obSelectJuz => 'ജുസ്‌ഉകൾ തിരഞ്ഞെടുക്കുക…';
 
   @override
   String obSelectedJuz(Object count) {
-    return 'തിരഞ്ഞെടുത്ത ജുസ്അ് ($count/30) — എഡിറ്റ് ചെയ്യാൻ ടാപ്പ് ചെയ്യുക';
+    return 'തിരഞ്ഞെടുത്ത ജുസ്‌ഉകൾ ($count/30) — മാറ്റാൻ അമർത്തുക';
   }
 
   @override
-  String get obSelectJuzTitle => 'ജുസ് (പാരാ) തിരഞ്ഞെടുക്കുക';
+  String get obSelectJuzTitle => 'ജുസ്‌ഉകൾ തിരഞ്ഞെടുക്കുക';
 
   @override
   String commonJuzN(Object n) {
@@ -1190,7 +1194,7 @@ class AppLocalizationsMl extends AppLocalizations {
   String get commonSelectAll => 'എല്ലാം തിരഞ്ഞെടുക്കുക';
 
   @override
-  String get commonClearAll => 'എല്ലാം മായ്ക്കുക.';
+  String get commonClearAll => 'എല്ലാം മായ്ക്കുക';
 
   @override
   String obDoneCount(Object count) {
@@ -1198,18 +1202,18 @@ class AppLocalizationsMl extends AppLocalizations {
   }
 
   @override
-  String get obSelectSurahs => 'സുറാ തെരഞ്ഞെടുക്കുക...';
+  String get obSelectSurahs => 'സൂറത്തുകൾ തിരഞ്ഞെടുക്കുക…';
 
   @override
   String obSelectedSurahs(Object count) {
-    return 'തിരഞ്ഞെടുത്ത സൂറത്തുകൾ ($count/114) — എഡിറ്റ് ചെയ്യാൻ ടാപ്പ് ചെയ്യുക';
+    return 'തിരഞ്ഞെടുത്ത സൂറത്തുകൾ ($count/114) — മാറ്റാൻ അമർത്തുക';
   }
 
   @override
-  String get obSelectSurahsTitle => 'സൂറാ തെരഞ്ഞെടുക്കുക';
+  String get obSelectSurahsTitle => 'സൂറത്തുകൾ തിരഞ്ഞെടുക്കുക';
 
   @override
-  String get obSearchSurah => 'സൂറയുടെ പേരോ നമ്പറോ തിരയുക...';
+  String get obSearchSurah => 'സൂറത്തിന്റെ പേരോ നമ്പറോ തിരയുക…';
 
   @override
   String obErrorSurahs(Object error) {
@@ -1224,7 +1228,7 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get obHadithCollectionsDesc =>
-      'അൻ-നവവിയുടെ 40 ഹദീസുകൾ എല്ലായ്പ്പോഴും ഉൾപ്പെടുത്തിയിട്ടുണ്ട്. ഈ വലിയ ശേഖരങ്ങളിൽ ഏതെങ്കിലും ഇപ്പോൾ ഡൌൺലോഡ് ചെയ്യുക, അല്ലെങ്കിൽ പിന്നീട് ഹദീസ് ടാബിൽ നിന്ന്.';
+      'ഇമാം നവവിയുടെ 40 ഹദീസുകൾ എപ്പോഴും ഉൾപ്പെടും. ഈ വലിയ ശേഖരങ്ങളിൽ ഏതും ഇപ്പോൾ ഡൗൺലോഡ് ചെയ്യാം, അല്ലെങ്കിൽ പിന്നീട് ഹദീസ് വിഭാഗത്തിൽ നിന്ന്.';
 
   @override
   String obSelectHadith(Object count) {
@@ -1250,21 +1254,21 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get aboutIntro =>
-      'ഖുർആൻ, നവവിന്റെ 40 ഹദീസുകൾ, ദൈനംദിന ദൌസ്  എന്നിവ നിങ്ങളുടെ സ്വന്തം വേഗതയിൽ, അക്കൌണ്ട് ആവശ്യമില്ലാതെ മനഃപാഠമാക്കുന്നതിനുള്ള ഒരു ഓഫ്ലൈൻ-ആദ്യ, പരസ്യരഹിത കൂട്ടാളിയാണ് വിർഡ്.';
+      'വിർദ് ഖുർആൻ, ഇമാം നവവിയുടെ 40 ഹദീസുകൾ, ദിവസേനയുള്ള ദുആകൾ എന്നിവ സ്വന്തം വേഗതയിൽ മനഃപാഠമാക്കാനുള്ള ഓഫ്‌ലൈൻ, പരസ്യരഹിത കൂട്ടാളിയാണ് — അക്കൗണ്ട് വേണ്ട.';
 
   @override
-  String get aboutFoundation => 'നമ്മുടെ ഫൌണ്ടേഷൻ';
+  String get aboutFoundation => 'നമ്മുടെ അടിസ്ഥാനം';
 
   @override
   String get aboutFoundationBody =>
-      'സലഫുകളുടെ മനഹജ് (മാതൃക)   യിൽ നിന്ന് മതപരമായ പക്ഷപാതമില്ലാതെ, ആധികാരികവും ആട്രിബ്യൂട്ട് ചെയ്തതുമായ ഉറവിടങ്ങളിൽ നിന്ന് മാത്രം വരച്ചുകൊണ്ട് അഹ് ലുസ് സുൻന വാൽ ജമാഅത്തിന്റെ ധാരണയ്ക്ക് അനുസൃതമായി വിർദ് ഉള്ളടക്കം അവതരിപ്പിക്കുന്നു.';
+      'വിർദ് അഹ്‌ലുസ്സുന്നത്തി വൽ ജമാഅത്തിന്റെ ധാരണയും സലഫിന്റെ മൻഹജും അനുസരിച്ച് ഉള്ളടക്കം നൽകുന്നു — വിഭാഗീയ പക്ഷപാതമില്ലാതെ, ആധികാരികവും സ്രോതസ്സ് ഉള്ളതുമായ ഉറവിടങ്ങളിൽ നിന്ന് മാത്രം.';
 
   @override
   String get aboutLicense => 'ലൈസൻസ്';
 
   @override
   String get aboutLicenseBody =>
-      'വിർഡ് എന്നത് സ്വതന്ത്രവും ഓപ്പൺ സോഴ്സും ആയ സോഫ്റ്റ്വെയറാണ്.';
+      'വിർദ് സൗജന്യവും ഓപ്പൺ സോഴ്സുമായ സോഫ്റ്റ്‌വെയറാണ്, GNU ജനറൽ പബ്ലിക് ലൈസൻസ് v3 (GPL-3.0) പ്രകാരം.';
 
   @override
   String get aboutDataSourcesLink => 'ഡാറ്റാ ഉറവിടങ്ങളും പൂർണ്ണ ലൈസൻസുകളും';
@@ -1273,13 +1277,14 @@ class AppLocalizationsMl extends AppLocalizations {
   String get aboutCredits => 'ക്രെഡിറ്റുകളും നന്ദിപറയലും';
 
   @override
-  String get searchHint => 'സൂറാ ഹുദീസുകൾ തിരയുക';
+  String get searchHint => 'സൂറത്തുകളും ദുആകളും തിരയുക';
 
   @override
-  String get searchTypePrompt => 'സൂറാ, ദൌസ് എന്നിവ തിരയാൻ ടൈപ്പ് ചെയ്യുക';
+  String get searchTypePrompt =>
+      'ആയത്തുകളും ഹദീസുകളും ദുആകളും തിരയാൻ ടൈപ്പ് ചെയ്യുക';
 
   @override
-  String get searchSurahs => 'സൂറാ';
+  String get searchSurahs => 'സൂറത്തുകൾ';
 
   @override
   String get citySearchHint => 'ഒരു നഗരം തിരയുക';
@@ -1311,7 +1316,7 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get locationNoCity =>
-      'നിശ്ചിത 06:00/17:00 ഓർമ്മപ്പെടുത്തൽ സമയം ഉപയോഗിച്ച്  തിരഞ്ഞെടുത്ത നഗരമില്ല.';
+      'നഗരം തിരഞ്ഞെടുത്തിട്ടില്ല — 06:00/17:00 എന്ന നിശ്ചിത ഓർമ്മപ്പെടുത്തൽ സമയം ഉപയോഗിക്കുന്നു.';
 
   @override
   String celebrationStreak(Object count) {
@@ -1348,14 +1353,15 @@ class AppLocalizationsMl extends AppLocalizations {
   String get zakahCatAgriculture => 'കൃഷി';
 
   @override
-  String get zakahCatAgricultureBlurb => 'വിളകളും പഴങ്ങളും (ഉഷ്റ, പ്രകൃതിയിൽ)';
+  String get zakahCatAgricultureBlurb =>
+      'വിളകളും പഴങ്ങളും (ഉഷ്ർ, ഉൽപ്പന്നമായി)';
 
   @override
   String get zakahCatLivestock => 'കന്നുകാലികൾ';
 
   @override
   String get zakahCatLivestockBlurb =>
-      'സ്വതന്ത്രമായി മേയിക്കുന്ന ഒട്ടകങ്ങൾ, കന്നുകാലികൾ, ആടുകൾ/ആടുകൾ';
+      'മേച്ചിൽപ്പുറത്തുള്ള ഒട്ടകം, കന്നുകാലി, ആട്';
 
   @override
   String get zakahCatRikaz => 'റികാസ്';
@@ -1386,13 +1392,13 @@ class AppLocalizationsMl extends AppLocalizations {
   String get zakahSilverPrice => 'വെള്ളി വില / ഗ്രാം';
 
   @override
-  String get zakahWhichApply => 'അവയില് ഏതാണ് നിങ്ങള് ക്ക് ബാധകമാകുന്നത്?';
+  String get zakahWhichApply => 'ഏതാണ് നിങ്ങൾക്ക് ബാധകം?';
 
   @override
   String get zakahReceivables => 'നിങ്ങളുടെ കൈവശം വരുന്ന പണം';
 
   @override
-  String get zakahDebtsDue => 'ഇപ്പോൾ തീരുന്ന കടം (കുറച്ചുകിട്ടി)';
+  String get zakahDebtsDue => 'ഇപ്പോൾ നൽകേണ്ട കടം (കുറയ്ക്കുന്നത്)';
 
   @override
   String get zakahGoldGrams => 'സ്വർണത്തിന്റെ ഉടമസ്ഥാവകാശം (ഗ്രാം)';
@@ -1404,10 +1410,10 @@ class AppLocalizationsMl extends AppLocalizations {
   String get zakahTradeGoods => 'വ്യാപാര സാധനങ്ങളുടെ മൂല്യം';
 
   @override
-  String get zakahInvestmentValue => 'നികുതി അടയ്ക്കേണ്ട നിക്ഷേപ മൂല്യം';
+  String get zakahInvestmentValue => 'സകാത്ത് ബാധകമായ നിക്ഷേപ മൂല്യം';
 
   @override
-  String get zakahRainFed => 'മഴയാൽ ആഹാരം ലഭിക്കുന്ന (10%)';
+  String get zakahRainFed => 'മഴയെ ആശ്രയിച്ചുള്ള കൃഷി (10%)';
 
   @override
   String get zakahIrrigated => 'ജലസേചനം (5%)';
@@ -1431,7 +1437,7 @@ class AppLocalizationsMl extends AppLocalizations {
   String get zakahSheepGoats => 'ആടുകളും കോലാടുകളും';
 
   @override
-  String get zakahZakatableWealth => 'സകാത്ത് നല് കാവുന്ന സമ്പത്ത്';
+  String get zakahZakatableWealth => 'സകാത്ത് ബാധകമായ സമ്പത്ത്';
 
   @override
   String get zakahNisabThreshold => 'നിസാബ് പരിധി';
@@ -1440,10 +1446,10 @@ class AppLocalizationsMl extends AppLocalizations {
   String get zakahMonetaryDue => 'ധനപരമായ സകാത്ത് (2.5%)';
 
   @override
-  String get zakahBelowNisabNothing => 'നിസാബിനു താഴെയായി  ഒന്നും നൽകേണ്ടതില്ല';
+  String get zakahBelowNisabNothing => 'നിസാബിന് താഴെ — ഒന്നും നൽകേണ്ടതില്ല';
 
   @override
-  String get zakahAgricultureBelowNisab => 'കൃഷി  നിസാബിനു താഴെയുള്ള';
+  String get zakahAgricultureBelowNisab => 'കൃഷി — നിസാബിന് താഴെ';
 
   @override
   String get zakahLivestock => 'കന്നുകാലികൾ';
@@ -1452,7 +1458,7 @@ class AppLocalizationsMl extends AppLocalizations {
   String get zakahBelowNisab => 'നിസാബിനു താഴെ';
 
   @override
-  String get zakahLivestockDue => 'കന്നുകാലി';
+  String get zakahLivestockDue => 'കന്നുകാലികളുടെ സകാത്ത്';
 
   @override
   String get zakahRikazDue => 'റികാസ് (20%)';
@@ -1465,19 +1471,19 @@ class AppLocalizationsMl extends AppLocalizations {
       'മുകളിലുള്ള വിഭാഗങ്ങൾ തെരഞ്ഞെടുത്ത് നിങ്ങളുടെ മൂല്യങ്ങൾ നൽകുക.';
 
   @override
-  String get prayerFajr => 'Fajr';
+  String get prayerFajr => 'ഫജ്ർ';
 
   @override
-  String get prayerDhuhr => 'Dhuhr';
+  String get prayerDhuhr => 'ളുഹ്ർ';
 
   @override
-  String get prayerAsr => 'Asr';
+  String get prayerAsr => 'അസ്ർ';
 
   @override
-  String get prayerMaghrib => 'Maghrib';
+  String get prayerMaghrib => 'മഗ്‌രിബ്';
 
   @override
-  String get prayerIsha => 'Isha';
+  String get prayerIsha => 'ഇശാ';
 
   @override
   String settingsPreviewError(Object error) {
@@ -1503,16 +1509,16 @@ class AppLocalizationsMl extends AppLocalizations {
   String get themeSystem => 'സിസ്റ്റം';
 
   @override
-  String get themeLight => 'വെളിച്ചം';
+  String get themeLight => 'ലൈറ്റ്';
 
   @override
-  String get themeDark => 'ഇരുണ്ട നിറം';
+  String get themeDark => 'ഡാർക്ക്';
 
   @override
   String get themeAmoled => 'അമോലെഡ്';
 
   @override
-  String get obPreparingPlan => 'നിങ്ങളുടെ പ്ലാൻ തയ്യാറാക്കുന്നു...';
+  String get obPreparingPlan => 'നിങ്ങളുടെ പദ്ധതി തയ്യാറാക്കുന്നു…';
 
   @override
   String get duaGroupDailyRoutine => 'ദൈനംദിന ജീവിതരീതി';
@@ -1561,7 +1567,7 @@ class AppLocalizationsMl extends AppLocalizations {
   }
 
   @override
-  String get hadithCollectionNawawi => 'Nawawi';
+  String get hadithCollectionNawawi => 'നവവി';
 
   @override
   String hadithNumbered(int number) {
@@ -1570,19 +1576,19 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get hadithNoteSahihayn =>
-      'ഖുർആന് ശേഷം ഏറ്റവും ആധികാരികമായ രണ്ട് പുസ്തകങ്ങളിലൊന്നാണ് ഇത്. ഇതിന്റെ ഹദീസുകൾ ആധികാരികമായി അംഗീകരിക്കപ്പെടുന്നു (ṣaḥīḥ).';
+      'ഖുർആന് ശേഷം ഏറ്റവും ആധികാരികമായ രണ്ട് ഗ്രന്ഥങ്ങളിലൊന്നാണിത്. ഇതിലെ ഹദീസുകൾ ആധികാരികമായി (സ്വഹീഹ്) അംഗീകരിക്കപ്പെടുന്നു.';
 
   @override
   String get hadithNoteMuwatta =>
-      'ഇമാം മാലിക്  ന്റെ മുവാത്ത  ആദ്യകാല ശേഖരങ്ങളിലൊന്നാണ്. കാണിച്ചിരിക്കുന്ന ഗ്രേഡുകൾ ശ്രദ്ധേയമായ പരിശോധകനിൽ നിന്നാണ്.';
+      'ഇമാം മാലികിന്റെ മുവത്വ — ആദ്യകാല ശേഖരങ്ങളിലൊന്ന്. കാണിച്ചിരിക്കുന്ന ഗ്രേഡുകൾ രേഖപ്പെടുത്തിയ പരിശോധകന്റേതാണ്.';
 
   @override
   String get hadithNoteSunan =>
-      'വ്യത്യസ്ത ആധികാരികതയുള്ള ഹദീസുകൾ അടങ്ങിയ ഒരു സുനാൻ ശേഖരം. ഓരോ ഹദീസും അതിന്റെ ഗ്രേഡ് കാണിക്കുന്നു  അവയെ ആശ്രയിക്കുന്നതിന് മുമ്പ് ദുർബലമായ (ḍaʿīf) വിവരണങ്ങൾ പരിശോധിക്കുക.';
+      'വിവിധ നിലവാരത്തിലുള്ള ഹദീസുകൾ ഉൾക്കൊള്ളുന്ന സുനൻ ശേഖരം. ഓരോ ഹദീസിന്റെയും ഗ്രേഡ് കാണിച്ചിട്ടുണ്ട് — ആശ്രയിക്കുന്നതിന് മുമ്പ് ദുർബലമായ (ദഈഫ്) നിവേദനങ്ങൾ പരിശോധിക്കുക.';
 
   @override
   String get hadithNoteGeneric =>
-      'ഓരോ ഹദീസും അതിന്റെ ആധികാരികതയുടെ നിലവാരം സൂചിപ്പിക്കുന്നു.';
+      'ഉറവിടത്തിൽ ഗ്രേഡ് നൽകിയിട്ടുള്ളിടത്ത് ഓരോ ഹദീസിനൊപ്പവും അത് കാണിക്കുന്നു.';
 
   @override
   String durationMin(int count) {
@@ -1684,21 +1690,21 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get tourStep1Body =>
-      'ഹോം, ഖുറാൻ, എക്സ്പ്ലോറർ, ഡ്യൂസ്, മൊര് എന്നിവ താഴെ ബാറിൽ ഇരിക്കട്ടെ. അൽ-മൻഹാജ് അരികിന് അപ്പുറം വെളിപ്പെടുത്തുന്നതിന് ബാർ അമർത്തി വയ്ക്കുക.';
+      'ഹോം, ഖുർആൻ, പര്യവേക്ഷണം, ദുആകൾ, കൂടുതൽ എന്നിവ താഴത്തെ ബാറിലുണ്ട്. അരികിന് തൊട്ടുപിന്നിലുള്ള അൽ-മൻഹജ് കാണാൻ ബാർ അമർത്തി വശത്തേക്ക് സ്വൈപ്പ് ചെയ്യുക.';
 
   @override
-  String get tourStep2Title => 'എവിടെയും കേള് ക്കാന് നോക്ക്.';
+  String get tourStep2Title => 'എവിടെയും കേട്ടുകൊണ്ടിരിക്കുക';
 
   @override
   String get tourStep2Body =>
-      'ഖുര് ആന് ഓഡിയോ പ്ലേ ചെയ്യുമ്പോള് ഒരു മിനി പ്ലേയര് ടാബുകള് ക്ക് മുകളില് ഡോക്ക് ചെയ്യും. അങ്ങനെ നിങ്ങള് ക്ക് ഡ്യുസ്, എക്സ്പ്ലോര് , അല്ലെങ്കിൽ മറ്റെവിടെയെങ്കിലും ബ്രൌസുചെയ്യുമ്പോള് അത് കേൾക്കാന് കഴിയും.';
+      'ഖുർആൻ ഓഡിയോ പ്ലേ ചെയ്യുമ്പോൾ ടാബുകൾക്ക് മുകളിൽ ഒരു മിനി പ്ലെയർ വരും; ദുആകളോ പര്യവേക്ഷണമോ മറ്റെന്തെങ്കിലുമോ നോക്കുമ്പോഴും നിങ്ങൾക്ക് കേൾക്കാം.';
 
   @override
-  String get tourStep3Title => 'പര്യവേക്ഷണം നിങ്ങളുടെ ഉപകരണബോക്സാണ്';
+  String get tourStep3Title => 'ഓരോന്നും എവിടെ';
 
   @override
   String get tourStep3Body =>
-      'ഹദീസ് ശേഖരങ്ങൾ, ഖിബ്ലാ കോമ്പസ്, സകാത്ത് കാൽക്കുലേറ്റർ, തസ്ബിഹ് കൌണ്ടർ എല്ലാം പര്യവേക്ഷണം ടാബിൽ ലഭ്യമാണ്.';
+      'ഖുർആൻ, ഹദീസ്, ദുആകൾ എന്നിവ «വായിക്കുക» ടാബിലുണ്ട്. ഖിബ്‌ല, സകാത്ത്, തസ്ബീഹ്, വിജ്ഞാന ഗ്രന്ഥശാല എന്നിവ «പര്യവേക്ഷണം» ടാബിലുണ്ട്.';
 
   @override
   String get referenceLabel => 'റഫറൻസ്:';
@@ -1710,28 +1716,29 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get zakahGeneralNote =>
-      'നിസാബ് പരിധി വരെ എത്തുന്ന ഒരു ചാന്ദ്രവർഷം (ഹൌൽ) കൈവശമുള്ള സമ്പത്തിൽ സകാത്ത് നൽകണം. നിങ്ങളുടെ പ്രത്യേക സാഹചര്യത്തിനായി ഒരു വിശ്വസനീയ പണ്ഡിതനെ സമീപിക്കുക.';
+      'നിസാബ് പരിധി എത്തുകയും ഒരു ചാന്ദ്രവർഷം (ഹൗൽ) തികയുകയും ചെയ്ത സമ്പത്തിനാണ് സകാത്ത് നിർബന്ധം. ആസൂത്രണത്തിനുള്ള ഏകദേശ കണക്കാണിത് — നിങ്ങളുടെ പ്രത്യേക സാഹചര്യത്തിന് വിശ്വസനീയനായ ഒരു പണ്ഡിതനോട് ചോദിക്കുക.';
 
   @override
-  String get sessionTapNextWord => 'അടുത്ത വാക്ക് ടാപ്പുചെയ്യുക';
+  String get sessionTapNextWord => 'അടുത്ത വാക്കിൽ അമർത്തുക';
 
   @override
   String get sessionFillBlank => 'ശൂന്യമായത് പൂരിപ്പിക്കുക';
 
   @override
-  String get sessionRecallFirstLetters => 'ഈ ആദ്യ അക്ഷരങ്ങളിലെ ആയാസ് ഓർക്കുക.';
+  String get sessionRecallFirstLetters =>
+      'ഈ ആദ്യാക്ഷരങ്ങളിൽ നിന്ന് ആയത്ത് ഓർക്കുക';
 
   @override
-  String get sessionShowFullText => 'പൂർണ്ണമായ വാചകം കാണിക്കുക';
+  String get sessionShowFullText => 'മുഴുവൻ വാചകവും കാണിക്കുക';
 
   @override
-  String get sessionDragOrder => 'ആയങ്ങളെ ശരിയായ ക്രമത്തിൽ വലിച്ചിടുക';
+  String get sessionDragOrder => 'ആയത്തുകൾ ശരിയായ ക്രമത്തിൽ നീക്കിവയ്ക്കുക';
 
   @override
-  String get sessionNotQuite => 'ശരിയായിട്ടില്ല  വീണ്ടും ശ്രമിക്കൂ';
+  String get sessionNotQuite => 'ശരിയായില്ല — വീണ്ടും ശ്രമിക്കൂ';
 
   @override
-  String get sessionCheckOrder => 'ഓർഡർ പരിശോധിക്കുക';
+  String get sessionCheckOrder => 'ക്രമം പരിശോധിക്കുക';
 
   @override
   String sessionStepOf(int current, int total) {
@@ -1739,23 +1746,23 @@ class AppLocalizationsMl extends AppLocalizations {
   }
 
   @override
-  String get sessionReveal => 'വെളിപ്പെടുത്തൽ';
+  String get sessionReveal => 'കാണിക്കുക';
 
   @override
   String get sessionRecallThenReveal =>
-      'അത് ഓർമ്മയിൽ നിന്ന് തിരിച്ചുവിളിക്കുക, എന്നിട്ട് പരിശോധിക്കാൻ വെളിപ്പെടുത്തുക.';
+      'ഓർമ്മയിൽ നിന്ന് ചൊല്ലുക, പിന്നെ ഒത്തുനോക്കാൻ കാണിക്കുക.';
 
   @override
   String get gradeAgain => 'വീണ്ടും';
 
   @override
-  String get gradeHard => 'കഠിനമായി';
+  String get gradeHard => 'കഠിനം';
 
   @override
-  String get gradeGood => 'നന്നായി.';
+  String get gradeGood => 'നന്നായി';
 
   @override
-  String get gradeEasy => 'എളുപ്പമായി';
+  String get gradeEasy => 'എളുപ്പം';
 
   @override
   String sessionAchievementUnlocked(String names) {
@@ -1816,7 +1823,7 @@ class AppLocalizationsMl extends AppLocalizations {
   String get settingsUseManualTimes => 'നമസ്കാര സമയങ്ങൾ നേരിട്ട് സജ്ജീകരിക്കുക';
 
   @override
-  String get settingsPlayingAdhan => 'അദാൻ പ്ലേ ചെയ്യുന്നു…';
+  String get settingsPlayingAdhan => 'ബാങ്ക് പ്ലേ ചെയ്യുന്നു…';
 
   @override
   String get adhanCallTitle => 'നമസ്കാര സമയം';
@@ -1827,7 +1834,7 @@ class AppLocalizationsMl extends AppLocalizations {
   }
 
   @override
-  String get adhanTapToSilence => 'നിശ്ശബ്ദമാക്കാൻ എവിടെയും ടാപ്പ് ചെയ്യുക';
+  String get adhanTapToSilence => 'നിശ്ശബ്ദമാക്കാൻ എവിടെയും അമർത്തുക';
 
   @override
   String get quranMarkJuzMemorized => 'ഒരു ജുസ്അ് മനഃപാഠമായി അടയാളപ്പെടുത്തുക';
@@ -1839,7 +1846,7 @@ class AppLocalizationsMl extends AppLocalizations {
   String get searchHintAll => 'ആയത്തുകൾ, ഹദീസുകൾ, ദുആകൾ തിരയുക…';
 
   @override
-  String get searchNames => 'അല്ലാഹുവിന്റെ 99 നാമങ്ങൾ';
+  String get searchNames => '99 നാമങ്ങൾ';
 
   @override
   String notifAdhanTitle(String salah) {
@@ -1908,11 +1915,10 @@ class AppLocalizationsMl extends AppLocalizations {
   String get notFoundBody => 'ലിങ്ക് പഴയതോ തെറ്റായി ടൈപ്പ് ചെയ്തതോ ആകാം.';
 
   @override
-  String get notFoundHome => 'ഹോമിലേക്ക്';
+  String get notFoundHome => 'ഹോമിലേക്ക് പോകുക';
 
   @override
-  String get backupMonthlySaved =>
-      'പ്രതിമാസ ബാക്കപ്പ് ഈ ഉപകരണത്തിൽ സേവ് ചെയ്തു';
+  String get backupMonthlySaved => 'പ്രതിമാസ ബാക്കപ്പ് ഈ ഉപകരണത്തിൽ സൂക്ഷിച്ചു';
 
   @override
   String downloadsCount(int done, int total) {
@@ -1938,14 +1944,14 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String storageBody(String used, String quota) {
-    return 'ഈ ടാബ് $quota MB-ൽ $used MB ഉപയോഗിക്കുന്നു. സ്ഥലം കുറയുമ്പോൾ ബ്രൗസർ ഇത് മായ്ച്ചേക്കാം — തുടരണോ?';
+    return 'ഈ ബ്രൗസർ ടാബ് അതിന്റെ $quota MB സ്റ്റോറേജിൽ $used MB ഇതിനകം ഉപയോഗിക്കുന്നുണ്ട്. സ്ഥലം കുറയുമ്പോൾ ബ്രൗസർ ഈ സ്റ്റോറേജ് മായ്ച്ചേക്കാം — തുടരണോ?';
   }
 
   @override
-  String get a11yHiddenWord => 'മറച്ച വാക്ക്. കാണാൻ ടാപ്പ് ചെയ്യുക.';
+  String get a11yHiddenWord => 'മറച്ച വാക്ക്. കാണാൻ അമർത്തുക.';
 
   @override
-  String get a11yTasbihCounter => 'എണ്ണാൻ ടാപ്പ് ചെയ്യുക';
+  String get a11yTasbihCounter => 'എണ്ണാൻ അമർത്തുക';
 
   @override
   String get hadithNameBukhari => 'സ്വഹീഹുൽ ബുഖാരി';
@@ -2226,4 +2232,798 @@ class AppLocalizationsMl extends AppLocalizations {
   @override
   String get bookmarksEmpty =>
       'ഇതുവരെ ബുക്ക്മാർക്കുകളില്ല. ഒരു ആയത്തിലോ ഹദീസിലോ ബുക്ക്മാർക്ക് ഐക്കൺ അമർത്തിയാൽ ഇവിടെ സൂക്ഷിക്കും.';
+
+  @override
+  String get navRead => 'വായിക്കുക';
+
+  @override
+  String get readHubQuranDesc => '114 സൂറത്തുകൾ, റീഡറും പാരായണവും';
+
+  @override
+  String get readHubHadithDesc => 'നവവി 40-ഉം ഏഴ് ശേഖരങ്ങളും';
+
+  @override
+  String get readHubDuasDesc =>
+      'ഹിസ്നുൽ മുസ്‌ലിം, രാവിലെയും വൈകുന്നേരവുമുള്ള ദിക്റുകൾ';
+
+  @override
+  String get sessionStageLearn => 'പഠിക്കുക';
+
+  @override
+  String get sessionStageRecall => 'ഓർത്തെടുക്കുക';
+
+  @override
+  String get sessionStageTest => 'പരിശോധിക്കുക';
+
+  @override
+  String get flowGradeHint =>
+      '«കൂടുതൽ പരിശീലനം» വേഗം തിരികെ കൊണ്ടുവരും, «ഹൃദിസ്ഥമായി» ഇടവേള കൂട്ടും.';
+
+  @override
+  String get brandTagline => 'പഠിക്കുക · മനഃപാഠമാക്കുക · വളരുക';
+
+  @override
+  String get dataSourcesIntro =>
+      'ഖുർആൻ, ഹദീസ്, ദുആ എന്നിവയുടെ പാഠം വിർദ് ഈ ഉറവിടങ്ങളിൽ നിന്ന് മാത്രം, മാറ്റമില്ലാതെ കാണിക്കുന്നു. ഒരു ഉറവിടത്തിന്റെ സൈറ്റ് തുറക്കാൻ അതിൽ അമർത്തുക.';
+
+  @override
+  String get dataSourcesRecitation => 'പാരായണ ഓഡിയോ';
+
+  @override
+  String get dataSourcesFonts => 'ഫോണ്ടുകളും ശബ്ദങ്ങളും';
+
+  @override
+  String get paletteEvergreen => 'നിത്യഹരിതവും ഐവറിയും';
+
+  @override
+  String get paletteClassic => 'ക്ലാസിക് മരതകവും സ്വർണവും';
+
+  @override
+  String get paletteForest => 'ആഴമുള്ള വനവും പിച്ചളയും';
+
+  @override
+  String get paletteJade => 'ജേഡും ഷാംപെയ്നും';
+
+  @override
+  String get paletteMidnightEmerald => 'അർധരാത്രി മരതകം';
+
+  @override
+  String get paletteSage => 'സേജും കടലാസും';
+
+  @override
+  String get paletteTeal => 'സമുദ്ര ടീൽ';
+
+  @override
+  String get paletteSapphire => 'രാജകീയ നീലക്കല്ലും സ്വർണവും';
+
+  @override
+  String get paletteSand => 'മരുഭൂമി മണൽ';
+
+  @override
+  String get paletteRuby => 'ഓട്ടോമൻ മാണിക്യവും റോസ് സ്വർണവും';
+
+  @override
+  String get palettePlum => 'സന്ധ്യാ പ്ലം';
+
+  @override
+  String get readerLineSpacing => 'വരികൾക്കിടയിലെ അകലം';
+
+  @override
+  String get dataSourcesYourContent => 'ഈ ഉപകരണത്തിൽ';
+
+  @override
+  String get dataSourcesAppVersion => 'ആപ്പ് പതിപ്പ്';
+
+  @override
+  String get dataSourcesNoChange =>
+      'ഓരോ പതിപ്പും പ്രസിദ്ധീകരിച്ചതുപോലെ തന്നെ കാണിക്കുന്നു. ഹദീസുകളുടെ പദവി ഉറവിടത്തിൽ പറയുന്ന പണ്ഡിതന്മാരുടേതാണ്.';
+
+  @override
+  String get commonUndo => 'പഴയപടി';
+
+  @override
+  String adhkarCounterLabel(Object count, Object total) {
+    return '$total-ൽ $count എണ്ണി. എണ്ണാൻ അമർത്തുക.';
+  }
+
+  @override
+  String get commonPause => 'നിർത്തുക';
+
+  @override
+  String get commonPlay => 'പ്ലേ ചെയ്യുക';
+
+  @override
+  String get commonPrevious => 'മുമ്പത്തേത്';
+
+  @override
+  String get achFirstAyah => 'ആദ്യ ചുവടുകൾ';
+
+  @override
+  String get achFirstSurah => 'ഒരു മുഴുവൻ സൂറത്ത്';
+
+  @override
+  String achJuz(Object n) {
+    return 'ജുസ്‌അ് $n പൂർത്തിയായി';
+  }
+
+  @override
+  String achHadith(Object n) {
+    return '$n ഹദീസുകൾ';
+  }
+
+  @override
+  String achDuas(Object n) {
+    return '$n ദുആകൾ';
+  }
+
+  @override
+  String achStreak(Object n) {
+    return '$n ദിവസത്തെ തുടർച്ച';
+  }
+
+  @override
+  String get achEarlyBird => 'അതിരാവിലെ ഉണരുന്നയാൾ';
+
+  @override
+  String get achNightOwl => 'രാത്രിയിൽ ഉണർന്നയാൾ';
+
+  @override
+  String get achAdhkar7 => 'ദിക്റുകളിലെ സ്ഥിരത';
+
+  @override
+  String get achPlanComplete => 'പദ്ധതി പൂർത്തിയായി';
+
+  @override
+  String get hadithArabicMissing => 'ഈ റിവായത്തിന്റെ അറബി പാഠം ഉറവിടത്തിലില്ല.';
+
+  @override
+  String get hadithTranslationMissing =>
+      'ഉറവിടത്തിൽ ഈ റിവായത്തിന്റെ വിവർത്തനമില്ല.';
+
+  @override
+  String get hadithShownInEnglish =>
+      'ഉറവിടത്തിൽ നിങ്ങളുടെ ഭാഷയിലില്ല — ഇംഗ്ലീഷിൽ കാണിക്കുന്നു.';
+
+  @override
+  String get bookNotDownloaded =>
+      'ഈ പുസ്തകം ഡൗൺലോഡ് ചെയ്തിട്ടില്ല. ആദ്യം ലൈബ്രറിയിൽ നിന്ന് ഡൗൺലോഡ് ചെയ്ത് ഇവിടെ തുറക്കുക.';
+
+  @override
+  String get epubNoChapters => 'ഈ പുസ്തകത്തിൽ അധ്യായങ്ങളില്ല.';
+
+  @override
+  String get epubContents => 'ഉള്ളടക്കം';
+
+  @override
+  String planSaveError(Object error) {
+    return 'പദ്ധതി സംരക്ഷിക്കാനായില്ല: $error';
+  }
+
+  @override
+  String locationSetTo(Object name) {
+    return 'സ്ഥലം സജ്ജമാക്കി: $name.';
+  }
+
+  @override
+  String hadithCitedAs(Object n) {
+    return 'സാധാരണ നമ്പർ: $n';
+  }
+
+  @override
+  String get achDescFirstAyah => 'ആദ്യത്തെ ആയത്ത് കൂട്ടം മനഃപാഠമാക്കുക.';
+
+  @override
+  String get achDescFirstSurah => 'ഒരു സൂറത്ത് മുഴുവനായി മനഃപാഠമാക്കുക.';
+
+  @override
+  String achDescJuz(Object n) {
+    return 'ജുസ്‌അ് $n മുഴുവനായി മനഃപാഠമാക്കുക.';
+  }
+
+  @override
+  String achDescHadith(Object n) {
+    return 'ഇമാം നവവിയുടെ 40 ഹദീസുകളിൽ $n എണ്ണം മനഃപാഠമാക്കുക.';
+  }
+
+  @override
+  String achDescDuas(Object n) {
+    return '$n ദുആകൾ മനഃപാഠമാക്കുക.';
+  }
+
+  @override
+  String achDescStreak(Object n) {
+    return '$n ദിവസത്തെ തുടർച്ച നിലനിർത്തുക.';
+  }
+
+  @override
+  String get achDescEarlyBird => 'ഫജ്റിന് മുമ്പ് ഒരു വിർദ് പൂർത്തിയാക്കുക.';
+
+  @override
+  String get achDescNightOwl => 'രാത്രി വൈകി ഒരു വിർദ് പൂർത്തിയാക്കുക.';
+
+  @override
+  String get achDescAdhkar7 =>
+      'തുടർച്ചയായി 7 ദിവസം രാവിലത്തെ ദിക്റുകൾ പൂർത്തിയാക്കുക.';
+
+  @override
+  String get achDescPlanComplete =>
+      'നിങ്ങളുടെ പദ്ധതിയിലുള്ളതെല്ലാം മനഃപാഠമാക്കുക.';
+
+  @override
+  String epubChapterN(Object n) {
+    return 'അധ്യായം $n';
+  }
+
+  @override
+  String get todayDoMore => 'അൽപ്പം കൂടി പഠിക്കുക';
+
+  @override
+  String get toneDefaultSound => 'സാധാരണ ശബ്ദം';
+
+  @override
+  String get toneAdhan => 'ബാങ്ക് (അദാൻ)';
+
+  @override
+  String get qiblaAligned => 'നിങ്ങൾ ഖിബ്‌ലയുടെ നേരെയാണ്';
+
+  @override
+  String get qiblaCalibrate =>
+      'കോമ്പസ് കാലിബ്രേറ്റ് ചെയ്യണം: ലോഹത്തിൽ നിന്നും കാന്തത്തിൽ നിന്നും അകലെ ഫോൺ ഏതാനും തവണ 8 ആകൃതിയിൽ ചലിപ്പിക്കുക.';
+
+  @override
+  String get qiblaBasicCompass =>
+      'അടിസ്ഥാന കോമ്പസ് മോഡ്: ഫോൺ നിരപ്പായി വയ്ക്കുക. ദിശയിൽ ഏതാനും ഡിഗ്രി വ്യത്യാസം ഉണ്ടാകാം.';
+
+  @override
+  String get gradeAgainHint => 'ഓർമ വന്നില്ല';
+
+  @override
+  String get gradeHardHint => 'പ്രയാസപ്പെട്ട് ഓർത്തു';
+
+  @override
+  String get gradeGoodHint => 'ശരിയായി ഓർത്തു';
+
+  @override
+  String get gradeEasyHint => 'വളരെ എളുപ്പം';
+
+  @override
+  String get gradeNextToday => 'ഇന്ന് വീണ്ടും';
+
+  @override
+  String gradeNextDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n ദിവസത്തിന് ശേഷം',
+      one: '1 ദിവസത്തിന് ശേഷം',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tasbihSource(Object ref) {
+    return 'അവലംബം: $ref';
+  }
+
+  @override
+  String get tasbihPersonalTarget =>
+      'വ്യക്തിപരമായ ലക്ഷ്യം, സുന്നത്തിൽ വന്ന എണ്ണമല്ല';
+
+  @override
+  String get settingsHaptics => 'തൊടുമ്പോൾ ചെറിയ വൈബ്രേഷൻ';
+
+  @override
+  String get settingsSounds => 'മൃദുവായ ശബ്ദങ്ങൾ';
+
+  @override
+  String get settingsSoundsDesc =>
+      'തസ്ബീഹിൽ ചെറിയ ടിക്, പൂർത്തിയാകുമ്പോൾ ചെറിയൊരു ശബ്ദം. ഖുർആൻ പാരായണ സമയത്ത് ഒരിക്കലും കേൾക്കില്ല.';
+
+  @override
+  String commonShowAll(int count) {
+    return 'എല്ലാം കാണുക ($count)';
+  }
+
+  @override
+  String get commonShowLess => 'കുറച്ച് കാണിക്കുക';
+
+  @override
+  String get commonJuzWord => 'ജുസ്അ്';
+
+  @override
+  String get tasbihGenericDhikr => 'ദിക്ർ';
+
+  @override
+  String get bookOpenTabFailed =>
+      'പുസ്തകം തുറക്കാനായില്ല. ബ്രൗസർ പുതിയ ടാബ് തടഞ്ഞിരിക്കാം.';
+
+  @override
+  String nowPlayingSurahAyah(int surah, int ayah) {
+    return 'സൂറ $surah · ആയത്ത് $ayah';
+  }
+
+  @override
+  String get shababTitle => 'ശബാബ് ഉസ് സുന്ന';
+
+  @override
+  String get shababSubtitle => 'പാഠങ്ങളും പരമ്പരകളും';
+
+  @override
+  String get shababSeries => 'പരമ്പരകൾ';
+
+  @override
+  String get shababLatest => 'കൂടുതൽ ക്ലാസുകൾ';
+
+  @override
+  String get shababWatch => 'യൂട്യൂബിൽ കാണുക';
+
+  @override
+  String get shababOpenChannel => 'ചാനൽ തുറക്കുക';
+
+  @override
+  String get shababDraft =>
+      'പ്രാഥമിക പട്ടിക. ശബാബ് ഉസ് സുന്നയുമായി ഉറപ്പിക്കുന്നു.';
+
+  @override
+  String shababLessonCount(int count) {
+    return '$count ക്ലാസുകൾ';
+  }
+
+  @override
+  String get shababTopicPrayer => 'നമസ്കാരം';
+
+  @override
+  String get shababTopicAqeedah => 'അഖീദ';
+
+  @override
+  String get shababTopicQuran => 'ഖുർആൻ';
+
+  @override
+  String get shababTopicHadith => 'ഹദീസ്';
+
+  @override
+  String get shababTopicCharacter => 'ഹൃദയവും സ്വഭാവവും';
+
+  @override
+  String get shababTopicRamadan => 'റമദാനും സകാത്തും';
+
+  @override
+  String get shababTopicGeneral => 'പൊതുവായത്';
+
+  @override
+  String get recitationTitle => 'എന്റെ പാരായണം പരിശോധിക്കുക (ബീറ്റ)';
+
+  @override
+  String get recitationIntro =>
+      'മനഃപാഠത്തിൽ നിന്ന് പാരായണം ചെയ്യുക. വിർദ് നിങ്ങളുടെ ഫോണിൽ തന്നെ കേട്ട് വിട്ടുപോയതോ അധികമായതോ ആയ വാക്കുകൾ കാണിക്കും. ഇത് തജ്‌വീദ് പരിശോധിക്കില്ല, റെക്കോർഡിംഗ് ഫോണിന് പുറത്ത് പോകില്ല.';
+
+  @override
+  String get recitationDownload => 'സ്പീച്ച് മോഡൽ ഡൗൺലോഡ് ചെയ്യുക (78 MB)';
+
+  @override
+  String get recitationStart => 'പാരായണം തുടങ്ങുക';
+
+  @override
+  String get recitationStop => 'കഴിഞ്ഞു';
+
+  @override
+  String get recitationListening => 'കേൾക്കുന്നു…';
+
+  @override
+  String get recitationWorking => 'പരിശോധിക്കുന്നു…';
+
+  @override
+  String recitationScore(int percent) {
+    return '$percent% വാക്കുകൾ കേട്ടു';
+  }
+
+  @override
+  String get recitationLegend => 'ചാരനിറം: വിട്ടുപോയി. ചുവപ്പ്: പാഠത്തിലില്ല.';
+
+  @override
+  String get recitationNoMic => 'ഇതിന് വിർദിന് മൈക്രോഫോൺ വേണം.';
+
+  @override
+  String get recitationFailed => 'പരിശോധിക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.';
+
+  @override
+  String get commonTryAgain => 'വീണ്ടും ശ്രമിക്കുക';
+
+  @override
+  String get updateFailedNetwork =>
+      'ഡൗൺലോഡ് നിന്നുപോയി. കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക; നിന്നിടത്തുനിന്ന് തുടരും.';
+
+  @override
+  String get updateFailedCorrupt =>
+      'ഡൗൺലോഡ് ചെയ്ത അപ്ഡേറ്റ് കേടായിരുന്നു, അത് നീക്കം ചെയ്തു. വീണ്ടും ശ്രമിക്കുക.';
+
+  @override
+  String get updateFailedIdentity =>
+      'ഈ അപ്ഡേറ്റ് ഫയൽ ഇൻസ്റ്റാൾ ചെയ്ത ആപ്പുമായി ചേരുന്നില്ല, അതിനാൽ ഇൻസ്റ്റാൾ ചെയ്തില്ല. നിങ്ങളുടെ ഡാറ്റ സുരക്ഷിതമാണ്.';
+
+  @override
+  String get recitationPrivacy =>
+      'ഈ ഫോണിൽ മാത്രം. ഒന്നും സൂക്ഷിക്കുകയോ അയയ്ക്കുകയോ ഇല്ല.';
+
+  @override
+  String get recitationWaiting => 'കേൾക്കുന്നു… തയ്യാറാകുമ്പോൾ തുടങ്ങൂ';
+
+  @override
+  String get recitationPausedHint => 'സമയമെടുക്കൂ — തയ്യാറാകുമ്പോൾ തുടരൂ';
+
+  @override
+  String get recitationPause => 'നിർത്തുക';
+
+  @override
+  String get recitationResume => 'തുടരുക';
+
+  @override
+  String get recitationFinish => 'പൂർത്തിയാക്കുക';
+
+  @override
+  String get recitationRetry => 'വീണ്ടും ശ്രമിക്കുക';
+
+  @override
+  String get recitationHearCorrect => 'പാരായണം കേൾക്കുക';
+
+  @override
+  String get recitationWaitLabel => 'ഇത്രയും നിർത്തിയാൽ അവസാനിപ്പിക്കുക';
+
+  @override
+  String recitationSeconds(String s) {
+    return '$s സെ.';
+  }
+
+  @override
+  String recitationResult(int correct, int total) {
+    return '$total-ൽ $correct വാക്കുകൾ എഴുതിയതുപോലെ';
+  }
+
+  @override
+  String recitationUncertain(int n) {
+    return '$n എണ്ണം കൃത്യമായി വിലയിരുത്താനായില്ല';
+  }
+
+  @override
+  String get recitationNothingHeard =>
+      'പാരായണം കേട്ടില്ല. മൈക്ക് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.';
+
+  @override
+  String get recitationKeyMissed => 'കേട്ടില്ല';
+
+  @override
+  String get recitationKeyPossible => 'പിശകാകാം — കേട്ട് വീണ്ടും ശ്രമിക്കുക';
+
+  @override
+  String get recitationKeyUnsure => 'വിലയിരുത്താനായില്ല';
+
+  @override
+  String get recitationKeyExtra => 'അധികം അല്ലെങ്കിൽ ആവർത്തനം';
+
+  @override
+  String get recitationTeacherNote =>
+      'ഇത് പരിശീലനത്തിനുള്ള സഹായം മാത്രം. തജ്‌വീദ് ശരിയാക്കാൻ യോഗ്യനായ ഗുരുവിനെ കേൾപ്പിക്കുക.';
+
+  @override
+  String get tajweedSheetTitle => 'ഈ ആയത്തിലെ തജ്‌വീദ്';
+
+  @override
+  String get tajweedPendingReview =>
+      'നിയമ വിശദീകരണങ്ങൾ യോഗ്യനായ ഗുരുവിന്റെ പരിശോധനയ്ക്ക് കാത്തിരിക്കുന്നു. നിറങ്ങൾ പാഠത്തിലെ നിയമങ്ങൾ കാണിക്കുന്നു; നിങ്ങളുടെ പാരായണം പരിശോധിക്കുന്നില്ല.';
+
+  @override
+  String get shababContinueWatching => 'കാണുന്നത് തുടരുക';
+
+  @override
+  String get shababSaved => 'സേവ് ചെയ്തവ';
+
+  @override
+  String get shababSave => 'സേവ് ചെയ്യുക';
+
+  @override
+  String get shababUnsave => 'സേവ് ചെയ്തു ✓';
+
+  @override
+  String get shababNotes => 'എന്റെ കുറിപ്പുകൾ';
+
+  @override
+  String get shababNoteHint =>
+      'കുറിപ്പ് എഴുതുക. ഇപ്പോഴത്തെ സമയം ചേർക്കാൻ ഘടികാരം അമർത്തുക.';
+
+  @override
+  String get shababAddTime => 'ഇപ്പോഴത്തെ സമയം ചേർക്കുക';
+
+  @override
+  String get shababUnavailable =>
+      'ഈ വീഡിയോ ഇപ്പോൾ പ്ലേ ചെയ്യാനാകില്ല. കണക്ഷൻ പരിശോധിക്കുക, അല്ലെങ്കിൽ പിന്നീട് ശ്രമിക്കുക.';
+
+  @override
+  String get shababRestricted =>
+      'ഈ വീഡിയോ വിർദിനുള്ളിൽ ലഭ്യമല്ല. യൂട്യൂബിൽ കാണാം.';
+
+  @override
+  String get shababSearchHint => 'പാഠങ്ങൾ തിരയുക';
+
+  @override
+  String get shababNext => 'അടുത്ത പാഠം';
+
+  @override
+  String get planNewPerDay => 'ദിവസവും പുതിയവ';
+
+  @override
+  String get planNewPerDayHint =>
+      'ഓരോ വിഭാഗവും വെവ്വേറെ ക്രമീകരിക്കുക. «ഓട്ടോ» നിങ്ങളുടെ ദിവസ സമയത്തിനനുസരിച്ച്. «നിർത്തുക» ആ വിഭാഗത്തിൽ പുതിയത് നിർത്തും; ആവർത്തനം തുടരും.';
+
+  @override
+  String get planCapAuto => 'ഓട്ടോ';
+
+  @override
+  String get planCapPaused => 'നിർത്തുക';
+
+  @override
+  String get trackSection => 'വിഭാഗം തിരിച്ച്';
+
+  @override
+  String get trackMastered => 'ഹൃദിസ്ഥം';
+
+  @override
+  String get trackLearning => 'പഠിക്കുന്നു';
+
+  @override
+  String get trackNotStarted => 'തുടങ്ങിയിട്ടില്ല';
+
+  @override
+  String get trackDueToday => 'ഇന്നത്തെ ആവർത്തനം';
+
+  @override
+  String trackRetention(int percent) {
+    return 'ഒരാഴ്ചയോ അതിലധികമോ കഴിഞ്ഞ് ഓർത്തത്: $percent%';
+  }
+
+  @override
+  String get trackRetentionNone => 'ദീർഘകാല ഓർമ്മ: ഇനിയും അളന്നിട്ടില്ല';
+
+  @override
+  String get trackNext7 => 'അടുത്ത 7 ദിവസത്തെ ആവർത്തനം';
+
+  @override
+  String get adviceRevisionFirst =>
+      'ഇന്ന് ആദ്യം ആവർത്തനം: സമയത്തിൽ കൊള്ളുന്നതിലധികം ബാക്കിയുണ്ട്.';
+
+  @override
+  String get adviceConsolidate =>
+      'അടുത്തിടെ ഓർമ്മ ഉറച്ചില്ല; ഉറയ്ക്കുന്നതുവരെ പുതിയത് കുറച്ച്.';
+
+  @override
+  String get adviceWelcomeBack =>
+      'തിരികെ സ്വാഗതം. എളുപ്പത്തിൽ തുടരാൻ ഇന്ന് ലഘുവായി തുടങ്ങാം.';
+
+  @override
+  String get adviceReadyForNew =>
+      'ഓർമ്മ നന്നായിരുന്നു — പുതിയത് പഠിക്കാൻ നല്ല ദിവസം.';
+
+  @override
+  String get adviceTargeted =>
+      'ഒരു ഭാഗം ബുദ്ധിമുട്ടായി; അത് വേഗം, ചെറിയ ഭാഗങ്ങളായി തിരികെ വരും.';
+
+  @override
+  String get adviceMaintenance =>
+      'എല്ലാം പൂർത്തിയായി. ഹൃദിസ്ഥമാക്കിയത് പുതുമയോടെ നിലനിർത്തുക, അല്ലെങ്കിൽ പുതിയത് ചേർക്കുക.';
+
+  @override
+  String get adviceWhy => 'എന്തുകൊണ്ട് ഈ പദ്ധതി';
+
+  @override
+  String get curTitle => 'തയ്യാറാക്കിയ പദ്ധതിയിൽ തുടങ്ങുക';
+
+  @override
+  String get curHint =>
+      'താഴെയുള്ള തിരഞ്ഞെടുപ്പുകൾ പൂരിപ്പിക്കുന്നു. സേവ് ചെയ്യുന്നതിന് മുമ്പ് എന്തും മാറ്റാം; നിങ്ങളുടെ ചരിത്രം നിലനിൽക്കും.';
+
+  @override
+  String get curJuzAmma => 'ജുസ്‌ഉ് അമ്മ';
+
+  @override
+  String get curShortSurahs => 'ഫാതിഹയും ചെറിയ സൂറകളും';
+
+  @override
+  String get curQuranHadith => 'ജുസ്‌ഉ് അമ്മ + നാൽപത് ഹദീസ്';
+
+  @override
+  String get curDailyDuas => 'ദിവസേനയുള്ള ദുആകൾ ആദ്യം';
+
+  @override
+  String get curWholeQuran => 'മുഴുവൻ ഖുർആൻ, സ്ഥിരതയോടെ';
+
+  @override
+  String get planChooseHadith => 'ഹദീസുകൾ തിരഞ്ഞെടുക്കുക';
+
+  @override
+  String get planChooseDuas => 'ദുആകൾ തിരഞ്ഞെടുക്കുക';
+
+  @override
+  String get planChooseClear => 'മായ്ക്കുക';
+
+  @override
+  String get planChooseDone => 'പൂർത്തിയായി';
+
+  @override
+  String get planChooseSearch => 'തിരയുക';
+
+  @override
+  String get planChooseAllHint =>
+      'ഒന്നും തിരഞ്ഞെടുത്തില്ല: എല്ലാം, പുസ്തകത്തിലെ ക്രമത്തിൽ';
+
+  @override
+  String planChosenCount(int count) {
+    return '$count എണ്ണം തിരഞ്ഞെടുത്തു';
+  }
+
+  @override
+  String achRecall(String n, String track) {
+    return '$track: $n ഓർമയിൽ';
+  }
+
+  @override
+  String achDescRecall(String n, String track) {
+    return 'മൂന്ന് ആഴ്ചയ്ക്ക് ശേഷവും $track-ൽ $n എണ്ണം ഓർമയുണ്ട്.';
+  }
+
+  @override
+  String get planDoneTitle => 'നിങ്ങളുടെ പ്ലാൻ മനഃപാഠമായി';
+
+  @override
+  String get planDoneBody =>
+      'പ്ലാനിലുള്ളതെല്ലാം മനഃപാഠമായി. മറക്കാതിരിക്കാൻ ഇനി ആവർത്തനം മാത്രം. തയ്യാറാകുമ്പോൾ പുതിയ പ്ലാൻ തുടങ്ങാം; ഒന്നും നഷ്ടപ്പെടില്ല.';
+
+  @override
+  String get planDoneSummary => 'പുരോഗതി കാണുക';
+
+  @override
+  String get planDoneNew => 'പുതിയ പ്ലാൻ';
+
+  @override
+  String get settingsQuietHours => 'നിശ്ശബ്ദ സമയം';
+
+  @override
+  String get settingsQuietHoursDesc =>
+      'നിശ്ശബ്ദ സമയം കഴിയും വരെ ഓർമപ്പെടുത്തലുകൾ കാത്തിരിക്കും. ബാങ്കിന്റെ സമയം മാറില്ല.';
+
+  @override
+  String get settingsQuietFrom => 'മുതൽ';
+
+  @override
+  String get settingsQuietTo => 'വരെ';
+
+  @override
+  String get lookFeelTitle => 'രൂപവും അനുഭവവും';
+
+  @override
+  String get lookFeelSubtitle => 'പേജ് ശൈലി, വൈബ്രേഷൻ, മങ്ങൽ, ചലനം, ശബ്ദങ്ങൾ';
+
+  @override
+  String get lookFeelPageStyle => 'പേജ് ശൈലി';
+
+  @override
+  String get lookFeelPageStyleDesc =>
+      '«ഫ്ലൂയിഡ്» ഐഫോൺ പോലെ പേജുകൾ നീക്കുന്നു, തിരികെ പോകുമ്പോൾ വിരലിനൊപ്പം നീങ്ങുന്നു. «ക്ലാസിക്» ആൻഡ്രോയിഡിന്റെ സ്വന്തം രീതി.';
+
+  @override
+  String get lookFeelHaptics => 'വൈബ്രേഷൻ';
+
+  @override
+  String get lookFeelHapticsDesc =>
+      'ടാപ്പ്, എണ്ണൽ, സെറ്റ് പൂർത്തിയാക്കൽ, തെറ്റ് എന്നിവയ്ക്ക് വ്യത്യസ്ത അനുഭവം. ഫോണിന്റെ സ്വന്തം ടച്ച് വൈബ്രേഷൻ ക്രമീകരണം ബാധകമാണ്.';
+
+  @override
+  String get lookFeelBlur => 'മങ്ങൽ';
+
+  @override
+  String get lookFeelBlurDesc =>
+      'മങ്ങിയ ടാബ് ബാർ, ഷീറ്റുകൾക്കും പ്രിവ്യൂകൾക്കും പിന്നിൽ ലഘുവായ മങ്ങൽ. ഫോൺ കുറഞ്ഞ ചലനമോ കൂടുതൽ കോൺട്രാസ്റ്റോ ആവശ്യപ്പെട്ടാൽ «ഓട്ടോ» ഇത് ഓഫാക്കും.';
+
+  @override
+  String get lookFeelMotion => 'ചലനം';
+
+  @override
+  String get lookFeelMotionDesc =>
+      '«കുറച്ച്» സ്ക്രീനുകൾ നീങ്ങലോ കുതിപ്പോ ഇല്ലാതെ ഉടൻ മാറ്റുന്നു. ഫോണിലെ «ആനിമേഷനുകൾ നീക്കുക» ക്രമീകരണവും പിന്തുടരുന്നു.';
+
+  @override
+  String get lookFeelAuto => 'ഓട്ടോ';
+
+  @override
+  String get lookFeelFluid => 'ഫ്ലൂയിഡ്';
+
+  @override
+  String get lookFeelClassic => 'ക്ലാസിക്';
+
+  @override
+  String get lookFeelOff => 'ഓഫ്';
+
+  @override
+  String get lookFeelOn => 'ഓൺ';
+
+  @override
+  String get lookFeelLight => 'ലഘു';
+
+  @override
+  String get lookFeelNormal => 'സാധാരണ';
+
+  @override
+  String get lookFeelFull => 'പൂർണ്ണം';
+
+  @override
+  String get lookFeelReduced => 'കുറച്ച്';
+
+  @override
+  String get lookFeelTextHint =>
+      'അക്ഷര വലുപ്പം ഓരോ റീഡറിലും (Aa) മാറ്റാം. ഖുർആൻ റീഡറിൽ വരികൾ തമ്മിലെ അകലവും ഉണ്ട്.';
+
+  @override
+  String get itemMoreActions => 'കൂടുതൽ ഓപ്ഷനുകൾ';
+
+  @override
+  String get itemAddToPlan => 'എന്റെ പ്ലാനിൽ ചേർക്കുക';
+
+  @override
+  String get itemAddedToPlan => 'നിങ്ങളുടെ പ്ലാനിൽ ചേർത്തു';
+
+  @override
+  String get itemAlreadyInPlan => 'ഇതിനകം നിങ്ങളുടെ പ്ലാനിലുണ്ട്';
+
+  @override
+  String get itemCopied => 'പകർത്തി';
+
+  @override
+  String get quranPackPromptTitle => 'ഖുർആൻ പരിഭാഷ ഡൗൺലോഡ് ചെയ്യണോ?';
+
+  @override
+  String quranPackPromptBody(String language) {
+    return '$language ഭാഷയിലുള്ള ഖുർആൻ പരിഭാഷ ഡൗൺലോഡ് ചെയ്യണോ? ഏകദേശം 1 MB ആണ്, ഓഫ്‌ലൈനായി പ്രവർത്തിക്കും.';
+  }
+
+  @override
+  String get quranPackDownloading => 'ഖുർആൻ പരിഭാഷ ഡൗൺലോഡ് ചെയ്യുന്നു…';
+
+  @override
+  String get hadithNameHadeethenc =>
+      'വിവർത്തനം ചെയ്യപ്പെട്ട നബിവചനങ്ങളുടെ വിജ്ഞാനകോശം';
+
+  @override
+  String get hadithDescHadeethenc =>
+      'സ്വഹീഹായ പ്രവാചക ഹദീഥുകളുടെ വ്യക്തമായ പരിഭാഷയും ലളിതമായ വ്യാഖ്യാനവും. HadeethEnc-ൽ നിന്ന്.';
+
+  @override
+  String get downloadsNoPlan =>
+      'ഇതുവരെ പദ്ധതിയില്ല. ഒരു പദ്ധതി ഉണ്ടാക്കുക, അല്ലെങ്കിൽ മുഴുവൻ ഖുർആൻ തിരഞ്ഞെടുക്കുക.';
+
+  @override
+  String get qiblaNoCity => 'ഇതുവരെ നഗരം തിരഞ്ഞെടുത്തിട്ടില്ല.';
+
+  @override
+  String get backupReminderTitle => 'നിങ്ങളുടെ പുരോഗതി ബാക്കപ്പ് ചെയ്യുക';
+
+  @override
+  String get backupReminderBody =>
+      'നിങ്ങളുടെ പുരോഗതി ഈ ഫോണിൽ മാത്രമാണ്. ഫോൺ നഷ്ടപ്പെട്ടാലും നഷ്ടമാകാതിരിക്കാൻ ഒരു ബാക്കപ്പ് ഫയൽ Drive, Files അല്ലെങ്കിൽ ഒരു ചാറ്റിൽ സൂക്ഷിക്കുക.';
+
+  @override
+  String get backupReminderAction => 'ബാക്കപ്പ് സൂക്ഷിക്കുക';
+
+  @override
+  String get backupReminderLater => 'പിന്നീട്';
+
+  @override
+  String get prayerTodayTitle => 'ഇന്നത്തെ നമസ്കാര സമയങ്ങൾ';
+
+  @override
+  String get iosInstallTitle => 'Wird ഹോം സ്ക്രീനിൽ ചേർക്കുക';
+
+  @override
+  String get iosInstallBody =>
+      'Safari-യിൽ Share ബട്ടൺ അമർത്തുക, തുടർന്ന് \"Add to Home Screen\". അതോടെ Wird മുഴുവൻ സ്ക്രീനിൽ തുറക്കും, ഓഫ്‌ലൈനായി പ്രവർത്തിക്കും, കുറച്ചുകാലം ഉപയോഗിക്കാതിരുന്നാലും Safari നിങ്ങളുടെ പുരോഗതി മായ്ക്കില്ല.';
+
+  @override
+  String get iosInstallDismiss => 'മനസ്സിലായി';
 }

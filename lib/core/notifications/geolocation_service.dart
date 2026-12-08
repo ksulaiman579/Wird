@@ -73,7 +73,7 @@ class GeolocationService {
     try {
       position = await Geolocator.getCurrentPosition(
         locationSettings: const LocationSettings(
-          accuracy: LocationAccuracy.medium,
+          accuracy: LocationAccuracy.low,
         ),
       );
     } catch (e) {
@@ -96,7 +96,7 @@ class GeolocationService {
     String? country;
     String? countryCode;
     try {
-      final placemarks = await placemarkFromCoordinates(lat, lng);
+      final placemarks = await Geocoding().placemarkFromCoordinates(lat, lng);
       if (placemarks.isNotEmpty) {
         final p = placemarks.first;
         locality = p.locality;

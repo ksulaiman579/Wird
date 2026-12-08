@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:wird/core/theme/app_theme.dart';
 import 'package:wird/shared/ui/ui.dart';
+import '../../test_helpers/find_symbol.dart';
 
 Widget _wrap(Widget child) => MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, 
       theme: AppTheme.light(),
@@ -36,7 +37,8 @@ void main() {
   });
 
   group('HubCard', () {
-    testWidgets('renders title, description, CTA and fires onTap', (tester) async {
+    testWidgets('renders title and description; the whole tile is the button',
+        (tester) async {
       var tapped = false;
       await tester.pumpWidget(_wrap(SizedBox(
         width: 200,
@@ -52,31 +54,15 @@ void main() {
 
       expect(find.text('Surah Al-Fatiha'), findsOneWidget);
       expect(find.text('The Opening'), findsOneWidget);
-      expect(find.text('View Surah'), findsOneWidget);
-      await tester.tap(find.text('View Surah'));
+      // Wird 2.0: no separate CTA; the label is the screen-reader hint.
+      expect(find.text('View Surah'), findsNothing);
+      await tester.tap(find.text('Surah Al-Fatiha'));
       expect(tapped, isTrue);
-    });
-
-    testWidgets('always renders corner flourish painters', (tester) async {
-      await tester.pumpWidget(_wrap(SizedBox(
-        width: 200,
-        height: 260,
-        child: HubCard(
-          glyph: WirdGlyph.scroll,
-          title: 'Surah Index',
-          description: 'Full list',
-          ctaLabel: 'Index list',
-          onTap: () {},
-        ),
-      )));
-      // Flourishes are now universal (no opt-in): 4 corner painters +
-      // 1 WirdIcon CustomPaint render as CustomPaint descendants.
-      expect(find.byType(CustomPaint), findsWidgets);
     });
   });
 
   group('HubCardGrid', () {
-    testWidgets('lays children out in a GridView', (tester) async {
+    testWidgets('lays children out two per row', (tester) async {
       await tester.pumpWidget(_wrap(SizedBox(
         width: 400,
         height: 400,
@@ -85,7 +71,9 @@ void main() {
           Container(key: const Key('b')),
         ]),
       )));
-      expect(find.byType(GridView), findsOneWidget);
+      expect(find.byType(IntrinsicHeight), findsOneWidget);
+      expect(tester.getTopLeft(find.byKey(const Key('a'))).dy,
+          tester.getTopLeft(find.byKey(const Key('b'))).dy);
       expect(find.byKey(const Key('a')), findsOneWidget);
       expect(find.byKey(const Key('b')), findsOneWidget);
     });
@@ -113,9 +101,9 @@ void main() {
       expect(find.textContaining('Reference:'), findsOneWidget);
       expect(find.textContaining('Bukhari 1'), findsOneWidget);
 
-      await tester.tap(find.byIcon(Icons.share_outlined));
+      await tester.tap(findSymbol(WirdSymbol.share));
       await tester.tap(find.byIcon(Icons.bookmark_border));
-      await tester.tap(find.byIcon(Icons.play_arrow));
+      await tester.tap(findSymbol(WirdSymbol.play));
       expect(shared, isTrue);
       expect(bookmarked, isTrue);
       expect(played, isTrue);
@@ -127,7 +115,7 @@ void main() {
         title: 'No audio hadith',
         teaser: 'Teaser text.',
       )));
-      expect(find.byIcon(Icons.play_arrow), findsNothing);
+      expect(findSymbol(WirdSymbol.play), findsNothing);
     });
   });
 

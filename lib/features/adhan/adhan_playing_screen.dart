@@ -5,7 +5,9 @@ import 'package:go_router/go_router.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:wird/l10n/gen/app_localizations.dart';
 
+import '../../core/audio/adhan_player.dart';
 import '../../shared/glass/glass.dart';
+import '../../shared/ui/app_icon.dart';
 
 /// Full-screen adhan player opened when an adhan notification fires (U9).
 /// The adhan plays through an in-app [AudioPlayer] — rather than as the
@@ -24,7 +26,7 @@ class AdhanPlayingScreen extends StatefulWidget {
 }
 
 class _AdhanPlayingScreenState extends State<AdhanPlayingScreen> {
-  final _player = AudioPlayer();
+  final _player = newAdhanPlayer();
   StreamSubscription<PlayerState>? _sub;
 
   @override
@@ -38,7 +40,7 @@ class _AdhanPlayingScreenState extends State<AdhanPlayingScreen> {
       if (s.processingState == ProcessingState.completed) _stopAndClose();
     });
     try {
-      await _player.setAsset('assets/audio/adhan.ogg');
+      await loadAdhan(_player);
       await _player.play();
     } catch (_) {
       // If audio can't load, don't strand the user on a silent screen.
@@ -80,7 +82,7 @@ class _AdhanPlayingScreenState extends State<AdhanPlayingScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.mosque_rounded, size: 96, color: scheme.primary),
+              AppIcon(WirdSymbol.prayerTimes, size: 96, color: scheme.primary),
               const SizedBox(height: 24),
               Text(
                 widget.salahLabel == null
@@ -104,7 +106,7 @@ class _AdhanPlayingScreenState extends State<AdhanPlayingScreen> {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.stop_rounded),
+                      const AppIcon(WirdSymbol.stop),
                       const SizedBox(width: 8),
                       Text(l.commonStop),
                     ],

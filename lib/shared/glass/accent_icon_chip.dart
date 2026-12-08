@@ -18,13 +18,16 @@ class AccentIconChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final accent = color ?? Theme.of(context).colorScheme.primary;
+    final scheme = Theme.of(context).colorScheme;
+    final accent = color ?? scheme.primary;
     return Container(
       width: size,
       height: size,
       decoration: BoxDecoration(
-        color: accent.withValues(alpha: 0.14),
-        shape: BoxShape.circle,
+        color: color == null
+            ? scheme.primaryContainer
+            : accent.withValues(alpha: 0.14),
+        borderRadius: BorderRadius.circular(size * 0.3),
       ),
       child: Icon(icon, color: accent, size: size * 0.55),
     );

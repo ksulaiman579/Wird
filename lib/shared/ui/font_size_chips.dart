@@ -4,7 +4,11 @@ import 'package:flutter/material.dart';
 /// cards, M23 design spec). Purely presentational — [onIncrease]/
 /// [onDecrease] are wired to whatever text-scale state the screen owns.
 class FontSizeChips extends StatelessWidget {
-  const FontSizeChips({super.key, required this.onIncrease, required this.onDecrease});
+  const FontSizeChips({
+    super.key,
+    required this.onIncrease,
+    required this.onDecrease,
+  });
 
   final VoidCallback onIncrease;
   final VoidCallback onDecrease;
@@ -27,12 +31,20 @@ class FontSizeChips extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular(8),
       child: Container(
+        constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+        alignment: Alignment.center,
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
         decoration: BoxDecoration(
-          color: theme.colorScheme.secondary.withValues(alpha: 0.14),
+          color: theme.colorScheme.primaryContainer,
           borderRadius: BorderRadius.circular(8),
         ),
-        child: Text(label, style: theme.textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w700)),
+        child: Text(
+          label,
+          textDirection: TextDirection.ltr,
+          style: theme.textTheme.labelMedium?.copyWith(
+            fontWeight: FontWeight.w700,
+          ),
+        ),
       ),
     );
   }

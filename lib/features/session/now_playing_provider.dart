@@ -25,4 +25,6 @@ class NowPlayingNotifier extends Notifier<NowPlayingMeta?> {
 }
 
 final nowPlayingMetaProvider =
-    NotifierProvider<NowPlayingNotifier, NowPlayingMeta?>(NowPlayingNotifier.new);
+    NotifierProvider<NowPlayingNotifier, NowPlayingMeta?>(
+      NowPlayingNotifier.new,
+    );

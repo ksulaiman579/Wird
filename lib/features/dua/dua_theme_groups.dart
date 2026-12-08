@@ -17,11 +17,11 @@ class DuaThemeGroup {
   final List<String> categoryIds;
 }
 
-List<String> _ids(List<int> numbers) =>
-    [for (final n in numbers) 'hm-cat-$n'];
+List<String> _ids(List<int> numbers) => [for (final n in numbers) 'hm-cat-$n'];
 
-List<int> _range(int first, int last) =>
-    [for (var n = first; n <= last; n++) n];
+List<int> _range(int first, int last) => [
+  for (var n = first; n <= last; n++) n,
+];
 
 final duaThemeGroups = <DuaThemeGroup>[
   DuaThemeGroup(
@@ -45,21 +45,34 @@ final duaThemeGroups = <DuaThemeGroup>[
     categoryIds: _ids([
       ..._range(34, 41),
       ..._range(43, 46),
-      82, 88, 92, 94, 122, 124, 125, 126, 128,
+      82,
+      88,
+      92,
+      94,
+      122,
+      124,
+      125,
+      126,
+      128,
     ]),
   ),
   DuaThemeGroup(
     id: 'food-social-family',
     title: 'Food, family & social life',
     categoryIds: _ids([
-      47, 48,
+      47,
+      48,
       ..._range(68, 73),
       ..._range(75, 81),
       ..._range(83, 87),
       ..._range(89, 91),
-      93, 106, 108, 109,
+      93,
+      106,
+      108,
+      109,
       ..._range(112, 114),
-      123, 127,
+      123,
+      127,
     ]),
   ),
   DuaThemeGroup(

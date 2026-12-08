@@ -175,3 +175,82 @@ class TasbihSessions extends Table {
   IntColumn get completedCount => integer()();
   DateTimeColumn get completedAt => dateTime()();
 }
+
+// ---------------------------------------------------------------------------
+// Learning programmes (brief v4, schema 9). A programme is the user's own
+// mix of Quran, Hadith and Dua items with a separate daily amount per track.
+// Completed programmes are kept (status = completed), never deleted, so
+// history and achievements survive starting a new one.
+// ---------------------------------------------------------------------------
+
+class Programmes extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get name => text()();
+  TextColumn get kind => text()(); // guided | custom
+  TextColumn get curriculumId => text().nullable()(); // for guided programmes
+  TextColumn get status =>
+      text().withDefault(const Constant('active'))(); // active | paused | completed
+  IntColumn get studyDaysMask =>
+      integer().withDefault(const Constant(127))(); // bit 0 = Monday … bit 6 = Sunday
+  IntColumn get minutesPerDay => integer().nullable()();
+  TextColumn get preferredTime => text().nullable()(); // HH:mm
+  DateTimeColumn get createdAt => dateTime()();
+  DateTimeColumn get completedAt => dateTime().nullable()();
+  TextColumn get summaryJson => text().nullable()(); // completion summary
+}
+
+/// Per-track settings inside a programme (one row per enabled track).
+class ProgrammeTracks extends Table {
+  IntColumn get programmeId => integer().references(Programmes, #id)();
+  TextColumn get track => text()(); // quran | hadith | dua
+  IntColumn get dailyNewTarget => integer()(); // new units per study day
+  BoolColumn get paused => boolean().withDefault(const Constant(false))();
+
+  @override
+  Set<Column> get primaryKey => {programmeId, track};
+}
+
+/// The exact items the user chose, in their order. Removing an item marks it
+/// `removed` instead of deleting it, so its history stays.
+@TableIndex(name: 'programme_items_prog', columns: {#programmeId, #position})
+class ProgrammeItems extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get programmeId => integer().references(Programmes, #id)();
+  TextColumn get track => text()(); // quran | hadith | dua
+  TextColumn get contentKey => text()(); // same keys as SrsItems (q:2:255, h:nawawi:1, hm-12)
+  IntColumn get position => integer()();
+  IntColumn get workloadUnits => integer()(); // length-based effort estimate (words)
+  TextColumn get status => text().withDefault(
+      const Constant('pending'))(); // pending | learning | learned | removed
+  DateTimeColumn get addedAt => dateTime()();
+}
+
+/// Item-level performance: one row per practice attempt (recall, recitation,
+/// meaning question). Feeds adaptive pacing and the per-track trackers.
+@TableIndex(name: 'item_attempts_key', columns: {#contentKey, #at})
+class ItemAttempts extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get track => text()(); // quran | hadith | dua
+  TextColumn get contentKey => text()();
+  DateTimeColumn get at => dateTime()();
+  TextColumn get kind => text()(); // recall | recite | meaning | delayed_recall
+  RealColumn get accuracy => real()(); // 0..1
+  IntColumn get hintsUsed => integer().withDefault(const Constant(0))();
+  IntColumn get tries => integer().withDefault(const Constant(1))();
+  IntColumn get durationMs => integer().nullable()();
+  TextColumn get confidence => text().nullable()(); // high | medium | low (recitation)
+  IntColumn get userDifficulty => integer().nullable()(); // 1 easy … 3 hard
+}
+
+/// Shabab Us Sunnah: where the user stopped, bookmarks and a short note.
+class ShababProgress extends Table {
+  TextColumn get videoId => text()();
+  IntColumn get positionSec => integer().withDefault(const Constant(0))();
+  IntColumn get durationSec => integer().nullable()();
+  BoolColumn get bookmarked => boolean().withDefault(const Constant(false))();
+  TextColumn get note => text().nullable()();
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column> get primaryKey => {videoId};
+}

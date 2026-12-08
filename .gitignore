@@ -111,3 +111,7 @@ tool/supabase_upload/
 
 # Local archive (notes backups, design refs)
 /_archive/
+
+# native build cache of local plugin copies
+packages/**/.cxx/
+packages/**/build/

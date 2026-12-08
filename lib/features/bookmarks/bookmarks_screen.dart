@@ -1,3 +1,4 @@
+import '../../shared/ui/loading_skeleton.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -9,6 +10,8 @@ import '../../core/db/database.dart';
 import '../../core/l10n/format.dart';
 import '../../shared/glass/glass.dart';
 import '../hadith_reader/hadith_l10n.dart';
+import '../../shared/ui/app_icon.dart';
+import '../../shared/ui/state_view.dart';
 
 /// Every bookmarked ayah and hadith in one list (audit WQA-018 — they
 /// could be saved from the readers but were listed nowhere).
@@ -28,15 +31,10 @@ class BookmarksScreen extends ConsumerWidget {
     return GlassScaffold(
       appBar: GlassAppBar(title: Text(l.bookmarksTitle)),
       body: async.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text(l.commonFailedToLoad('$e'))),
+        loading: () => const LoadingSkeleton(),
+        error: (e, _) => StateView(kind: StateKind.error, message: l.commonFailedToLoad('$e')),
         data: (items) => items.isEmpty
-            ? Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(32),
-                  child: Text(l.bookmarksEmpty, textAlign: TextAlign.center),
-                ),
-              )
+            ? StateView(kind: StateKind.emptyBookmarks, message: l.bookmarksEmpty)
             : ListView(
                 padding: const EdgeInsets.all(16),
                 children: [for (final b in items) _BookmarkTile(bookmark: b)],
@@ -69,7 +67,7 @@ class _BookmarkTile extends ConsumerWidget {
         onTap: () => _open(context, ref, parts),
         child: Row(
           children: [
-            Icon(isQuran ? Icons.menu_book_rounded : Icons.auto_stories_rounded,
+            AppIcon(isQuran ? WirdSymbol.quran : WirdSymbol.read,
                 color: Theme.of(context).colorScheme.primary),
             const SizedBox(width: 12),
             Expanded(

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 24 24" role="img" aria-label="Wird leaf icon" >
+<defs>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C5A66A"/><stop offset="1" stop-color="#E4CF9E"/></linearGradient>
+</defs>
+<g fill="none" stroke="#174A3A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 3.5C10 3 4 7.5 4 14a6.5 6.5 0 0 0 6.5 6.5c6.5 0 11-6 10-17z"/><path d="M3 21c4-5 8-8 14-12"/></g>
+</svg>

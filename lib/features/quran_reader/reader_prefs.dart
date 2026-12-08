@@ -22,6 +22,7 @@ class ReaderPrefs {
     this.autoPlayOnNavigate = true,
     this.mushafMode = false,
     this.showTajweed = false,
+    this.lineHeight = 2.1,
   });
 
   final bool showTranslation;
@@ -45,6 +46,9 @@ class ReaderPrefs {
   /// Highlight Tajweed & color-code waqf (stop) marks (Item 5.4).
   final bool showTajweed;
 
+  /// Line spacing for the Arabic text (multiple of the font size).
+  final double lineHeight;
+
   ReaderPrefs copyWith({
     bool? showTranslation,
     bool? showTransliteration,
@@ -61,6 +65,7 @@ class ReaderPrefs {
     bool? autoPlayOnNavigate,
     bool? mushafMode,
     bool? showTajweed,
+    double? lineHeight,
   }) {
     return ReaderPrefs(
       showTranslation: showTranslation ?? this.showTranslation,
@@ -75,6 +80,7 @@ class ReaderPrefs {
       autoPlayOnNavigate: autoPlayOnNavigate ?? this.autoPlayOnNavigate,
       mushafMode: mushafMode ?? this.mushafMode,
       showTajweed: showTajweed ?? this.showTajweed,
+      lineHeight: lineHeight ?? this.lineHeight,
     );
   }
 
@@ -90,6 +96,7 @@ class ReaderPrefs {
         'autoPlayOnNavigate': autoPlayOnNavigate,
         'mushafMode': mushafMode,
         'showTajweed': showTajweed,
+        'lineHeight': lineHeight,
       };
 
   factory ReaderPrefs.fromJson(Map<String, dynamic> json) {
@@ -105,6 +112,7 @@ class ReaderPrefs {
       autoPlayOnNavigate: json['autoPlayOnNavigate'] as bool? ?? true,
       mushafMode: json['mushafMode'] as bool? ?? false,
       showTajweed: json['showTajweed'] as bool? ?? false,
+      lineHeight: (json['lineHeight'] as num?)?.toDouble() ?? 2.1,
     );
   }
 }

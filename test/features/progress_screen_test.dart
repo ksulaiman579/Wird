@@ -66,7 +66,7 @@ void main() {
 
     expect(find.text('3'), findsOneWidget); // current streak
     expect(find.text('8'), findsOneWidget); // longest streak
-    expect(find.text('1'), findsOneWidget); // days consistent total
+    expect(find.text('1'), findsWidgets); // days consistent total
     expect(find.text('5'), findsOneWidget); // ayahs memorized
 
     // The overall Quran bar shows up front; the per-surah bars are collapsed

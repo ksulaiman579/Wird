@@ -88,6 +88,15 @@ class AudioDownloadManager implements AudioDownloads {
     // Persist task records so pause/resume/delete can find the tasks again
     // (they were never tracked, so those actions did nothing).
     unawaited(FileDownloader().trackTasks().catchError((_) => FileDownloader()));
+    // At most 8 files at once (6 per host). Measured 2026-11-27 on 30
+    // everyayah files: 1 at a time 28 s, 4 → 7.5 s, 8 → 4.1 s. Without a
+    // cap a whole-juz download queued hundreds at once and risked server
+    // throttling. See docs/wird2/DOWNLOADS.md.
+    unawaited(FileDownloader()
+        .configure(globalConfig: [
+          (Config.holdingQueue, (8, 6, null)),
+        ])
+        .then((_) {}, onError: (_) {}));
   }
 
   final AppDatabase _db;

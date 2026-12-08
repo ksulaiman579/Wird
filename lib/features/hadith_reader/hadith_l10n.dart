@@ -16,6 +16,7 @@ String hadithCollectionName(BuildContext context, String collection) {
     'nasai' => l.hadithNameNasai,
     'ibnmajah' => l.hadithNameIbnmajah,
     'malik' => l.hadithNameMalik,
+    'hadeethenc' => l.hadithNameHadeethenc,
     'nawawi' => l.hadithNawawiTitle,
     _ => hadithCollections[collection] ?? collection,
   };
@@ -31,6 +32,7 @@ String hadithCollectionDescription(BuildContext context, String collection) {
     'nasai' => l.hadithDescNasai,
     'ibnmajah' => l.hadithDescIbnmajah,
     'malik' => l.hadithDescMalik,
+    'hadeethenc' => l.hadithDescHadeethenc,
     _ => hadithCollectionDescriptions[collection] ?? '',
   };
 }

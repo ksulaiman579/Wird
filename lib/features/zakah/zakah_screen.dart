@@ -8,6 +8,7 @@ import '../../core/zakah/zakah_calculator.dart';
 import '../../core/zakah/zakah_notes.dart';
 import '../../core/zakah/zakah_prefs.dart';
 import '../../shared/glass/glass.dart';
+import '../../shared/ui/app_icon.dart';
 
 /// The forms of Zakah a user can turn on. Cash / metals / business /
 /// investments all feed one pooled 2.5% monetary calculation; agriculture,
@@ -234,7 +235,7 @@ class _ZakahScreenState extends State<ZakahScreen> {
             contentPadding: EdgeInsets.zero,
             title: Text(AppLocalizations.of(context).zakahCurrency),
             subtitle: Text('${_currency.code} — ${_currency.name}'),
-            trailing: const Icon(Icons.chevron_right),
+            trailing: const AppIcon(WirdSymbol.chevronRight),
             onTap: _pickCurrency,
           ),
           const SizedBox(height: 4),
@@ -474,7 +475,7 @@ class _NoteBox extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.info_outline, size: 18, color: scheme.primary),
+          AppIcon(WirdSymbol.info, size: 18, color: scheme.primary),
           const SizedBox(width: 8),
           Expanded(
             child: Text(text, style: Theme.of(context).textTheme.bodySmall),

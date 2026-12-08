@@ -17,7 +17,9 @@ Future<void> recordTasbihSession(
   required int targetCount,
   required int completedCount,
 }) {
-  return db.into(db.tasbihSessions).insert(
+  return db
+      .into(db.tasbihSessions)
+      .insert(
         TasbihSessionsCompanion.insert(
           presetLabel: presetLabel,
           targetCount: targetCount,

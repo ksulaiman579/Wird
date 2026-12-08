@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><defs>
+    <linearGradient id="emerald" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#28694F"/><stop offset=".52" stop-color="#174A3A"/><stop offset="1" stop-color="#0D3027"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0C6"/><stop offset=".48" stop-color="#DDB96F"/><stop offset="1" stop-color="#A87935"/></linearGradient>
+    <linearGradient id="goldFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0C6"/><stop offset=".48" stop-color="#D9B66F"/><stop offset="1" stop-color="#A87935"/></linearGradient>
+    <linearGradient id="ivory" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFCF3"/><stop offset="1" stop-color="#E9DDC2"/></linearGradient>
+    </defs><rect x="128" y="112" width="256" height="288" rx="28" fill="#F7F6F0" stroke="url(#gold)" stroke-width="12"/><path d="M174 185H338M174 251H338M174 317H338" stroke="#8FAF9B" stroke-width="11" stroke-linecap="round"/><circle cx="155" cy="185" r="11" fill="#174A3A"/><circle cx="155" cy="251" r="11" fill="#174A3A"/><circle cx="155" cy="317" r="11" fill="#174A3A"/><path d="M275 98L302 125L355 72" stroke="#C5A66A" stroke-width="13" fill="none" stroke-linecap="round"/></svg>

@@ -1,4 +1,7 @@
+import '../../shared/ui/loading_skeleton.dart';
 import 'package:flutter/material.dart';
+
+import 'track_cards.dart';
 import 'package:wird/l10n/gen/app_localizations.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -7,6 +10,7 @@ import '../../core/l10n/dates.dart';
 import '../../shared/glass/glass.dart';
 import 'progress_providers.dart';
 import '../../core/calendar_math.dart';
+import '../../shared/ui/state_view.dart';
 
 class ProgressScreen extends ConsumerWidget {
   const ProgressScreen({super.key});
@@ -18,8 +22,8 @@ class ProgressScreen extends ConsumerWidget {
     return GlassScaffold(
       appBar: GlassAppBar(title: Text(AppLocalizations.of(context).progressTitle)),
       body: statsAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, stack) => Center(child: Text(AppLocalizations.of(context).commonFailedToLoad('$error'))),
+        loading: () => const LoadingSkeleton(),
+        error: (error, stack) => StateView(kind: StateKind.error, message: AppLocalizations.of(context).commonFailedToLoad('$error')),
         data: (stats) => ListView(
           children: [
             GlassCard(
@@ -134,6 +138,7 @@ class ProgressScreen extends ConsumerWidget {
                 ),
               ),
             ],
+            const TrackCards(),
           ],
         ),
       ),
@@ -170,7 +175,11 @@ class _CoverageBar extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
         children: [
-          SizedBox(width: 80, child: Text(coverage.label, overflow: TextOverflow.ellipsis)),
+          SizedBox(width: 80, child: Text(
+              coverage.juz == null
+                  ? coverage.label
+                  : '${AppLocalizations.of(context).commonJuzWord} ${coverage.juz}',
+              overflow: TextOverflow.ellipsis)),
           Expanded(
             child: ClipRRect(
               borderRadius: BorderRadius.circular(4),

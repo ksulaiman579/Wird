@@ -27,6 +27,13 @@ final nawawiTitlesProvider =
   return _loadLangMap('assets/data/hadith_nawawi_titles.json');
 });
 
+/// Our short explanation of each Nawawi hadith per app language:
+/// id -> {lang: summary}. English is the model's own `summary`.
+final nawawiSummariesProvider =
+    FutureProvider<Map<String, Map<String, String>>>((ref) async {
+  return _loadLangMap('assets/data/hadith_nawawi_summary.json');
+});
+
 Future<Map<String, Map<String, String>>> _loadLangMap(String path) async {
   try {
     final raw = jsonDecode(await rootBundle.loadString(path))

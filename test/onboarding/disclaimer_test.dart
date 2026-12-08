@@ -9,8 +9,9 @@ import 'package:wird/core/db/database.dart';
 import 'package:wird/features/onboarding/onboarding_screen.dart';
 
 void main() {
-  testWidgets('first-boot offline disclaimer shows once, then is dismissed',
-      (tester) async {
+  testWidgets(
+      'first setup screen shows the offline note inline, with no popup '
+      '(WQA-012)', (tester) async {
     SharedPreferences.setMockInitialValues({});
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
@@ -18,21 +19,18 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [appDatabaseProvider.overrideWithValue(db)],
-        child: const MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: OnboardingScreen()),
+        child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: OnboardingScreen(),
+        ),
       ),
     );
-    await tester.pump(); // let the post-frame callback fire
+    await tester.pump();
     await tester.pump();
 
-    expect(find.text('Welcome — a quick note'), findsWidgets);
-    expect(find.textContaining('fully offline'), findsWidgets);
-
-    await tester.tap(find.widgetWithText(FilledButton, 'Got it'));
-    await tester.pumpAndSettle();
-
-    // Dialog dismissed and won't show again (flag persisted).
-    expect(find.widgetWithText(FilledButton, 'Got it'), findsNothing);
-    final prefs = await SharedPreferences.getInstance();
-    expect(prefs.getBool('offline_disclaimer_seen'), isTrue);
+    expect(find.textContaining('fully offline'), findsOneWidget);
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(find.text('Welcome — a quick note'), findsNothing);
   });
 }

@@ -3,16 +3,13 @@ import 'package:wird/l10n/gen/app_localizations.dart';
 
 import 'package:go_router/go_router.dart';
 
-import '../../core/adhkar/adhkar_window.dart';
+import '../../shared/widgets/app_shell.dart' show TabScroll;
 import '../../shared/glass/glass.dart';
 import '../../shared/ui/ui.dart';
+import '../shabab/shabab_catalogue.dart' show shababLanguages;
 
-/// The "Explore" tab (M23.2, expanded in M23.4) — the renders' hub-page
-/// pattern (search bar + sectioned card grids) over the app's standalone
-/// destinations that don't own a bottom-nav slot: a global search, Duas &
-/// Adhkar, Hadith collections, the tools (Zakah/Qibla/Tasbih), and
-/// time-aware reminders. Duas also keeps its own tab per the user's
-/// decision — this is an additional entry point, not the only one.
+/// The "Explore" tab (Wird 2.0): search, then study resources, dhikr
+/// tools and calculators. Quran, Hadith and Duas live in the Read tab.
 class ExploreHubScreen extends StatelessWidget {
   const ExploreHubScreen({super.key});
 
@@ -20,105 +17,63 @@ class ExploreHubScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     return GlassScaffold(
-      appBar: GlassAppBar(title: Text(l.exploreTitle)),
+      appBar: GlassAppBar(
+        largeTitleScroll: TabScroll.of(context, 2),
+        title: Text(l.exploreTitle),
+      ),
       contentPadding: EdgeInsets.zero,
+      scrollUnderBars: true,
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        controller: TabScroll.of(context, 2),
+        padding: EdgeInsets.fromLTRB(
+          16,
+          16,
+          16,
+          16 + GlassScaffold.bottomBarInset(context),
+        ),
         children: [
+          LargeTitle(l.exploreTitle),
           // Cream rounded search field per the renders' "Resource
           // Explorer" — tapping it opens the global search screen (a real
           // field there; this is a lightweight launcher so the hub itself
           // stays a simple scroll).
           _SearchLauncher(onTap: () => context.push('/search')),
-          SectionHeader(l.exploreSectionDuasAdhkar),
-          HubCardGrid(
-            children: [
-              HubCard(
-                glyph: WirdGlyph.misbaha,
-                title: l.exploreDailyAdhkarTitle,
-                description: l.exploreDailyAdhkarDesc,
-                ctaLabel: l.commonOpen,
-                onTap: () => context
-                    .push('/adhkar/${adhkarPeriodFor(DateTime.now()).name}'),
-              ),
-              HubCard(
-                glyph: WirdGlyph.palms,
-                title: l.exploreDuaCollectionsTitle,
-                description: l.exploreDuaCollectionsDesc,
-                ctaLabel: l.commonBrowse,
-                onTap: () => context.go('/duas'),
-              ),
-            ],
-          ),
           SectionHeader(l.exploreSectionStudy),
           HubCardGrid(
             children: [
               HubCard(
                 glyph: WirdGlyph.book,
-                title: l.khatmahTitle,
-                description: l.khatmahDesc,
-                ctaLabel: l.commonOpen,
-                onTap: () => context.push('/khatmah'),
-              ),
-              HubCard(
-                glyph: WirdGlyph.scroll,
-                title: l.hadithCollectionsTitle,
-                description: l.exploreHadithDesc,
-                ctaLabel: l.commonBrowse,
-                onTap: () => context.push('/hadith'),
-              ),
-              HubCard(
-                glyph: WirdGlyph.book,
+                symbol: WirdSymbol.library,
+                art: 'explore_icons/knowledge_library',
                 title: l.knowledgeLibraryTitle,
                 description: l.exploreKnowledgeDesc,
                 ctaLabel: l.commonExplore,
                 onTap: () => context.push('/knowledge'),
               ),
               HubCard(
-                glyph: WirdGlyph.minaret,
-                title: l.alManhajTitle,
-                description: l.moreAlManhajDesc,
+                glyph: WirdGlyph.book,
+                symbol: WirdSymbol.calendarCheck,
+                art: 'explore_icons/khatmah_plan',
+                title: l.khatmahTitle,
+                description: l.khatmahDesc,
                 ctaLabel: l.commonOpen,
-                onTap: () => context.push('/almanhaj'),
+                onTap: () => context.push('/khatmah'),
               ),
-            ],
-          ),
-          SectionHeader(l.exploreSectionCalcNavigate),
-          HubCardGrid(
-            children: [
-              HubCard(
-                glyph: WirdGlyph.scale,
-                title: l.zakahTitle,
-                description: l.exploreZakahDesc,
-                ctaLabel: l.exploreCalculate,
-                onTap: () => context.push('/zakah'),
-              ),
-              HubCard(
-                glyph: WirdGlyph.compass,
-                title: l.qiblaTitle,
-                description: l.exploreQiblaDesc,
-                ctaLabel: l.exploreFindQibla,
-                onTap: () => context.push('/qibla'),
-              ),
-            ],
-          ),
-          SectionHeader(l.exploreSectionReminders),
-          HubCardGrid(
-            children: [
-              HubCard(
-                glyph: WirdGlyph.minaret,
-                title: l.exploreMorningAdhkarTitle,
-                description: l.exploreMorningAdhkarDesc,
-                ctaLabel: l.exploreRecite,
-                onTap: () => context.push('/adhkar/morning'),
-              ),
-              HubCard(
-                glyph: WirdGlyph.minaret,
-                title: l.exploreEveningAdhkarTitle,
-                description: l.exploreEveningAdhkarDesc,
-                ctaLabel: l.exploreRecite,
-                onTap: () => context.push('/adhkar/evening'),
-              ),
+              // Al-Manhaj is hidden until it launches (review 2026-12-07).
+              // English channel for English, Bangla channel for Bengali;
+              // other languages don't have Shabab content.
+              if (shababLanguages.contains(
+                Localizations.localeOf(context).languageCode,
+              ))
+                HubCard(
+                  glyph: WirdGlyph.book,
+                  symbol: WirdSymbol.play,
+                  art: 'reading/recitation_audio',
+                  title: l.shababTitle,
+                  description: l.shababSubtitle,
+                  ctaLabel: l.commonOpen,
+                  onTap: () => context.push('/shabab'),
+                ),
             ],
           ),
           SectionHeader(l.exploreSectionDhikr),
@@ -126,6 +81,8 @@ class ExploreHubScreen extends StatelessWidget {
             children: [
               HubCard(
                 glyph: WirdGlyph.misbaha,
+                symbol: WirdSymbol.tasbih,
+                art: 'tasbih/tasbih_beads',
                 title: l.exploreTasbihTitle,
                 description: l.exploreTasbihDesc,
                 ctaLabel: l.exploreOpenTasbih,
@@ -133,10 +90,34 @@ class ExploreHubScreen extends StatelessWidget {
               ),
               HubCard(
                 glyph: WirdGlyph.book,
+                symbol: WirdSymbol.names99,
+                art: 'explore_icons/names_medallion',
                 title: l.namesOfAllahTitle,
                 description: l.exploreNamesDesc,
                 ctaLabel: l.exploreOpenNames,
                 onTap: () => context.push('/asma'),
+              ),
+            ],
+          ),
+          SectionHeader(l.exploreSectionCalcNavigate),
+          HubCardGrid(
+            children: [
+              HubCard(
+                glyph: WirdGlyph.compass,
+                symbol: WirdSymbol.qibla,
+                art: 'explore_icons/qibla_compass',
+                title: l.qiblaTitle,
+                description: l.exploreQiblaDesc,
+                ctaLabel: l.exploreFindQibla,
+                onTap: () => context.push('/qibla'),
+              ),
+              HubCard(
+                glyph: WirdGlyph.scale,
+                art: 'explore_icons/zakah_calculator',
+                title: l.zakahTitle,
+                description: l.exploreZakahDesc,
+                ctaLabel: l.exploreCalculate,
+                onTap: () => context.push('/zakah'),
               ),
             ],
           ),
@@ -159,12 +140,16 @@ class _SearchLauncher extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       child: Row(
         children: [
-          Icon(Icons.search_rounded, color: theme.colorScheme.secondary),
+          AppIcon(WirdSymbol.search, color: theme.colorScheme.onSurfaceVariant),
           const SizedBox(width: 12),
-          Text(
-            AppLocalizations.of(context).exploreSearchHint,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
+          Expanded(
+            child: Text(
+              AppLocalizations.of(context).exploreSearchHint,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
             ),
           ),
         ],

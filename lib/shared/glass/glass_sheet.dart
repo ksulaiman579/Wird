@@ -3,6 +3,7 @@ import 'dart:ui' show ImageFilter;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show KeyDownEvent, LogicalKeyboardKey;
 
+import '../../core/look_feel.dart';
 import '../../core/theme/app_theme.dart';
 
 /// Shows a modal bottom sheet with the app's glass styling. Use this instead
@@ -13,12 +14,51 @@ Future<T?> showGlassSheet<T>({
   required WidgetBuilder builder,
   bool isScrollControlled = false,
 }) {
-  return showModalBottomSheet<T>(
-    context: context,
-    isScrollControlled: isScrollControlled,
-    backgroundColor: Colors.transparent,
+  final nav = Navigator.of(context);
+  return nav.push(_BlurSheetRoute<T>(
+    blur: LookFeelScope.blurOf(context),
     builder: (context) => _GlassSheetBody(builder: builder),
-  );
+    isScrollControlled: isScrollControlled,
+    capturedThemes: InheritedTheme.capture(from: context, to: nav.context),
+    barrierLabel: MaterialLocalizations.of(context).scrimOnTapHint(
+        MaterialLocalizations.of(context).bottomSheetLabel),
+    backgroundColor: Colors.transparent,
+    showDragHandle: false,
+    useSafeArea: true,
+  ));
+}
+
+/// A bottom sheet whose backdrop softly blurs the page behind it (when the
+/// Look & feel blur is on), like an iPhone sheet. Drag down to close.
+class _BlurSheetRoute<T> extends ModalBottomSheetRoute<T> {
+  _BlurSheetRoute({
+    required this.blur,
+    required super.builder,
+    required super.isScrollControlled,
+    super.capturedThemes,
+    super.barrierLabel,
+    super.backgroundColor,
+    super.showDragHandle,
+    super.useSafeArea,
+  });
+
+  final bool blur;
+
+  @override
+  Widget buildModalBarrier() {
+    final barrier = super.buildModalBarrier();
+    if (!blur) return barrier;
+    return Stack(fit: StackFit.expand, children: [
+      AnimatedBuilder(
+        animation: animation!,
+        builder: (context, _) => BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 6 * animation!.value, sigmaY: 6 * animation!.value),
+          child: const SizedBox.expand(),
+        ),
+      ),
+      barrier,
+    ]);
+  }
 }
 
 class _GlassSheetBody extends StatelessWidget {

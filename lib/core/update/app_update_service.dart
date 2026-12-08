@@ -1,9 +1,11 @@
 import 'dart:convert';
+import '../build_flags.dart';
 import 'dart:io';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform, kIsWeb;
+import 'package:flutter/services.dart' show MethodChannel;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 import 'package:open_filex/open_filex.dart';
@@ -46,9 +48,13 @@ class UpdateInfo {
   final String? sha256;
 }
 
+/// Why an update download was refused; the UI shows a message per kind.
+enum UpdateFailure { network, corrupt, identity }
+
 class UpdateDownloadException implements Exception {
-  UpdateDownloadException(this.message);
+  UpdateDownloadException(this.message, [this.kind = UpdateFailure.corrupt]);
   final String message;
+  final UpdateFailure kind;
   @override
   String toString() => message;
 }
@@ -59,7 +65,9 @@ class AppUpdateService {
   final http.Client _client;
 
   bool get supportsInAppUpdate =>
-      !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+      !kStoreBuild &&
+      !kIsWeb &&
+      defaultTargetPlatform == TargetPlatform.android;
 
   /// Returns update details if the latest published build is newer than the
   /// installed one, else null (also null off-Android, on network error, or if
@@ -104,34 +112,69 @@ class AppUpdateService {
     String apkUrl, {
     void Function(double progress)? onProgress,
     String? expectedSha256,
+    int? expectedVersionCode,
   }) async {
     final dir = await getTemporaryDirectory();
-    final file = File('${dir.path}/wird-update.apk');
-    final resp = await _client
-        .send(http.Request('GET', Uri.parse(apkUrl)))
-        .timeout(const Duration(seconds: 30));
+    // One partial file per target version, so an interrupted download resumes
+    // instead of starting again (and never mixes two versions).
+    final file = File(
+      '${dir.path}/wird-update-${expectedVersionCode ?? 0}.apk.part',
+    );
+    var have = await file.exists() ? await file.length() : 0;
+    final req = http.Request('GET', Uri.parse(apkUrl));
+    if (have > 0) req.headers['Range'] = 'bytes=$have-';
+    final resp = await _client.send(req).timeout(const Duration(seconds: 30));
     // An error page must never reach the installer as an "APK" (M26.11).
-    if (resp.statusCode != 200) {
-      throw UpdateDownloadException('Download failed (HTTP ${resp.statusCode})');
+    if (resp.statusCode != 200 && resp.statusCode != 206) {
+      throw UpdateDownloadException(
+        'Download failed (HTTP ${resp.statusCode})',
+        UpdateFailure.network,
+      );
     }
-    final total = resp.contentLength ?? 0;
-    var received = 0;
+    final resumed = resp.statusCode == 206 && have > 0;
+    if (!resumed) have = 0;
+    final total = (resp.contentLength ?? 0) > 0
+        ? have + resp.contentLength!
+        : 0;
+    var received = have;
     final digestSink = _DigestSink();
     final hasher = sha256.startChunkedConversion(digestSink);
-    final sink = file.openWrite();
+    if (resumed) {
+      await for (final chunk in file.openRead()) {
+        hasher.add(chunk);
+      }
+    }
+    final sink = file.openWrite(
+      mode: resumed ? FileMode.append : FileMode.write,
+    );
     try {
-      // A stalled connection fails instead of hanging forever.
-      await for (final chunk
-          in resp.stream.timeout(const Duration(seconds: 30))) {
+      // A stalled connection fails instead of hanging forever; the partial
+      // file is kept so the next attempt resumes.
+      await for (final chunk in resp.stream.timeout(
+        const Duration(seconds: 30),
+      )) {
         sink.add(chunk);
         hasher.add(chunk);
         received += chunk.length;
         if (total > 0) onProgress?.call(received / total);
       }
+    } catch (e) {
+      await sink.close();
+      throw UpdateDownloadException(
+        'Download stopped: $e',
+        UpdateFailure.network,
+      );
     } finally {
       await sink.close();
     }
     hasher.close();
+
+    Future<void> reject(String why) async {
+      try {
+        await file.delete();
+      } catch (_) {}
+      throw UpdateDownloadException(why);
+    }
 
     final problem = verifyApkDownload(
       received: received,
@@ -140,17 +183,73 @@ class AppUpdateService {
       actualSha256: digestSink.value.toString(),
       expectedSha256: expectedSha256,
     );
-    if (problem != null) {
+    if (problem != null) return reject(problem);
+    final apk = File(file.path.replaceAll('.part', ''));
+    await file.rename(apk.path);
+    // Same app, newer version, same signing key - checked before the system
+    // installer opens, so the user gets a clear reason instead of a cryptic
+    // "app not installed".
+    try {
+      const ch = MethodChannel('wird/apk');
+      final installed = await ch.invokeMapMethod<String, dynamic>('installed');
+      final downloaded = await ch.invokeMapMethod<String, dynamic>('inspect', {
+        'path': apk.path,
+      });
+      final why = checkApkIdentity(
+        installed: installed,
+        downloaded: downloaded,
+        expectedVersionCode: expectedVersionCode,
+      );
+      if (why != null) {
+        try {
+          await apk.delete();
+        } catch (_) {}
+        throw UpdateDownloadException(why, UpdateFailure.identity);
+      }
+    } on UpdateDownloadException {
+      rethrow;
+    } catch (e) {
       try {
-        await file.delete();
+        await apk.delete();
       } catch (_) {}
-      throw UpdateDownloadException(problem);
+      throw UpdateDownloadException(
+        'Could not check the downloaded update',
+        UpdateFailure.identity,
+      );
     }
     await OpenFilex.open(
-      file.path,
+      apk.path,
       type: 'application/vnd.android.package-archive',
     );
   }
+}
+
+/// Compares the downloaded APK with the installed app. Returns a reason to
+/// refuse it, or null. Pure so it can be unit-tested.
+String? checkApkIdentity({
+  required Map<String, dynamic>? installed,
+  required Map<String, dynamic>? downloaded,
+  int? expectedVersionCode,
+}) {
+  if (installed == null) return 'Could not read the installed app';
+  if (downloaded == null) return 'Downloaded file is not a valid app';
+  if (downloaded['packageName'] != installed['packageName']) {
+    return 'Downloaded file is a different app';
+  }
+  final newCode = (downloaded['versionCode'] as num?)?.toInt() ?? 0;
+  final oldCode = (installed['versionCode'] as num?)?.toInt() ?? 0;
+  if (newCode <= oldCode) {
+    return 'Downloaded file is not newer than this version';
+  }
+  if (expectedVersionCode != null && newCode != expectedVersionCode) {
+    return 'Downloaded file is not the expected version';
+  }
+  final have = {...?(installed['certs'] as List?)?.cast<String>()};
+  final got = {...?(downloaded['certs'] as List?)?.cast<String>()};
+  if (have.isEmpty || got.isEmpty || have.intersection(got).isEmpty) {
+    return 'Downloaded file is signed by a different key';
+  }
+  return null;
 }
 
 /// Checks a finished APK download. Returns a reason it's unusable, or null.
@@ -186,13 +285,15 @@ class _DigestSink implements Sink<Digest> {
   void close() {}
 }
 
-final appUpdateServiceProvider =
-    Provider<AppUpdateService>((ref) => AppUpdateService());
+final appUpdateServiceProvider = Provider<AppUpdateService>(
+  (ref) => AppUpdateService(),
+);
 
 /// One-shot update check (cached for the session). Watch it to show a banner;
 /// `ref.refresh` it for a manual "check now".
-final updateCheckProvider =
-    FutureProvider<UpdateInfo?>((ref) => ref.watch(appUpdateServiceProvider).checkForUpdate());
+final updateCheckProvider = FutureProvider<UpdateInfo?>(
+  (ref) => ref.watch(appUpdateServiceProvider).checkForUpdate(),
+);
 
 /// update.json ABI key for this device ('arm64-v8a', 'armeabi-v7a',
 /// 'x86_64'), read from the Dart VM's platform string, or null.
@@ -223,7 +324,5 @@ Map<String, dynamic>? _abiEntry(Map<String, dynamic> json, String? key) {
   final apks = json['apks'];
   if (apks is! Map || key == null) return null;
   final entry = apks[key];
-  return entry is Map<String, dynamic> && entry['url'] is String
-      ? entry
-      : null;
+  return entry is Map<String, dynamic> && entry['url'] is String ? entry : null;
 }

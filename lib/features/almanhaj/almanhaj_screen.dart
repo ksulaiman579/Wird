@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/donations.dart';
 import '../../shared/glass/glass.dart';
+import '../../shared/ui/app_icon.dart';
 
 /// Al-Manhaj tab (M16.1) — a locked "coming soon" teaser for a structured
 /// Islamic-studies platform. Per Item 1.26 (accounts offline-only) there is
@@ -44,9 +45,9 @@ class AlManhajScreen extends StatelessWidget {
                 const SizedBox(height: 12),
                 Row(
                   children: [
-                    Icon(Icons.lock_clock_rounded,
+                    AppIcon(WirdSymbol.lock,
                         size: 18,
-                        color: Theme.of(context).colorScheme.secondary),
+                        color: Theme.of(context).colorScheme.primary),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 128 128" role="img" aria-label="Wird mark ink logo mark" >
+<defs>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C5A66A"/><stop offset="1" stop-color="#E4CF9E"/></linearGradient>
+</defs>
+<g stroke="#1D2B25" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M16 51 C31 42 48 44 64 57 C80 44 97 42 112 51 V97 C96 88 79 90 64 103 C49 90 32 88 16 97 Z"/>
+<path d="M64 57 V103"/>
+<path d="M64 45 C51 34 49 18 62 9 C75 20 77 34 64 45 Z" fill="url(#gold)" stroke="#C5A66A" stroke-width="3"/>
+<path d="M64 45 C63 38 64 32 68 27" stroke="#1D2B25" stroke-width="3"/>
+</g>
+</svg>

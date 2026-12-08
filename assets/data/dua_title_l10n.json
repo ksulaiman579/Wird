@@ -1,522 +1,1172 @@
 {
   "hm-cat-1": {
     "en": "Supplications for when you wake up",
-    "ar": "أذكار الاستيقاظ من النوم"
+    "ar": "أذكار الاستيقاظ من النوم",
+    "bn": "ঘুম থেকে জেগে উঠার সময়ের যিকিরসমূহ",
+    "ml": "ഉറക്കിൽ നിന്ന് ഉണരുമ്പോൾ ചൊല്ലേണ്ട ദിക്റുകൾ",
+    "hi": "नींद से जागने के अज़कार",
+    "fil": "Panalangin sa panahon ng pagkagising",
+    "ur": "نیند سے بیدار ہونے کی دعائیں"
   },
   "hm-cat-2": {
     "en": "Invocation when getting dressed",
-    "ar": "دعاء لبس الثوب"
+    "ar": "دعاء لبس الثوب",
+    "bn": "কাপড় পরিধানের দো‘আ",
+    "ml": "വസ്ത്രം അണിയുമ്പോൾ",
+    "hi": "कपड़ा पहनने की दुआ",
+    "fil": "Panalangin pagkasuot ng damit",
+    "ur": "عام لباس پہننے کی دعا"
   },
   "hm-cat-3": {
     "en": "Invocation when putting on new clothes",
-    "ar": "دعاء لبس الثوب الجديد"
+    "ar": "دعاء لبس الثوب الجديد",
+    "bn": "নতুন কাপড় পরিধানের দো‘আ",
+    "ml": "പുതു വസ്ത്രം ധരിക്കുമ്പോൾ",
+    "hi": "नया कपड़ा पहनने की दुआ",
+    "fil": "Panalangin kapag magsusuot ng bagong damit",
+    "ur": "نیا لباس پہننے کی دعا"
   },
   "hm-cat-4": {
     "en": "Invocations for someone who has put on new clothes",
-    "ar": "الدعاء لمن لبس ثوباً جديداً"
+    "ar": "الدعاء لمن لبس ثوباً جديداً",
+    "bn": "অপরকে নতুন কাপড় পরিধান করতে দেখলে তার জন্য দো‘আ",
+    "ml": "പുതു വസ്ത്രം ധരിച്ചവനു വേണ്ടിയുള്ള പ്രാർത്ഥന",
+    "hi": "नया कपड़ा पहनने वाले को दी जाने वाली दुआ",
+    "fil": "Panalanging babanggitin ng isang nakasuot ng bagong damit",
+    "ur": "نیا لباس پہننے والے کے لیے دعائیں"
   },
   "hm-cat-5": {
     "en": "What to say when undressing",
-    "ar": "ما يقول إذا وضع الثوب"
+    "ar": "ما يقول إذا وضع الثوب",
+    "bn": "কাপড় খুলে রাখার সময় কী বলবে",
+    "ml": "വസ്ത്രം അഴിക്കുമ്പോൾ",
+    "hi": "कपड़ा उतारने की दुआ",
+    "fil": "Ang babanggitin kapag maghuhubad ng damit",
+    "ur": "لباس اتارتے وقت کی دعا"
   },
   "hm-cat-6": {
     "en": "Invocation for entering the restroom",
-    "ar": "دعاء دخول الخلاء"
+    "ar": "دعاء دخول الخلاء",
+    "bn": "পায়খানায় প্রবেশের দো‘আ",
+    "ml": "വിസർജന സ്ഥലത്ത് പ്രവേശിക്കുമ്പോൾ",
+    "hi": "शौचालय जाने की दुआ",
+    "fil": "Ang Panalangin bago pumasok sa palikuran",
+    "ur": "بیت الخلا میں داخل ہونے کی دعا"
   },
   "hm-cat-7": {
     "en": "Invocation for leaving the restroom",
-    "ar": "دعاء الخروج من الخلاء"
+    "ar": "دعاء الخروج من الخلاء",
+    "bn": "পায়খানা থেকে বের হওয়ার দো‘আ",
+    "ml": "കക്കൂസിൽ നിന്ന് പുറത്തു വരുമ്പോൾ",
+    "hi": "शौचालय से निकलने की दुआ",
+    "fil": "Panalangin pagkatapos gamitin ang palikuran",
+    "ur": "بیت الخلا سے نکلنے کی دعا"
   },
   "hm-cat-8": {
     "en": "What to say before performing ablution",
-    "ar": "الذكر قبل الوضوء"
+    "ar": "الذكر قبل الوضوء",
+    "bn": "অযুর পূর্বে যিকির",
+    "ml": "വുദു ചെയ്യുന്നതിനു മുമ്പ്",
+    "hi": "वज़ू से पहले की दुआ",
+    "fil": "Ang babanggitin bago umpisahan ang pagwu-wudho’",
+    "ur": "وضو سے پہلے کی دعا"
   },
   "hm-cat-9": {
     "en": "What to say upon completing ablution",
-    "ar": "الذكر بعد الفراغ من الوضوء"
+    "ar": "الذكر بعد الفراغ من الوضوء",
+    "bn": "অযু শেষ করার পর যিকির",
+    "ml": "വുദുവിൽനിന്ന് വിരമിച്ചാൽ",
+    "hi": "वज़ू के बाद की दुआ",
+    "fil": "Ang babanggitin kapag natapos sa pagwu-wudho’",
+    "ur": "وضو کے بعد کی دعائیں"
   },
   "hm-cat-10": {
     "en": "What to say when leaving the home",
-    "ar": "دعاء الخروج من المنزل"
+    "ar": "دعاء الخروج من المنزل",
+    "bn": "বাড়ি থেকে বের হওয়ার সময়ের যিকির",
+    "ml": "വീട്ടിൽനിന്ന് പുറപ്പെടുമ്പോൾ",
+    "hi": "घर से निकलने की दुआ",
+    "fil": "Ang babanggitin kapag aalis o iiwan ang bahay",
+    "ur": "گھر سے نکلتے وقت کی دعائیں"
   },
   "hm-cat-11": {
     "en": "What to say when entering the home",
-    "ar": "دعاء دخول المنزل"
+    "ar": "دعاء دخول المنزل",
+    "bn": "ঘরে প্রবেশের সময় যিকির",
+    "ml": "വീട്ടിൽ പ്രവേശിക്കുമ്പോൾ",
+    "hi": "घर में प्रवेश करने की दुआ",
+    "fil": "Ang babanggitin kapag papasok sa bahay o tahanan",
+    "ur": "گھر میں داخل ہوتے وقت کی دعا"
   },
   "hm-cat-12": {
     "en": "Invocation for going to the mosque",
-    "ar": "دعاء الذهاب إلى المسجد"
+    "ar": "دعاء الذهاب إلى المسجد",
+    "bn": "মসজিদে যাওয়ার সময়ে পড়ার দো‘আ",
+    "ml": "പള്ളിയിലേക്ക് പോകുമ്പോൾ",
+    "hi": "मस्जिद जाने की दुआ",
+    "fil": "Panalangin kapag pumunta sa Masjid (mosque)",
+    "ur": "مسجد کی طرف جانے کی دعا"
   },
   "hm-cat-13": {
     "en": "Invocation for entering the mosque",
-    "ar": "دعاء دخول المسجد"
+    "ar": "دعاء دخول المسجد",
+    "bn": "মসজিদে প্রবেশের দো‘আ",
+    "ml": "പള്ളിയിൽ പ്രവേശിക്കുമ്പോൾ",
+    "hi": "मस्जिद में प्रवेश करने की दुआ",
+    "fil": "Panalangin kapag papasok sa Masjid",
+    "ur": "مسجد میں داخل ہونے کی دعا"
   },
   "hm-cat-14": {
     "en": "Invocation for leaving the mosque",
-    "ar": "دعاء الخروج من المسجد"
+    "ar": "دعاء الخروج من المسجد",
+    "bn": "মসজিদ থেকে বের হওয়ার দো‘আ",
+    "ml": "പള്ളിയിൽ നിന്ന് പുറത്തിറങ്ങുമ്പോൾ",
+    "hi": "मस्जिद से निकलने की दुआ",
+    "fil": "Panalangin kapag iiwanan ang Masjid",
+    "ur": "مسجد سے نکلنے کی دعا"
   },
   "hm-cat-15": {
     "en": "What to say upon hearing the Athan (call to prayer)",
-    "ar": "ما يقول عند سماع الأذان"
+    "ar": "ما يقول عند سماع الأذان",
+    "bn": "আযানের যিকিরসমূহ",
+    "ml": "ബാങ്കിന്റെ ദിക്റുകൾ",
+    "hi": "अज़ान के अज़कार",
+    "fil": "Ang babanggitin kapag narinig ang A’thaan (Ang panawagan sa pagdarasal)",
+    "ur": "اذان کا جواب"
   },
   "hm-cat-16": {
     "en": "Invocations for the beginning of the prayer",
-    "ar": "دعاء الاستفتاح"
+    "ar": "دعاء الاستفتاح",
+    "bn": "সালাতের শুরুতে দো‘আ",
+    "ml": "നമസ്കാരത്തിലെ പ്രാരംഭ പ്രാർത്ഥന",
+    "hi": "नमाज़ आरंभ करने की दुआ",
+    "fil": "Panalangin sa umpisa ng Salah (Pagkatapos ng Takbeer [DUA’ ISTIFTAH])",
+    "ur": "تکبیر تحریمہ کے بعد کی دعائیں"
   },
   "hm-cat-17": {
     "en": "Invocations during Ruku' (bowing in prayer)",
-    "ar": "دعاء الركوع"
+    "ar": "دعاء الركوع",
+    "bn": "রুকু‘র দো‘আ",
+    "ml": "റുകൂഇലെ പ്രാർത്ഥന",
+    "hi": "रुकू की दुआ",
+    "fil": "Mga Panalangin sa panahon ng Ruko’(pagyuko) sa As-Salat",
+    "ur": "رکوع کی دعائیں"
   },
   "hm-cat-18": {
     "en": "Invocations for rising from the Ruku'",
-    "ar": "دعاء الرفع من الركوع"
+    "ar": "دعاء الرفع من الركوع",
+    "bn": "রুকু থেকে উঠার দো‘আ",
+    "ml": "റുകൂഇൽ നിന്ന് ഉയരുമ്പോൾ",
+    "hi": "रुकू से उठाने की दुआ",
+    "fil": "Mga Panalangin sa pagbangon mula Ruku’",
+    "ur": "رکوع سے اٹھنے کی دعائیں"
   },
   "hm-cat-19": {
     "en": "Invocations during Sujood",
-    "ar": "دعاء السجود"
+    "ar": "دعاء السجود",
+    "bn": "সাজদার দো‘আ",
+    "ml": "സുജൂദിലെ പ്രാർത്ഥന",
+    "hi": "सजदे की दुआ",
+    "fil": "Mga Panalangin sa panahon ng pagpapatirapa (Sujud)",
+    "ur": "سجدے کی دعائیں"
   },
   "hm-cat-20": {
     "en": "Invocations for sitting between two prostrations",
-    "ar": "دعاء الجلوس بين السجدتين"
+    "ar": "دعاء الجلوس بين السجدتين",
+    "bn": "দুই সাজদার মধ্যবর্তী বৈঠকের দো‘আ",
+    "ml": "രണ്ടു സുജൂദിനിടയിൽ",
+    "hi": "दो सजदों के बीच बैठने की अवस्था में पढ़ी जाने वाली दुआ",
+    "fil": "Mga panalangin sa pagitan ng dalawang sujud",
+    "ur": "دو سجدوں کے درمیان کی دعائیں"
   },
   "hm-cat-21": {
     "en": "Supplications for prostrating due to recitation of the Qur'an",
-    "ar": "دعاء سجود التلاوة"
+    "ar": "دعاء سجود التلاوة",
+    "bn": "সাজদার আয়াত তিলাওয়াতের পর সাজদায় দো‘আ",
+    "ml": "ഖുർആൻ പാരായണത്തിന്റെ സുജൂദിൽ",
+    "hi": "सजदा-ए-तिलावत की दुआ",
+    "fil": "Mga panalangin kapag tumirapa ng dahil sa pagsasaulo ng kor’an",
+    "ur": "سجدۂ تلاوت کی دعائیں"
   },
   "hm-cat-22": {
     "en": "Invocation for At-Tashahhud (sitting in prayer)",
-    "ar": "التشهد"
+    "ar": "التشهد",
+    "bn": "তাশাহ্হুদ",
+    "ml": "തശഹ്ഹുദ്",
+    "hi": "तशह्हुद",
+    "fil": "Ang Panalangin sa Tashahhud",
+    "ur": "تشہد اور درود و سلام"
   },
   "hm-cat-23": {
     "en": "How to recite blessings on the Prophet after the Tashahhud",
-    "ar": "الصلاة على النبي بعد التشهد"
+    "ar": "الصلاة على النبي بعد التشهد",
+    "bn": "তাশাহ্হুদের পর নবী সাল্লাল্লাহু আলাইহি ওয়াসাল্লামের ওপর সালাত (দুরূদ) পাঠ",
+    "ml": "തശഹ്ഹുദിനു ശേഷമുള്ള സ്വലാത്ത്",
+    "hi": "तशह्हुद के बाद अल्लाह के नबी-सल्लल्लाहु अलैहि व सल्लम-पर दरूद",
+    "fil": "Paano bigkasin ang mga Panalangin para sa Propeta pagkatapos ng Tashahhud",
+    "ur": "مسنون درود:"
   },
   "hm-cat-24": {
     "en": "Invocations after the final Tash-ahhud and before ending the prayer",
-    "ar": "الدعاء بعد التشهد الأخير قبل السلام"
+    "ar": "الدعاء بعد التشهد الأخير قبل السلام",
+    "bn": "সালামের আগে শেষ তাশাহ্হুদের পরের দো‘আ",
+    "ml": "തശഹ്ഹുദിന്റേയും സലാമിന്റേയും ഇടയിൽ പ്രാർത്ഥന",
+    "hi": "अंतिम तशह्हुद के बाद सलाम से पहले की दुआ",
+    "fil": "Invocations after the final Tash-ahhud and before ending the prayer",
+    "ur": "سلام پھیرنے سے پہلے کی دعائیں"
   },
   "hm-cat-25": {
     "en": "What to say after completing the prayer",
-    "ar": "أذكار بعد السلام من الصلاة"
+    "ar": "أذكار بعد السلام من الصلاة",
+    "bn": "সালাম ফিরানোর পর যিকিরসমূহ",
+    "ml": "നമസ്കാരത്തിൽ നിന്ന് വിരമിച്ച ശേഷം",
+    "hi": "सलाम फेरने के बाद के अज़कार",
+    "fil": "Mga `Thekr pagkatapos ng Tasleem",
+    "ur": "سلام پھیرنے کے بعد کی دعائیں"
   },
   "hm-cat-26": {
     "en": "Istikharah (seeking Allah's Counsel)",
-    "ar": "دعاء صلاة الاستخارة"
+    "ar": "دعاء صلاة الاستخارة",
+    "bn": "ইসতিখারার সালাতের দো‘আ",
+    "ml": "ഉത്തമമായതേതാണെന്ന് വെളിപ്പെടാൻ വേണ്ടിയുള്ള നമസ്കാരം",
+    "hi": "इस्तिखारा की नमाज़ की दुआ",
+    "fil": "DU’A AL- ISTI’KHA-RAH. (Panalangin para sa paghihingi ng patnubay ng Allah)",
+    "ur": "نماز استخارہ کی دعا"
   },
   "hm-cat-27": {
     "en": "Words of remembrance for morning and evening",
-    "ar": "أذكار الصباح والمساء"
+    "ar": "أذكار الصباح والمساء",
+    "bn": "সকাল ও বিকালের যিকিরসমূহ",
+    "ml": "രാവിലേയും വൈകുന്നേരവുമുള്ള ദിക്റുകൾ",
+    "hi": "सुबह तथा शाम के अज़कार",
+    "fil": "MGA PAGGUNITA SA UMAGA AT HAPON",
+    "ur": "صبح و شام کے اذکار اور دعائیں"
   },
   "hm-cat-28": {
     "en": "What to say before sleeping",
-    "ar": "أذكار النوم"
+    "ar": "أذكار النوم",
+    "bn": "ঘুমানোর যিকিরসমূহ",
+    "ml": "ഉറങ്ങാൻ കിടക്കുമ്പോൾ",
+    "hi": "सोने के अज़कार",
+    "fil": "MGA PANALANGIN BAGO MATULOG",
+    "ur": "سوتے وقت کی دعائیں"
   },
   "hm-cat-29": {
     "en": "Invocation to say if you stir in the night",
-    "ar": "الذكر عند التقلب في النوم ليلاً"
+    "ar": "الذكر عند التقلب في النوم ليلاً",
+    "bn": "রাতে যখন পার্শ্ব পরিবর্তন করে তখন পড়ার দো‘আ",
+    "ml": "തിരിഞ്ഞു കിടക്കുമ്പോൾ",
+    "hi": "रात को करवट बदलते समय की दुआ",
+    "fil": "Mga Panalangin kapag ang isa ay bumaling ng direksiyon ng pagkahiga sa gabi",
+    "ur": "رات کو کروٹ بدلتے وقت کی دعا"
   },
   "hm-cat-30": {
     "en": "What to say if you are afraid to go to sleep or feel lonely and depressed",
-    "ar": "دعاء الفزع في النوم ومن بلي بالوحشة"
+    "ar": "دعاء الفزع في النوم ومن بلي بالوحشة",
+    "bn": "ঘুমন্ত অবস্থায় ভয় এবং একাকিত্বের অস্বস্তিতে পড়ার দো‘আ",
+    "ml": "ഉറക്കിൽ ഭയപ്പെട്ടാൽ",
+    "hi": "नींद में बेचैनी तथा घबराहट की दुआ",
+    "fil": "Ang babanggitin kapag nagkaroon ng pagkabalisa sa sarili, pagkatakot, pag-aala-ala at ganoon din sa pagtulog",
+    "ur": "نیند میں گھبراہٹ یا وحشت کے وقت کی دعا"
   },
   "hm-cat-31": {
     "en": "What to do if you have a bad dream or nightmare",
-    "ar": "ما يفعل من رأى الرؤيا أو الحلم"
+    "ar": "ما يفعل من رأى الرؤيا أو الحلم",
+    "bn": "খারাপ স্বপ্ন বা দুঃস্বপ্ন দেখে যা করবে",
+    "ml": "ദുസ്വപ്നങ്ങൾ കണ്ടാൽ",
+    "hi": "कोई व्यक्ति बुरा स्वप्न देखे तो क्या करे?",
+    "fil": "Ang gagawin kapag nananaginip ng mabuti o masama",
+    "ur": "اچھا یا برا خواب آئے یا اچانک آنکھ کھل جائے تو کیا کرے؟"
   },
   "hm-cat-32": {
     "en": "Invocations for Qunut in the Witr prayer",
-    "ar": "دعاء القنوت في الوتر"
+    "ar": "دعاء القنوت في الوتر",
+    "bn": "বিত্রের কুনূতের দো‘আ",
+    "ml": "വിത്റിലെ ഖുനൂത്",
+    "hi": "वित्र की दुआ-ए-कुनूत",
+    "fil": "Panalangin sa Qunut sa dasal ng Witr",
+    "ur": "قنوت وتر کی دعائیں"
   },
   "hm-cat-33": {
     "en": "What to say immediately following the Witr prayer",
-    "ar": "الذكر عقب السلام من الوتر"
+    "ar": "الذكر عقب السلام من الوتر",
+    "bn": "বিত্রের সালাত থেকে সালাম ফিরানোর পরের যিকির",
+    "hi": "वित्र से सलाम फेरने के बाद का ज़िक्र",
+    "fil": "Mga Panalangin Pagkatapos ng salam sa witr",
+    "ml": "വിത്ർ നമസ്കാരത്തിൽ നിന്ന് സലാം വീട്ടിയ ഉടനെ ചൊല്ലേണ്ടത്",
+    "ur": "نماز وتر کے بعد کی دعا"
   },
   "hm-cat-34": {
     "en": "Invocations in times of worry and grief",
-    "ar": "دعاء الهم والحزن"
+    "ar": "دعاء الهم والحزن",
+    "bn": "দুঃখ ও দুশ্চিন্তার সময় পড়ার দো‘আ",
+    "ml": "ദു:ഖാകുലനാകുമ്പോൾ",
+    "hi": "शोक तथा चिंता के समय की दुआएँ",
+    "fil": "Panalangin sa panahon ng kapighatian at pag-alala",
+    "ur": "فکرمندی اور غم سے نجات کی دعائیں"
   },
   "hm-cat-35": {
     "en": "Invocations for anguish",
-    "ar": "دعاء الكرب"
+    "ar": "دعاء الكرب",
+    "bn": "দুর্দশাগ্রস্ত ব্যক্তির দো‘আ",
+    "ml": "പ്രയാസം ഉണ്ടാവുമ്പോൾ",
+    "hi": "बेचैनी की दुआ",
+    "fil": "MgaPanalangin ng isang napapaloob sa matinding paghihirap",
+    "ur": "بے قراری اور اضطراب کے وقت کی دعائیں"
   },
   "hm-cat-36": {
     "en": "Invocations for when you meet an adversary or a powerful ruler.",
-    "ar": "دعاء لقاء العدو وذي السلطان"
+    "ar": "دعاء لقاء العدو وذي السلطان",
+    "bn": "শত্রু এবং শক্তিধর ব্যক্তির সাক্ষাতকালে দো‘আ",
+    "ml": "ശത്രുവിനേയും അധികാരമുള്ളവനേയും അഭിമുഖീകരിക്കുമ്പോൾ",
+    "hi": "शत्रु तथा शासक से मिलने की दुआ",
+    "fil": "Mga Panalangin kapag nakasagupa ng kaaway o sa mga may kapangyarihan",
+    "ur": "دشمن اور صاحب سلطنت سے ملتے وقت کی دعائیں"
   },
   "hm-cat-37": {
     "en": "Invocations against the oppression of rulers",
-    "ar": "دعاء من خاف ظلم السلطان"
+    "ar": "دعاء من خاف ظلم السلطان",
+    "bn": "শাসকের অত্যাচারের ভয় করলে পড়ার দো‘আ",
+    "ml": "ഭരണാധികാരിയുടെ അക്രമത്തെ ഭയപ്പെട്ടാൽ",
+    "hi": "शासक के अत्याचार से डरे हुए व्यक्ति की दुआएँ",
+    "fil": "Mga Panalangin laban sa isang pang-aapi ng mga may kapangyarihan",
+    "ur": "بادشاہ کے ظلم سے خوف کی دعائیں"
   },
   "hm-cat-38": {
     "en": "Invocation against an enemy",
-    "ar": "الدعاء على العدو"
+    "ar": "الدعاء على العدو",
+    "bn": "শত্রুর ওপর বদ-দো‘আ",
+    "ml": "ശത്രുവിനെതിരെയുള്ള പ്രാർത്ഥന",
+    "hi": "शत्रु के लिए बददुआ",
+    "fil": "Panalangin sa isang kaaway",
+    "ur": "دشمن کے لیے بددعا"
   },
   "hm-cat-39": {
     "en": "What to say if you fear people may harm you",
-    "ar": "ما يقول من خاف قوماً"
+    "ar": "ما يقول من خاف قوماً",
+    "bn": "কোনো সম্প্রদায়কে ভয় করলে যা বলবে",
+    "ml": "ഒരു സമൂഹത്തെ ഭയപ്പെട്ടാൽ",
+    "hi": "जिसे लोगों का डर हो, वह यह दुआ पढ़े",
+    "fil": "Ang babanggitin kapag nangamba na baka ikaw ay saktan ng (mga) tao",
+    "ur": "لوگوں کے شر سے ڈرے تو یہ دعا مانگے"
   },
   "hm-cat-40": {
     "en": "Invocations for if you are stricken by in your faith",
-    "ar": "دعاء من أصابه شك في الإيمان"
+    "ar": "دعاء من أصابه شك في الإيمان",
+    "bn": "ঈমানের মধ্যে সন্দেহে পতিত ব্যক্তির দো‘আ",
+    "ml": "ഈമാനിൽ സംശയം തോന്നുമ്പോൾ",
+    "hi": "जिसे अपने ईमान में संदेह होने लगे, उसके लिए दुआ",
+    "fil": "Mga Panalangin kapag ikaw ay nagkaroon ng pag-aalinlangan sa iyong pananampalataya",
+    "ur": "جسے ایمان میں شک ہو جائے تو کیا کرے؟"
   },
   "hm-cat-41": {
     "en": "Invocations for the setting of a debt",
-    "ar": "دعاء قضاء الدين"
+    "ar": "دعاء قضاء الدين",
+    "bn": "ঋণ মুক্তির জন্য দো‘আ",
+    "ml": "കടം വീട്ടാൻ",
+    "hi": "क़र्ज़ की अदायगी के लिए दुआ",
+    "fil": "Mga Panalangin upang makabayad sa pagkakautang",
+    "ur": "قرض سے نجات کی دعائیں"
   },
   "hm-cat-42": {
     "en": "Invocation against the distractions of Satan during the prayer and recitation of the Quran",
-    "ar": "دعاء الوسوسة في الصلاة والقراءة"
+    "ar": "دعاء الوسوسة في الصلاة والقراءة",
+    "bn": "সালাতে ও কিরাতে শয়তানের কুমন্ত্রণায় পতিত ব্যক্তির দো‘আ",
+    "ml": "വസ്വാസുണ്ടാകുമ്പോൾ",
+    "hi": "नमाज़ में अथवा कुरआन पढ़ते समय आने वाले बुरे ख़यालों से बचने की दुआ",
+    "fil": "Panalangin ng isang nakakaramdam ng mga bulong ng Shaytan sa panahon ng pagdarasal o pagsasaulo",
+    "ur": "قرآن اور نماز میں وسوسے سے بچاؤ کی دعا"
   },
   "hm-cat-43": {
     "en": "Invocation for when you find something becoming difficult for you",
-    "ar": "دعاء من استصعب عليه أمر"
+    "ar": "دعاء من استصعب عليه أمر",
+    "bn": "কঠিন কাজে পতিত ব্যক্তির দো‘আ",
+    "ml": "ഒരു കാര്യം പ്രയാസകരമായിത്തീർന്നാൽ",
+    "hi": "उस व्यक्ति की दुआ, जिसे कोई कार्य कठिन दिखाई पड़े",
+    "fil": "Panalangin ng sinumang naging mahirap sa kanya ang isang pangyayari",
+    "ur": "مشکلات کے حل کی دعا"
   },
   "hm-cat-44": {
     "en": "What to say and do if you commit a sin",
-    "ar": "ما يقول ويفعل من أذنب ذنباً"
+    "ar": "ما يقول ويفعل من أذنب ذنباً",
+    "bn": "পাপ করে ফেললে যা বলবে এবং যা করবে",
+    "ml": "ഒരു പാപം ചെയ്തു പോയാൽ",
+    "hi": "आदमी गुनाह कर बैठे, तो कौन-सी दुआ पढ़े और क्या करे?",
+    "fil": "Ang babanggitin at gagawin ng sinumang nakagawa ng pagkakasala",
+    "ur": "گناہ کر بیٹھے تو کیا کہے اور کیا کرے؟"
   },
   "hm-cat-45": {
     "en": "Invocations against the Devil and his promptings",
-    "ar": "دعاء طرد الشيطان ووسوسته"
+    "ar": "دعاء طرد الشيطان ووسوسته",
+    "bn": "শয়তান ও তার কুমন্ত্রণা দূর করার দো‘আ",
+    "ml": "പിശാചിനേയും അവന്റെ വസ്വാസിനേയും അകറ്റാൻ",
+    "hi": "शैतान और उसके बुरे ख़यालों को दूर करने की दुआ",
+    "fil": "Panalangin para mapalayas ang Shaytan at ang kanyang mga pagbubulong",
+    "ur": "شیطان کب بھاگتا ہے؟"
   },
   "hm-cat-46": {
     "en": "Invocation for when something you dislike happens, or for when you fail to achieve what you attempt to do",
-    "ar": "الدعاء عند وقوع ما يكره أو العجز عن تحقيق ما يريد"
+    "ar": "الدعاء عند وقوع ما يكره أو العجز عن تحقيق ما يريد",
+    "bn": "যখন অনাকাঙ্ক্ষিত কিছু ঘটে, বা যা করতে চায় তাতে বাধাপ্রাপ্ত হয়, তখন পড়ার দো‘আ",
+    "ml": "അനിഷ്ടമുള്ള കാര്യമുണ്ടായാൽ",
+    "hi": "जब कोई अप्रिय घटना घटित हो जाए या आदमी विवश दिखाई दे, उस समय की दुआ",
+    "fil": "Panalangin kapag tinamaan ng sakuna o kapag inabutan ng (hindi kanais-nais na) pangyayari.”",
+    "ur": "تدبیر الٹ جانے پر بے بسی کی دعا"
   },
   "hm-cat-47": {
     "en": "Congratulations for new parents and how they should respond",
-    "ar": "تهنئة المولود له وجوابه"
+    "ar": "تهنئة المولود له وجوابه",
+    "bn": "সন্তান লাভকারীকে অভিনন্দন ও তার জবাব",
+    "ml": "സന്താനം ജനിച്ചാലുള്ള അനുമോദനവും മറുപടിയും",
+    "hi": "जिसके घर नया बच्चा पैदा हुआ हो, उसके लिए मुबारकबाद तथा उसका उत्तर",
+    "fil": "Ang pagbati sa mga bagong magulang at kung paano nila ito sagutin",
+    "ur": "نومولود کی مبارکبادی"
   },
   "hm-cat-48": {
     "en": "How to seek Allah's protection for children",
-    "ar": "ما يعوذ به الأولاد"
+    "ar": "ما يعوذ به الأولاد",
+    "bn": "যা দ্বারা শিশুদের জন্য আশ্রয় প্রার্থনা করা হয়",
+    "ml": "സന്താനങ്ങളുടെ രക്ഷക്ക്",
+    "hi": "बच्चों को अल्लाह की शरण में देने के शब्द",
+    "fil": "Paano hinahangad ang pangangalaga ng Allah para sa mga bata",
+    "ur": "بچوں کو اللہ کی پناہ میں دینے کی دعا"
   },
   "hm-cat-49": {
     "en": "Invocations for visiting the sick",
-    "ar": "دعاء زيارة المريض"
+    "ar": "دعاء زيارة المريض",
+    "bn": "রোগী দেখতে গিয়ে তার জন্য দো‘আ",
+    "ml": "രോഗിയെ സന്ദർശിക്കുന്നവൻ",
+    "hi": "रोगी का हाल जानने जाते समय उसके लिए की जाने वाली दुआ",
+    "fil": "Panalangin kapag dumalaw sa isang maysakit",
+    "ur": "بیمار پرسی کے وقت مریض کے لیے دعائیں"
   },
   "hm-cat-50": {
     "en": "The reward for visiting the sick",
-    "ar": "فضل عيادة المريض"
+    "ar": "فضل عيادة المريض",
+    "bn": "রোগী দেখতে যাওয়ার ফযীলত",
+    "ml": "രോഗിയെ സന്ദർശിക്കുന്നതിന്റെ ശ്രേഷ്ടത",
+    "hi": "बीमार व्यक्ति का हाल जानने के लिए जाने की फ़ज़ीलत",
+    "fil": "Kahalagahan ng pagdalaw sa isang maysakit",
+    "ur": "بیمار پرسی کی فضیلت"
   },
   "hm-cat-51": {
     "en": "Invocations of the terminal ill",
-    "ar": "دعاء المريض الذي يئس من حياته"
+    "ar": "دعاء المريض الذي يئس من حياته",
+    "bn": "জীবনের আশা ছেড়ে দেওয়া রোগীর দো‘আ",
+    "ml": "ജിവിത നൈരാശ്യം ബാധിച്ച രോഗിയുടെ പ്രാർത്ഥന",
+    "hi": "जीवन से निराश रोगी की दुआ",
+    "fil": "Mga Panalangin ng mga may sakit na walang pag-asa upang gumaling",
+    "ur": "زندگی سے ناامید مریض کی دعائیں"
   },
   "hm-cat-52": {
     "en": "What to encourage the dying person to say",
-    "ar": "تلقين المحتضر"
+    "ar": "تلقين المحتضر",
+    "bn": "মরণাপন্ন ব্যক্তিকে তালক্বীন (কালেমা স্মরণ করিয়ে দেওয়া)",
+    "ml": "മരണാസന്നനുള്ള തൽഖീൻ",
+    "hi": "मृत्यु के निकट व्यक्ति को कलिमा पढ़ने की प्रेरणा देना",
+    "fil": "Mga Payo (Talqeen) para sa isang (naghihingalo)",
+    "ur": "قریب الموت کو تلقین کرنے کا حکم"
   },
   "hm-cat-53": {
     "en": "Invocation for when tragedy strikes",
-    "ar": "دعاء من أصيب بمصيبة"
+    "ar": "دعاء من أصيب بمصيبة",
+    "bn": "কোনো মুসীবতে পতিত ব্যক্তির দো‘আ",
+    "ml": "വിപത്ത് സംഭവിച്ചാൽ",
+    "hi": "विपत्ति के शिकार व्यक्ति की दुआ",
+    "fil": "Panalangin ng isang tinamaan ng sakuna",
+    "ur": "مصیبت کے وقت نعم البدل مانگنے کی دعا"
   },
   "hm-cat-54": {
     "en": "Invocation for closing the eyes of the dead",
-    "ar": "دعاء إغماض الميت"
+    "ar": "دعاء إغماض الميت",
+    "bn": "মৃত ব্যক্তির চোখ বন্ধ করানোর দো‘আ",
+    "ml": "മയ്യിത്തിന്റെ കണ്ണടക്കുമ്പോൾ",
+    "hi": "मृतक की आँखें बंद करते समय की दुआ",
+    "fil": "Panalangin kapag ipinikit ang mata ng namatay",
+    "ur": "میت کی آنکھیں بند کرتے وقت کی دعا"
   },
   "hm-cat-55": {
     "en": "Invocations for the dead in the Funeral prayer",
-    "ar": "الدعاء للميت في الصلاة عليه"
+    "ar": "الدعاء للميت في الصلاة عليه",
+    "bn": "মৃত ব্যক্তির জন্য জানাযার সালাতে দো‘আ",
+    "ml": "മയ്യിത്ത് നമസ്കാരത്തിലെ പ്രാർത്ഥന",
+    "hi": "जनाज़े की नमाज़ में मृतक के लिए दुआ",
+    "fil": "Panalangin para sa isang namatay sa panahon ng pagdarasal",
+    "ur": "نماز جنازہ کی دعائیں"
   },
   "hm-cat-56": {
     "en": "Invocations for a child in the Funeral prayer",
-    "ar": "الدعاء للطفل في صلاة الجنازة"
+    "ar": "الدعاء للطفل في صلاة الجنازة",
+    "bn": "নাবালক শিশুদের জন্য জানাযার সালাতে দো‘আ",
+    "ml": "ശിശുവിനു വേണ്ടിയുള്ള പ്രാർത്ഥന",
+    "hi": "जनाज़े की नमाज़ में बच्चे के लिए की जाने वाली दुआएँ",
+    "fil": "Panalangin sa pagdarasal sa isang batang namatay",
+    "ur": "بچے کی نماز جنازہ کی دعائیں"
   },
   "hm-cat-57": {
     "en": "Invocation for the bereaved",
-    "ar": "دعاء التعزية"
+    "ar": "دعاء التعزية",
+    "bn": "শোকার্তদের সান্ত্বনা দেওয়ার দো‘আ",
+    "ml": "അനുശോചിക്കുമ്പോൾ",
+    "hi": "मृतक के परिजन को सांत्वना देने के शब्द",
+    "fil": "Panalangin ng mga nakikiramay",
+    "ur": "تعزیت کی دعائیں"
   },
   "hm-cat-58": {
     "en": "Invocation to be recited when placing the dead in his grave",
-    "ar": "الدعاء عند إدخال الميت القبر"
+    "ar": "الدعاء عند إدخال الميت القبر",
+    "bn": "মৃতকে কবরে প্রবেশ করানোর দো‘আ",
+    "ml": "മയ്യിത്ത് ഖബറിൽ പ്രവേശിപ്പിക്കുമ്പോൾ",
+    "hi": "मृतक को क़ब्र में दाखिल करते समय की दुआ",
+    "fil": "Panalangin kapag ilalagay ang bangkay ng namatay sa kanyang libingan",
+    "ur": "میت قبر میں اتارتے وقت کی دعا"
   },
   "hm-cat-59": {
     "en": "Invocation to be recited after burying the dead",
-    "ar": "الدعاء بعد دفن الميت"
+    "ar": "الدعاء بعد دفن الميت",
+    "bn": "মৃতকে দাফন করার পর দো‘আ",
+    "ml": "മറവു ചെയ്ത ശേഷം",
+    "hi": "मृतक को दफ़न करने के बाद पढ़ी जाने वाली दुआ",
+    "fil": "Panalangin pagkatapos mailibing ang patay",
+    "ur": "میت دفن کرنے کے بعد کی دعا"
   },
   "hm-cat-60": {
     "en": "Invocation for visiting the graves",
-    "ar": "دعاء زيارة القبور"
+    "ar": "دعاء زيارة القبور",
+    "bn": "কবর যিয়ারতের দো‘আ",
+    "ml": "ഖബർ സന്ദർശിക്കുമ്പോൾ",
+    "hi": "क़ब्रों की ज़ियारत की दुआ",
+    "fil": "Panalangin sa pagdalaw ng libingan",
+    "ur": "زیارت قبور کی دعا"
   },
   "hm-cat-61": {
     "en": "Invocations for when the wind blows",
-    "ar": "دعاء هبوب الريح"
+    "ar": "دعاء هبوب الريح",
+    "bn": "বায়ূ প্রবাহিত হলে পড়ার দো‘আ",
+    "ml": "കാറ്റടിക്കുമ്പോൾ",
+    "hi": "आँधी के समय की दुआ",
+    "fil": "Panalangin kapag dumaan ang malakas na hangin",
+    "ur": "آندھی کی دعائیں"
   },
   "hm-cat-62": {
     "en": "Invocation for when it thunder",
-    "ar": "دعاء سماع الرعد"
+    "ar": "دعاء سماع الرعد",
+    "bn": "মেঘের গর্জন শুনলে পড়ার দো‘আ",
+    "ml": "ഇടിയുണ്ടാകുമ്പോൾ",
+    "hi": "बादल गरजते समय की दुआ",
+    "fil": "Panalangin kapag kumulog",
+    "ur": "بادل گرجنے کی دعا"
   },
   "hm-cat-63": {
     "en": "Some invocations for rain",
-    "ar": "من أدعية الاستسقاء"
+    "ar": "من أدعية الاستسقاء",
+    "bn": "বৃষ্টি চাওয়ার কিছু দো‘আ",
+    "ml": "മഴക്കു വേണ്ടി പ്രാർത്ഥിക്കുമ്പോൾ",
+    "hi": "बारिश माँगने की कुछ दुआएँ",
+    "fil": "Mga Panalangin para sa ulan",
+    "ur": "قحط سالی سے بچاؤ اور بارش کی دعائیں"
   },
   "hm-cat-64": {
     "en": "Invocation for when it rains",
-    "ar": "دعاء نزول المطر"
+    "ar": "دعاء نزول المطر",
+    "bn": "বৃষ্টি দেখলে দো‘আ",
+    "ml": "മഴ വർഷിക്കുമ്പോൾ",
+    "hi": "बारिश होते देखते समय की दुआ",
+    "fil": "Panalangin kapag umulan",
+    "ur": "بارش دیکھ کر کیا کہا جائے؟"
   },
   "hm-cat-65": {
     "en": "Supplication after it rains",
-    "ar": "الذكر بعد نزول المطر"
+    "ar": "الذكر بعد نزول المطر",
+    "bn": "বৃষ্টি বর্ষণের পর যিকির",
+    "ml": "മഴക്ക് ശേഷം",
+    "hi": "बारिश होने के बाद की दुआ",
+    "fil": "Panalangin pagkatapos ng ulan",
+    "ur": "بارش کے بعد کی دعا"
   },
   "hm-cat-66": {
     "en": "Invocation for the withholding of the rain",
-    "ar": "دعاء الاستصحاء (طلب توقف المطر)"
+    "ar": "دعاء الاستصحاء (طلب توقف المطر)",
+    "bn": "অতিবৃষ্টি বন্ধের জন্য কিছু দো‘আ",
+    "ml": "മഴ നീങ്ങാൻ വേണ്ടി",
+    "hi": "बारिश रुकवाने की दुआ",
+    "fil": "Panalangin para huminto ang ulan o lumiwanag ang kalawakan",
+    "ur": "بارش ضرورت سے زائد ہو جائے تو کیا کہا جائے؟"
   },
   "hm-cat-67": {
     "en": "Invocation for sighting the new moon",
-    "ar": "دعاء رؤية الهلال"
+    "ar": "دعاء رؤية الهلال",
+    "bn": "নতুন চাঁদ দেখে পড়ার দো‘আ",
+    "ml": "മാസപ്പിറവി കണ്ടാൽ",
+    "hi": "नया चाँद देखने की दुआ",
+    "fil": "Panalangin pagkakita sa bagong buwan",
+    "ur": "چاند دیکھنے کی دعا"
   },
   "hm-cat-68": {
     "en": "Invocations for breaking the fast",
-    "ar": "دعاء الإفطار للصائم"
+    "ar": "دعاء الإفطار للصائم",
+    "bn": "ইফতারের সময় সাওম পালনকারীর দো‘আ",
+    "ml": "നോമ്പ് തുറക്കുമ്പോൾ",
+    "hi": "रोज़ा इफ़तार करते समय की दुआ",
+    "fil": "Mga panalangin kapag kakain para sa Iftar",
+    "ur": "روزہ افطار کرتے وقت کی دعائیں"
   },
   "hm-cat-69": {
     "en": "Invocations before eating",
-    "ar": "الدعاء قبل الطعام"
+    "ar": "الدعاء قبل الطعام",
+    "bn": "খাওয়ার পূর্বে দো‘আ",
+    "ml": "ഭക്ഷണം കഴിക്കുന്നതിന്റെ മുമ്പ്",
+    "hi": "खाने से पहले की दुआ",
+    "fil": "Mga panalangin bago kumain",
+    "ur": "کھانا کھانے سے پہلے کی دعا"
   },
   "hm-cat-70": {
     "en": "Invocations after eating",
-    "ar": "الدعاء بعد الطعام"
+    "ar": "الدعاء بعد الطعام",
+    "bn": "আহার শেষ করার পর দো‘আ",
+    "ml": "ആഹരിച്ചു കഴിഞ്ഞാൽ",
+    "hi": "खाना खा लेने के बाद की दुआ",
+    "fil": "Panalangin pagkatapos kumain",
+    "ur": "کھانے سے فراغت کے بعد کی دعائیں"
   },
   "hm-cat-71": {
     "en": "A dinner guest's invocation for his host",
-    "ar": "دعاء الضيف لصاحب الطعام"
+    "ar": "دعاء الضيف لصاحب الطعام",
+    "bn": "আহারের আয়োজনকারীর জন্য মেহমানের দো‘আ",
+    "ml": "അതിഥി ആതിഥേയർക്കു വേണ്ടി പ്രാർത്ഥിക്കേണ്ടത്",
+    "hi": "अतिथि की दुआ आतिथेय के लिए",
+    "fil": "Panalangin ng isang panauhin para sa may-handa o may-besita",
+    "ur": "مہمان کی میزبان کے لیے دعا"
   },
   "hm-cat-72": {
     "en": "Invocation for someone who gives you drink or offers it to you",
-    "ar": "الدعاء لمن سقاك أو أراد ذلك"
+    "ar": "الدعاء لمن سقاك أو أراد ذلك",
+    "bn": "দো‘আর মাধ্যমে খাবার বা পানীয় চাওয়ার ইঙ্গিত করা",
+    "ml": "പാനീയം നൽകിയവർക്കു വേണ്ടി",
+    "hi": "दुआ के माध्यम से खाने या पीने की चीज़ माँगने का इशारा",
+    "fil": "Panalangin kapag inabutan ka ng inumin",
+    "ur": "پلانے والے کے لیے دعا"
   },
   "hm-cat-73": {
     "en": "Invocation for a family who invites you to break your fast with them",
-    "ar": "الدعاء لأهل الطعام إذا دعوك للإفطار عندهم"
+    "ar": "الدعاء لأهل الطعام إذا دعوك للإفطار عندهم",
+    "bn": "কোনো পরিবারের কাছে ইফতার করলে তাদের জন্য দো‘আ",
+    "ml": "നോമ്പ് തുറപ്പിച്ച വീട്ടുകാർക്കു വേണ്ടി",
+    "hi": "किसी के घर में रोज़ा इफ़तार करने के समय की दुआ",
+    "fil": "Panalangin sa pamilyang nag-anyaya sa iyo para sa Iftar",
+    "ur": "افطاری کرانے والے کے لیے دعا"
   },
   "hm-cat-75": {
     "en": "What to say when you are fasting and someone is rude to you",
-    "ar": "ما يقول الصائم إذا سابّه أحد"
+    "ar": "ما يقول الصائم إذا سابّه أحد",
+    "bn": "সাওম পালনকারীকে কেউ গালি দিলে যা বলবে",
+    "ml": "നോമ്പ്കാരൻ ആക്ഷേപിക്കപ്പെട്ടാൽ",
+    "hi": "रोज़ेदार को जब कोई गाली दे, तो वह क्या कहे?",
+    "fil": "Ang sasabihin mo kapag ikaw ay nag-aayuno at mayroong gustong umaway sa iyo",
+    "ur": "روزے دار کو کوئی شخص گالی دے تو وہ کیا کہے؟"
   },
   "hm-cat-76": {
     "en": "Invocation for when you see the first dates of the season",
-    "ar": "دعاء رؤية باكورة الثمر"
+    "ar": "دعاء رؤية باكورة الثمر",
+    "bn": "ফলের কলি দেখলে পড়ার দো‘আ",
+    "ml": "ആദ്യ ഫലം കാണുമ്പോൾ",
+    "hi": "पहला फल देखने के समय की दूआ",
+    "fil": "Panalangin kapag nakita mo ang unang bunga ng palmera",
+    "ur": "نیا پھل دیکھتے وقت کی دعا"
   },
   "hm-cat-77": {
     "en": "Invocation for sneezing",
-    "ar": "دعاء العطاس"
+    "ar": "دعاء العطاس",
+    "bn": "হাঁচির দো‘আ",
+    "ml": "തുമ്മിയാലുള്ള പ്രാർത്ഥന",
+    "hi": "छींक की दुआ",
+    "fil": "Panalangin kapag bumahin",
+    "ur": "چھینک کی دعا"
   },
   "hm-cat-78": {
     "en": "What to say to the disbeliever if he sneezes and praises Allah",
-    "ar": "ما يقال للكافر إذا عطس فحمد الله"
+    "ar": "ما يقال للكافر إذا عطس فحمد الله",
+    "bn": "কাফির ব্যক্তি হাঁচি দিয়ে আল-হামদুলিল্লাহ বললে তার জবাবে যা বলা হবে",
+    "ml": "തുമ്മിയിട്ട് അല്ലാഹുവിനെ സ്തുതിച്ച കാഫിറിനോട് പറയേണ്ടത്",
+    "hi": "यदि कोई काफ़िर छींकने के बाद अल्लाह की प्रशंसा करे, तो क्या कहा जाए?",
+    "fil": "Ang dapat banggitin kapag bumahin ang kafir at pinuri ang Allah",
+    "ur": "چھینک کی دعائیں"
   },
   "hm-cat-79": {
     "en": "Invocation for the groom",
-    "ar": "دعاء المتزوج"
+    "ar": "دعاء المتزوج",
+    "bn": "নব বিবাহিতের জন্য দো‘আ",
+    "ml": "വിവാഹിതന് വേണ്ടിയുള്ള പ്രാർത്ഥന",
+    "hi": "नवव्याहता के लिए दुआ",
+    "fil": "Panalangin para sa bagong kasal",
+    "ur": "دلہا، دلہن کو مبارک باد دینے کی دعا"
   },
   "hm-cat-80": {
     "en": "The groom’s supplication on the wedding night or when buying an animal",
-    "ar": "دعاء المتزوج ليلة الزفاف وعند شراء الدابة"
+    "ar": "دعاء المتزوج ليلة الزفاف وعند شراء الدابة",
+    "bn": "বিবাহিত ব্যক্তির দো‘আ এবং বাহন ক্রয়ের পর দো‘আ",
+    "ml": "വിവാഹിതനും സേവകയെ സ്വീകരിച്ചവനും പ്രാർത്ഥിക്കേണ്ടത്",
+    "hi": "नवव्याहता तथा जानवर खरीदने वाले के लिए दुआ",
+    "fil": "Ang panalangin ng bagong kasal at ano ang kanyang sasabihin kapag bibili ng hayop",
+    "ur": "سواری خریدنے والے کی دعا"
   },
   "hm-cat-81": {
     "en": "Invocation to be recited before intercourse",
-    "ar": "الدعاء قبل الجماع"
+    "ar": "الدعاء قبل الجماع",
+    "bn": "স্ত্রী-সহবাসের পূর্বের দো‘আ",
+    "ml": "സംയോഗത്തിനു മുമ്പ്",
+    "hi": "स्त्री से संभोग से पहले की दुआ",
+    "fil": "Panalanging babanggitin bago makipagtalik",
+    "ur": "بیوی کے پاس آنے سے پہلے کی دعا"
   },
   "hm-cat-82": {
     "en": "Invocation for anger",
-    "ar": "دعاء الغضب"
+    "ar": "دعاء الغضب",
+    "bn": "ক্রোধ দমনের দো‘আ",
+    "ml": "കോപം വരുമ്പോൾ",
+    "hi": "क्रोध के समय की दुआ",
+    "fil": "Panalangin ng isang nagagalit",
+    "ur": "غصہ آ جانے کے وقت کی دعا"
   },
   "hm-cat-83": {
     "en": "What to say if you see someone afflicted by misfortune",
-    "ar": "دعاء من رأى مبتلى"
+    "ar": "دعاء من رأى مبتلى",
+    "bn": "বিপন্ন লোক দেখলে পড়ার দো‘আ",
+    "ml": "പരീക്ഷിക്കപ്പെട്ടവനെ കണ്ടാൽ",
+    "hi": "किसी विपत्ति में पड़े हुए व्यक्ति को देखकर पढ़ने की दुआ",
+    "fil": "Panalangin kapag nakakita ng isang tinamaan ng kamalasan",
+    "ur": "مصیبت زدہ کو دیکھنے کے وقت کی دعا"
   },
   "hm-cat-84": {
     "en": "What to say while sitting in an assembly",
-    "ar": "ما يقال في المجلس"
+    "ar": "ما يقال في المجلس",
+    "bn": "মজলিসে যা বলতে হয়",
+    "ml": "സദസ്സിലിരിക്കുമ്പോൾ",
+    "hi": "सभा में पढ़ने की दुआ",
+    "fil": "Ang babanggitin habang nakaupo sa isang pagtitipon",
+    "ur": "دوران مجلس کی دعا"
   },
   "hm-cat-85": {
     "en": "The Expiation of Assembly - Kaffaratul-Majlis",
-    "ar": "كفارة المجلس"
+    "ar": "كفارة المجلس",
+    "bn": "বৈঠকের কাফ্ফারা (ক্ষতিপূরণ)",
+    "ml": "സദസ്സിന്റെ പ്രായശ്ചിത്തം",
+    "hi": "सभा का प्रायश्चित",
+    "fil": "Ang babanggitin sa pagtitipon para sa paghingi kapatawaran kung may nasabing hindi maganda (Kaffaratul Majlis)",
+    "ur": "کفارہ مجلس"
   },
   "hm-cat-86": {
     "en": "Invocation for someone who says: May Allah forgive you",
-    "ar": "الدعاء لمن قال: غفر الله لك"
+    "ar": "الدعاء لمن قال: غفر الله لك",
+    "bn": "কেউ যদি বলে, ‘আল্লাহ আপনাকে ক্ষমা করুন’, তার জন্য দো‘আ",
+    "ml": "അല്ലാഹു താങ്കൾക്ക് പൊറുത്ത് തരട്ടെ എന്ന് പറഞ്ഞവനു വേണ്ടി",
+    "hi": "उसके लिए दुआ, जिसने कहा : \"अल्लाह तुझे क्षमा करे\"",
+    "fil": "Panalangin sa isang nagsabi sa iyo ng: “Nawa ay patawarin ka ng Allah.”",
+    "ur": "مغفرت کی دعا دینے والے کو کیا کہا جائے؟"
   },
   "hm-cat-87": {
     "en": "Invocation for someone who does good to you",
-    "ar": "الدعاء لمن صنع إليك معروفاً"
+    "ar": "الدعاء لمن صنع إليك معروفاً",
+    "bn": "কেউ আপনার সাথে সদাচারণ করলে তার জন্য দো‘আ",
+    "ml": "നല്ല കാര്യം ചെയ്തവന് വേണ്ടി",
+    "hi": "कोई उपकार करने वाले के लिए दुआ",
+    "fil": "Panalangin sa isang gumawa sa iyo ng kabutihan",
+    "ur": "حسن سلوک کرنے والے کے لیے دعا"
   },
   "hm-cat-88": {
     "en": "Invocation for Allah's protection from the False Messiah",
-    "ar": "دعاء الاستعاذة من المسيح الدجال"
+    "ar": "دعاء الاستعاذة من المسيح الدجال",
+    "bn": "আল্লাহ যা দ্বারা দাজ্জাল থেকে হিফাযত করবেন",
+    "ml": "ദജ്ജാലിൽ നിന്ന് കാവലിന് വേണ്ടി",
+    "hi": "दज्जाल के फ़ितने से बचाव के उपाय",
+    "fil": "Panalangin para sa pangangalaga ng Allah mula sa kasamaan ng Dajjal (bulaang kristo)",
+    "ur": "دجال سے محفوظ رہنے کے وظائف"
   },
   "hm-cat-89": {
     "en": "Invocation for someone who tells you I love you for the sake of Allah",
-    "ar": "الدعاء لمن قال: إني أحبك في الله"
+    "ar": "الدعاء لمن قال: إني أحبك في الله",
+    "bn": "যে ব্যক্তি বলবে, ‘আমি আপনাকে আল্লাহর জন্য ভালোবাসি’- তার জন্য দো‘আ",
+    "ml": "താങ്കളെ അല്ലാഹുവിന് വേണ്ടി ഞാൻ സ്നേഹിക്കുന്നുവെന്ന് പറഞ്ഞാൽ",
+    "hi": "\"मुझे तुमसे अल्लाह के लिए प्रेम है\" कहने वाले के लिए दुआ",
+    "fil": "Panalangin para sa isang nagsabi sa iyo ng: “Mahal kita alang-alang sa Allah.”",
+    "ur": "محبت کا اظہار کرنے والے کے لیے دعا"
   },
   "hm-cat-90": {
     "en": "Invocation for someone who offers you a share of his wealth",
-    "ar": "الدعاء لمن عرض عليك ماله"
+    "ar": "الدعاء لمن عرض عليك ماله",
+    "bn": "আপনাকে কেউ তার সম্পদ দান করার জন্য পেশ করলে তার জন্য দো‘আ",
+    "ml": "താങ്കൾക്ക് ധനം കാണിച്ചുതന്നവന്",
+    "hi": "अपना धन प्रस्तुत करने वाले के लिए दुआ",
+    "fil": "Panalangin sa isang nag-alok sa iyo para ikaw ay bahagian sa kanyang kayamanan",
+    "ur": "اپنا مال پیش کرنے والے کے لیے دعا"
   },
   "hm-cat-91": {
     "en": "Invocation (upon receipt of the loan) for someone who lends you money",
-    "ar": "الدعاء عند القرض لمن أقرضك"
+    "ar": "الدعاء عند القرض لمن أقرضك",
+    "bn": "কেউ ঋণ দিলে তা পরিশোধের সময় দো‘আ",
+    "ml": "കടം നൽകിയവനു വേണ്ടി",
+    "hi": "क़र्ज़ अदा करते समय क़र्ज़ देने वाले के लिए दुआ",
+    "fil": "Panalangin sa isang nagpautang sa iyo ng pera, at pagkatanggap mo sa pautang ay iyong banggitin ang:",
+    "ur": "قرض واپس کرتے وقت کی دعا"
   },
   "hm-cat-92": {
     "en": "Invocation for fear of Shirk",
-    "ar": "دعاء الخوف من الشرك"
+    "ar": "دعاء الخوف من الشرك",
+    "bn": "শির্কের ভয়ে দো‘আ",
+    "ml": "ശിർക്കിനെ ഭയപ്പെടുമ്പോൾ",
+    "hi": "शिर्क से भय की दुआ",
+    "fil": "Panalangin ng dahil sa pagkatakot sa Shirk",
+    "ur": "شرک سے محفوظ رہنے کی دعا"
   },
   "hm-cat-93": {
     "en": "Invocation for someone who tells you: May Allah bless you",
-    "ar": "الدعاء لمن قال: بارك الله فيك"
+    "ar": "الدعاء لمن قال: بارك الله فيك",
+    "bn": "কেউ যদি বলে, ‘আল্লাহ আপনার ওপর বরকত দিন’, তার জন্য দো‘আ",
+    "ml": "അല്ലാഹു താങ്കളെ അനുഗ്രഹിക്കട്ടെ എന്ന് പറഞ്ഞവന് വേണ്ടി",
+    "hi": "यह दुआ (अल्लाह तुझ में बरकत दे) देने वाले के लिए दुआ",
+    "fil": "Panalangin sa isang sinabihang kang:“(BA-RAKALLA-HUFEEK)pagpalain ka nawa ng Allah.”",
+    "ur": "برکت کی دعا دینے والے کو کیا کہا جائے؟"
   },
   "hm-cat-94": {
     "en": "Invocation against evil portent",
-    "ar": "دعاء كراهية الطيرة"
+    "ar": "دعاء كراهية الطيرة",
+    "bn": "অশুভ লক্ষণ গ্রহণকে অপছন্দ করে দো‘আ",
+    "ml": "ശകുനത്തെ വെറുത്താൽ",
+    "hi": "अपशगुन को अप्रिय जानने की दुआ",
+    "fil": "Panalangin sa hudyat ng mga masasamang pangitain",
+    "ur": "بدشگونی سے اظہار براءت کے لیے دعا"
   },
   "hm-cat-95": {
     "en": "Invocation for riding in a vehicle or on an animal",
-    "ar": "دعاء الركوب"
+    "ar": "دعاء الركوب",
+    "bn": "বাহনে আরোহণের দো‘আ",
+    "ml": "വാഹനത്തിൽ കയറുമ്പോൾ",
+    "hi": "सवारी पर सवार होने की दुआ",
+    "fil": "Panalangin kapag nakasakay ng sasakyan o ng hayop",
+    "ur": "سواری پر بیٹھنے کی دعا"
   },
   "hm-cat-96": {
     "en": "Invocation for traveling",
-    "ar": "دعاء السفر"
+    "ar": "دعاء السفر",
+    "bn": "সফরের দো‘আ",
+    "ml": "യാത്രയിലെ പ്രാർത്ഥന",
+    "hi": "यात्रा की दुआ",
+    "fil": "Panalangin para sa paglalakbay",
+    "ur": "اذان"
   },
   "hm-cat-97": {
     "en": "Invocation for entering a town or city",
-    "ar": "دعاء دخول القرية أو البلدة"
+    "ar": "دعاء دخول القرية أو البلدة",
+    "bn": "গ্রাম বা শহরে প্রবেশের দো‘আ",
+    "ml": "ഒരു ഗ്രാമത്തിലോ മറ്റു നാടുകളിലോ പ്രവേശിക്കുമ്പോൾ",
+    "hi": "गाँव या नगर में दाखिल होने की दुआ",
+    "fil": "Panalangin sa pagpasok sa isang bayan o siyudad",
+    "ur": "کسی شہر یا بستی میں داخل ہونے کی دعا"
   },
   "hm-cat-98": {
     "en": "Invocation for entering a market",
-    "ar": "دعاء دخول السوق"
+    "ar": "دعاء دخول السوق",
+    "bn": "বাজারে প্রবেশের দো‘আ",
+    "ml": "അങ്ങാടിയിൽ പ്രവേശിക്കുമ്പോൾ",
+    "hi": "बाज़ार में प्रवेश करने की दुआ",
+    "fil": "Panalangin para sa pagpasok sa palingke",
+    "ur": "بازار میں داخل ہونے کی دعا"
   },
   "hm-cat-99": {
     "en": "Invocation for when your vehicle or mount begins to fail",
-    "ar": "الدعاء إذا تعس المركوب"
+    "ar": "الدعاء إذا تعس المركوب",
+    "bn": "বাহন হোঁচট খেলে পড়ার দো‘আ",
+    "ml": "വാഹനമോ മൃഗമോ നഷ്ടപ്പെട്ടാൽ",
+    "hi": "सवारी के फिसलने के समय की दुआ",
+    "fil": "Panalangin kapag ang iyong sinasakyan o sasakyan ay nag-uumpisa ng masira",
+    "ur": "سواری پھسلنے کے وقت کی دعا"
   },
   "hm-cat-100": {
     "en": "The traveler's invocation for the one he leaves behind",
-    "ar": "دعاء المسافر للمقيم"
+    "ar": "دعاء المسافر للمقيم",
+    "bn": "মুকীম বা অবস্থানকারীদের জন্য মুসাফিরের দো‘আ",
+    "ml": "യാത്ര ചോദിക്കുമ്പോൾ",
+    "hi": "यात्री की मुक़ीम (ठहरे हुए) के लिए दुआ",
+    "fil": "Panalangin ng naglalakbay para sa kanyang mga iniwan",
+    "ur": "مسافر کی مقیم کے لیے دعا"
   },
   "hm-cat-101": {
     "en": "The resident's invocations for the traveler",
-    "ar": "دعاء المقيم للمسافر"
+    "ar": "دعاء المقيم للمسافر",
+    "bn": "মুসাফিরের জন্য মুকীম বা অবস্থানকারীর দো‘আ",
+    "ml": "യാത്ര പോകുന്നവന് വേണ്ടി",
+    "hi": "ठहरे हुए व्यक्ति की यात्री के लिए दुआ",
+    "fil": "Mga panalangin ng mga iniwanan para sa naglalakbay",
+    "ur": "مقیم کی مسافر کے لیے دعائیں"
   },
   "hm-cat-102": {
     "en": "Glorifying and magnifying Allah on the journey",
-    "ar": "التكبير والتسبيح في سير السفر"
+    "ar": "التكبير والتسبيح في سير السفر",
+    "bn": "সফরে চলার সময় তাকবীর ও তাসবীহ",
+    "ml": "യാത്രക്കിടയിൽ",
+    "hi": "यात्रा के करने के दौरान अल्लाह की बड़ाई और पवित्रता बयान करना",
+    "fil": "Ang Takbeer at Tasbeeh sa paglalakbay",
+    "ur": "دوران سفر تسبیح و تکبیر"
   },
   "hm-cat-103": {
     "en": "The traveler's invocation at dawn",
-    "ar": "دعاء المسافر إذا أسحر"
+    "ar": "دعاء المسافر إذا أسحر",
+    "bn": "রাত্রির শেষ প্রহরে মুসাফিরের দো‘আ",
+    "ml": "രാത്രിയുടെ അന്ത്യ യാമത്തിലാകുമ്പോൾ",
+    "hi": "यात्री के लिए सुबह के समय पढ़ने की दुआ",
+    "fil": "Ang panalangin ng isang naglalakbay sa umaga",
+    "ur": "دوران سفر صبح کے وقت کی دعا"
   },
   "hm-cat-104": {
     "en": "Invocation for a layover (stopping along the way) on the journey",
-    "ar": "الدعاء إذا نزل منزلاً في السفر"
+    "ar": "الدعاء إذا نزل منزلاً في السفر",
+    "bn": "সফরে বা অন্য অবস্থায় কোনো ঘরে নামলে পড়ার দো‘আ",
+    "ml": "യാത്രക്കിടയിൽ വല്ല സ്ഥലത്തും ഇറങ്ങിയാൽ",
+    "hi": "यात्रा के दौरान या बिना यात्रा के भी किसी जगह ठहरने की दुआ",
+    "fil": "Panalangin kapag bumaba ng pansamantala sa isang bahay o pook habang naglalakbay",
+    "ur": "دوران سفر یا سفر کے بغیر کسی جگہ ٹھہرنے کی دعا"
   },
   "hm-cat-105": {
     "en": "What to say upon returning from a Journey",
-    "ar": "ذكر الرجوع من السفر"
+    "ar": "ذكر الرجوع من السفر",
+    "bn": "সফর থেকে ফেরার যিকির",
+    "ml": "യാത്രയിൽ നിന്ന് മടങ്ങുമ്പോൾ",
+    "hi": "यात्रा से वापसी की दुआ",
+    "fil": "Ang babanggitin habang pauwi mula sa paglalakbay",
+    "ur": "سفر سے واپسی کی دعا"
   },
   "hm-cat-106": {
     "en": "What to say if something happens to please you or to displease you",
-    "ar": "ما يقول من سرّه أو ساءه أمر"
+    "ar": "ما يقول من سرّه أو ساءه أمر",
+    "bn": "আনন্দদায়ক অথবা অপছন্দনীয় কিছুর সম্মুখীন হলে যা বলবে",
+    "ml": "സന്തോഷിപ്പിക്കുന്നതോ വെറുപ്പിക്കുന്നതോ ആയ കാര്യം ഒരാൾക്കുണ്ടായാൽ",
+    "hi": "कोई प्रिय अथवा अप्रिय घटना घटित होते समय की दुआ",
+    "fil": "Ano ang babanggitin kapag may dumating na pangyayaring maaaring makapigbibigay ng kasiyahan o kawalang-kasiyahan",
+    "ur": "خوشخبری کی بات سننے ولا کیا کہے؟"
   },
   "hm-cat-107": {
     "en": "The excellence of asking for Allah's blessings upon the Prophet pbuh",
-    "ar": "فضل الصلاة على النبي صلى الله عليه وسلم"
+    "ar": "فضل الصلاة على النبي صلى الله عليه وسلم",
+    "bn": "নবী সাল্লাল্লাহু আলাইহি ওয়াসাল্লামের ওপর দুরূদ পাঠের ফযীলত",
+    "ml": "നബി (സ) യുടെ മേൽ സ്വലാത്ത് ചൊല്ലൽ",
+    "hi": "अल्लाह के नबी -सल्लल्लाहु अलैहि व सल्लम- पर दरूद भेजने की फ़ज़ीलत",
+    "fil": "Mga kahalagahan ng pagpapadala ng “Salawat” para sa Propeta ﷺ",
+    "ur": "رسول اللہ ﷺ پر درود بھیجنے کی فضیلت"
   },
   "hm-cat-108": {
     "en": "Spreading the greetings of Salam (Peace)",
-    "ar": "إفشاء السلام"
+    "ar": "إفشاء السلام",
+    "bn": "সালামের প্রসার",
+    "ml": "സലാം പ്രചരിപ്പിക്കുക",
+    "hi": "सलाम को आम करना",
+    "fil": "Ang kahalagahan ng pagbati ng Salam (Kapayapaan)",
+    "ur": "کثرت سے سلام کہنے کی تلقین"
   },
   "hm-cat-109": {
     "en": "How to reply to a disbeliever if he says Salam to you",
-    "ar": "كيف يرد السلام على الكافر إذا سلّم"
+    "ar": "كيف يرد السلام على الكافر إذا سلّم",
+    "bn": "কাফির সালাম দিলে কীভাবে জবাব দিবে",
+    "ml": "അവിശ്വാസി സലാം ചൊല്ലിയാൽ മടക്കേണ്ടതെങ്ങനെ?",
+    "hi": "यदि काफ़िर सलाम करे, तो उसका उत्तर कैसे दिया जाए?",
+    "fil": "Paano sagutin ang isang kafir kapag sinabihan ka na; “Assalamu Alaykom”",
+    "ur": "کافر کے سلام کا جواب"
   },
   "hm-cat-110": {
     "en": "Invocation upon hearing the cock's crow or the bray of a donkey",
-    "ar": "دعاء سماع صياح الديك ونهيق الحمار"
+    "ar": "دعاء سماع صياح الديك ونهيق الحمار",
+    "bn": "মোরগের ডাক ও গাধার স্বর শুনলে পড়ার দো‘আ",
+    "ml": "കോഴി കൂവുന്നതോ കഴുത കരയുന്നതോ കേട്ടാൽ",
+    "hi": "मुर्गे के बाँग देने और गधे के रेंकने के समय की दुआ",
+    "fil": "Panalangin kapag narinig ang tilaok ng manok at hiyaw (iyak) ng asno",
+    "ur": "مرغ کی اذان اور گدھے کے رینکنے کے وقت کی دعا"
   },
   "hm-cat-111": {
     "en": "Invocation upon hearing a dog barking in the night",
-    "ar": "دعاء سماع نباح الكلاب بالليل"
+    "ar": "دعاء سماع نباح الكلاب بالليل",
+    "bn": "রাতের বেলায় কুকুরের ডাক শুনলে দো‘আ",
+    "ml": "രാത്രിയിൽ നായ കുരക്കുന്നത് കേട്ടാൽ",
+    "hi": "रात को कुत्ते के भौंकने की आवाज़ सुनते समय की दुआ",
+    "fil": "Panalangin kapag narinig ang kahol ng aso sa gabi",
+    "ur": "رات کو کتوں کے بھونکنے کے وقت کی دعا"
   },
   "hm-cat-112": {
     "en": "Invocation for someone you have spoken ill to",
-    "ar": "الدعاء لمن سببته"
+    "ar": "الدعاء لمن سببته",
+    "bn": "যাকে আপনি গালি দিয়েছেন তার জন্য দো‘আ",
+    "ml": "നീ ആരെയെങ്കിലും ആക്ഷേപിച്ചാൽ",
+    "hi": "उस व्यक्ति के हक़ में दुआ, जिसे तुमने गाली दी हो",
+    "fil": "Panalangin para sa isang napagsabihan mo ng hindi maganda (o insulto)",
+    "ur": "ایسے شخص کے لیے دعا جسے گالی یا تکلیف دی ہو"
   },
   "hm-cat-113": {
     "en": "How a Muslim should praise another Muslim",
-    "ar": "كيف يثني المسلم على المسلم"
+    "ar": "كيف يثني المسلم على المسلم",
+    "bn": "কোনো মুসলিম অপর মুসলিমকে প্রশংসা করলে যা বলবে",
+    "ml": "ഒരു മുസ്ലിമിനെ പ്രശംസിക്കുമ്പോൾ",
+    "hi": "मुसलमान किसी मुसलमान की प्रशंसा में क्या कहे?",
+    "fil": "Paano purihin ng isang Muslim ang kapwa Muslim",
+    "ur": "مسلمان دوسرے مسلمان کی تعریف میں کیا کہے؟"
   },
   "hm-cat-114": {
     "en": "What a Muslim should say when he is praised",
-    "ar": "ما يقول المسلم إذا أُثني عليه"
+    "ar": "ما يقول المسلم إذا أُثني عليه",
+    "bn": "কোনো মুসলিমের প্রশংসা করা হলে সে যা বলবে",
+    "ml": "വിശുദ്ധനാക്കപ്പെട്ട ഒരു മുസ്ലിം പറയേണ്ടത്",
+    "hi": "जब कोई मुसलमान अपनी प्रशंसा सुने तो क्या कहे?",
+    "fil": "Ano ang dapat sabihin ng isang Muslim kapag siya ay pinuri",
+    "ur": "جب مسلمان اپنی تعریف سنے تو کیا کہے؟"
   },
   "hm-cat-115": {
     "en": "The pilgrim's announcement of his arrival for Hajj or Umrah",
-    "ar": "التلبية في الحج والعمرة"
+    "ar": "التلبية في الحج والعمرة",
+    "bn": "হজ বা উমরায় মুহরিম ব্যক্তি কীভাবে তালবিয়াহ পড়বে",
+    "ml": "ഹജജിലും ഉംറയിലും തൽബിയത്ത് ചൊല്ലേണ്ടതെങ്ങനെ?",
+    "hi": "हज या उमरा का एहराम बाँधा हुआ व्यक्ति तलबिया कैसे कहे?",
+    "fil": "Ang Talbiyyah sa Hajj at Umrah",
+    "ur": "حج یا عمرے کا احرام باندھنے والا لبیک کیسے کہے؟"
   },
   "hm-cat-116": {
     "en": "Saying Allahu Akbar when passing the Black Stone",
-    "ar": "التكبير عند استلام الحجر الأسود"
+    "ar": "التكبير عند استلام الحجر الأسود",
+    "bn": "হাজরে আসওয়াদের কাছে আসলে তাকবীর বলা",
+    "ml": "ഹജറുൽ അസ്വദിന്റെ നേരെ എത്തിയാൽ",
+    "hi": "हजर-ए-असवद के पास आते समय तकबीर कहना",
+    "fil": "Ang Pagbanggit ng Allahu Akbar kapag dumaan sa Hajar Al-Aswad (Black Stone)",
+    "ur": "حجر اسود کے قریب جا کر اللہ اکبر کہنا"
   },
   "hm-cat-117": {
     "en": "Invocation to be recited between the Yemenite Corner and the Black Stone",
-    "ar": "الدعاء بين الركن اليماني والحجر الأسود"
+    "ar": "الدعاء بين الركن اليماني والحجر الأسود",
+    "bn": "রুকনে ইয়ামানী ও হাজরে আসওয়াদের মাঝে দো‘আ",
+    "ml": "ഹജറുൽ അസ്വദിന്റേയും റുകുനുൽ യമാനിയുടേയും ഇടയിൽ",
+    "hi": "रुक्न-ए-यमानी और हजर-ए-असवद के बीच की दुआ",
+    "fil": "Ang panalangin sa pagitan ng Rukn Al-Yamani at Hajar Al-Aswad",
+    "ur": "رکن یمانی اور حجر اسود کے درمیان کی دعا"
   },
   "hm-cat-118": {
     "en": "Invocation to be recited while standing at Safa and Marwah",
-    "ar": "الدعاء عند الوقوف على الصفا والمروة"
+    "ar": "الدعاء عند الوقوف على الصفا والمروة",
+    "bn": "সাফা ও মারওয়ায় দাঁড়িয়ে যা পড়বে",
+    "ml": "സ്വഫായിലും മർവയിലും നിൽക്കുമ്പോൾ",
+    "hi": "सफ़ा और मरवा पर ठहरने समय की दुआ",
+    "fil": "Panalangin habang nakatayo sa Safa at Marwah",
+    "ur": "صفا اور مروہ کے مقام پر پڑھی جانے والی دعا"
   },
   "hm-cat-119": {
     "en": "Invocation to be recited on the Day of Arafat",
-    "ar": "دعاء يوم عرفة"
+    "ar": "دعاء يوم عرفة",
+    "bn": "‘আরাফাতের দিনে দো‘আ",
+    "ml": "അറഫയിൽ വെച്ചുള്ള പ്രാർത്ഥന",
+    "hi": "अरफ़ा के दिन की दुआ",
+    "fil": "Panalangin sa Araw ng Arafah",
+    "ur": "یوم عرفہ (۹ ذوالحجہ) کی دعا"
   },
   "hm-cat-120": {
     "en": "Supplication to be recited at the sacred area of Muzdalifah",
-    "ar": "الدعاء عند المشعر الحرام بمزدلفة"
+    "ar": "الدعاء عند المشعر الحرام بمزدلفة",
+    "bn": "মাশ‘আরুল হারাম তথা মুযদালিফায় যিকির",
+    "ml": "മശ്അറുൽ ഹറാമിൽ വെച്ചുള്ള പ്രാർത്ഥന",
+    "hi": "मशअर-ए-हराम के निकट का ज़िक्र",
+    "fil": "Ang `Thikr kapag nasa Mash-`aril `Haram (Muzdalifah)",
+    "ur": "مشعر حرام کے پاس ذکر و اذکار"
   },
   "hm-cat-121": {
     "en": "Saying Allahu Akbar while stoning the three pillars at Mina",
-    "ar": "التكبير عند رمي الجمرات الثلاث"
+    "ar": "التكبير عند رمي الجمرات الثلاث",
+    "bn": "জামরাসমূহে প্রত্যেক কংকর নিক্ষেপকালে তাকবীর বলা",
+    "ml": "ജംറയിൽ എറിയുമ്പോൾ",
+    "hi": "कंकड़ी मारते समय हर कंकड़ के साथ अल्लाहु अकबर कहना",
+    "fil": "Ang pagbanggit ng Takbir binabato ang tatlong Jamarat sa Mina",
+    "ur": "رمی جمرات کے وقت ہر کنکری کے ساتھ تکبیر"
   },
   "hm-cat-122": {
     "en": "What to say when surprised or startled",
-    "ar": "ما يقول عند التعجب والأمر السار"
+    "ar": "ما يقول عند التعجب والأمر السار",
+    "bn": "আশ্চর্যজনক ও আনন্দজনক বিষয়ের পর দো‘আ",
+    "ml": "ആശ്ചര്യകരവും സന്തോഷകരവുമായ കാര്യം ഉണ്ടായാൽ",
+    "hi": "आश्चर्यचकित करने वाली तथा प्रसन्नतापूर्ण बात सामने आने के समय की दुआ",
+    "fil": "Ang babanggitin kapag nabigla o natuwa",
+    "ur": "تعجب اور خوشی کے وقت کی دعا"
   },
   "hm-cat-123": {
     "en": "What to say when something that pleases you happens",
-    "ar": "ما يفعل من أتاه أمر يسره"
+    "ar": "ما يفعل من أتاه أمر يسره",
+    "bn": "আনন্দদায়ক কোনো সংবাদ আসলে যা করবে",
+    "ml": "സന്തോഷകരമായ കാര്യമുണ്ടായാൽ ചെയ്യേണ്ടത്",
+    "hi": "कोई प्रसन्नतापूर्ण बात सामने आने पर आदमी क्या करे?",
+    "fil": "Ano ang babanggitin kapag may pangyayaring nakapagpasiya sa iyo",
+    "ur": "خوشخبری ملنے پر سجدۂ شکر"
   },
   "hm-cat-124": {
     "en": "What to say when you feel a pain in your body",
-    "ar": "ما يقول ويفعل من أحس وجعاً في جسده"
+    "ar": "ما يقول ويفعل من أحس وجعاً في جسده",
+    "bn": "শরীরে কোনো ব্যথা অনুভব করলে যা করবে ও বলবে",
+    "ml": "ശരീരത്തിൽ വേദന അനുഭവിക്കുമ്പോൾ",
+    "hi": "शरीर में कोई दर्द होने पर आदमी क्या करे और क्या कहे?",
+    "fil": "Ano ang babanggitin kapag mayroon kang nararamdamang sakit sa iyong katawan",
+    "ur": "جسم میں تکلیف محسوس ہو تو کیا کہے؟"
   },
   "hm-cat-125": {
     "en": "What to say when you fear you may afflict something with the evil eye",
-    "ar": "ما يقول من خشي أن يصيب شيئاً بعينه"
+    "ar": "ما يقول من خشي أن يصيب شيئاً بعينه",
+    "bn": "কোনো কিছুর উপর নিজের চোখ লাগার ভয় থাকলে দো‘আ",
+    "ml": "കണ്ണേറ് ബാധിക്കുമെന്ന് ഭയന്നാൽ",
+    "hi": "जिसे भय हो कि उसकी नज़र किसी वस्तु को लग सकती है ,तो वह आदमी क्या कहे?",
+    "fil": "Panalangin ng sinumang may pangamba na maaaring malagay sa isang pagsubok ng dahil sa kanyang mata (paningin)",
+    "ur": "اپنی نظر لگ جانے کا اندیشہ ہو تو کیا کہے؟"
   },
   "hm-cat-126": {
     "en": "What to say when you feel frightened",
-    "ar": "دعاء من استشعر الخوف"
+    "ar": "دعاء من استشعر الخوف",
+    "bn": "ভীত অবস্থায় যা বলবে",
+    "ml": "ഭയപ്പെടുമ്പോൾ",
+    "hi": "घबराहट के समय का ज़िक्र",
+    "fil": "Ano ang sasabihin mo sa panahon ng pagkatakot",
+    "ur": "گھبراہٹ کے وقت کیا کہا جائے؟"
   },
   "hm-cat-127": {
     "en": "What to say when slaughtering or sacrificing an animal",
-    "ar": "ما يقول عند الذبح أو النحر"
+    "ar": "ما يقول عند الذبح أو النحر",
+    "bn": "পশু যবেহ বা নাহর করার সময় যা বলবে",
+    "ml": "അറവ് നടത്തുമ്പോൾ",
+    "hi": "ऊँट अथवा अन्य जानवरों को ज़बह करते समय क्या कहा जाए?",
+    "fil": "Ano ang sasabihin kapag kakatay ng (hayop o) hayop pang-alay",
+    "ur": "عام جانور یا اونٹ ذبح کرتے وقت کی دعا"
   },
   "hm-cat-128": {
     "en": "What to say to foil the devil's plots",
-    "ar": "ما يقال لرد كيد الشياطين"
+    "ar": "ما يقال لرد كيد الشياطين",
+    "bn": "দুষ্ট শয়তানদের ষড়যন্ত্র প্রতিহত করতে যা বলবে",
+    "ml": "പിശാചിന്റെ കുതന്ത്രങ്ങൾ തടയാൻ",
+    "hi": "सरकश शैतानों के फ़रेब से बचने की दुआ",
+    "fil": "Ang babanggitin upang supilin ang balak ng Shaytan",
+    "ur": "سرکش شیطانوں کے مکر و فریب سے بچنے کی دعا"
   },
   "hm-cat-129": {
     "en": "Repentance and seeking forgiveness",
-    "ar": "التوبة والاستغفار"
+    "ar": "التوبة والاستغفار",
+    "bn": "ক্ষমাপ্রার্থনা ও তাওবা করা",
+    "ml": "പാപമോചനമർത്ഥിക്കലും പ്രാർത്ഥിക്കലും",
+    "hi": "तौबा तथा क्षमा याचना",
+    "fil": "Ang Istighfar at Taubat (Paghihingi ng kapatawaran)",
+    "ur": "توبہ و استغفار"
   },
   "hm-cat-130": {
     "en": "The excellence of remembering Allah",
-    "ar": "فضل ذكر الله"
+    "ar": "فضل ذكر الله",
+    "bn": "তাসবীহ, তাহমীদ, তাহলীল ও তাকবীর -এর ফযীলত",
+    "ml": "തസ്ബീഹ്, തഹ്മീദ്, തഹ്ലീൽ, തക്ബീർ എന്നിവയുടെ ശ്രേഷ്ടത",
+    "hi": "सुबहान अल्लाह, अलहम्दु लिल्लाह, ला इलाह इल्लल्लाह तथा अल्लाहु अकबर कहने की फ़ज़ीलत",
+    "fil": "Mga Kahalagahan ng Tasbih, Tahmeed, Tahleel at Takbeer:",
+    "ur": "حمد و ثنا، تکبیر اور لا الہ الا اللہ کی فضیلت"
   },
   "hm-cat-131": {
     "en": "How the Prophet glorified Allah",
-    "ar": "كيف كان النبي صلى الله عليه وسلم يسبح"
+    "ar": "كيف كان النبي صلى الله عليه وسلم يسبح",
+    "bn": "কীভাবে নবী সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম তাসবীহ পাঠ করতেন?",
+    "ml": "നബി (സ) തസ്ബീഹ് ചൊല്ലിയത്",
+    "hi": "अल्लाह के नबी -सल्लल्लाहु अलैहि व सल्लम- तसबीह कैसे पढ़ते थे?",
+    "fil": "Paano pinupuri ng Propeta ﷺ ang Allah?",
+    "ur": "تسبیح کا نبوی طریقہ"
   }
 }

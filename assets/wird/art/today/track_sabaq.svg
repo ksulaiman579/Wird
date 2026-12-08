@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none"><defs>
+ <linearGradient id="green" x1="70" y1="55" x2="430" y2="470" gradientUnits="userSpaceOnUse"><stop stop-color="#24634E"/><stop offset="1" stop-color="#10382D"/></linearGradient>
+ <linearGradient id="gold" x1="120" y1="60" x2="390" y2="455" gradientUnits="userSpaceOnUse"><stop stop-color="#E8D6A9"/><stop offset=".5" stop-color="#C5A66A"/><stop offset="1" stop-color="#9F793B"/></linearGradient>
+ <linearGradient id="sage" x1="90" y1="50" x2="430" y2="440" gradientUnits="userSpaceOnUse"><stop stop-color="#DCE8DD"/><stop offset="1" stop-color="#8FAF9B"/></linearGradient>
+ <linearGradient id="ivory" x1="80" y1="70" x2="430" y2="450" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1EADB"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="8"/></filter>
+ <filter id="softshadow" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="4"/></filter>
+</defs>
+ <circle cx="256" cy="256" r="204" fill="url(#ivory)" stroke="#D6C8A8" stroke-width="5"/>
+ <circle cx="256" cy="256" r="178" stroke="#AFC4B2" stroke-width="3" stroke-dasharray="5 13"/>
+ <path d="M145 238 Q195 194 254 235 V346 Q202 309 145 342 Z" fill="url(#green)" stroke="#C5A66A" stroke-width="5"/>
+ <path d="M367 238 Q317 194 258 235 V346 Q310 309 367 342 Z" fill="url(#green)" stroke="#C5A66A" stroke-width="5"/>
+ <path d="M256 235 V346" stroke="#E8D6A9" stroke-width="5"/>
+ <path d="M181 256 Q211 237 236 252 M181 280 Q211 261 236 276 M181 304 Q211 285 236 300 M331 256 Q301 237 276 252 M331 280 Q301 261 276 276 M331 304 Q301 285 276 300" stroke="#F7F6F0" stroke-width="5" stroke-linecap="round"/>
+ <path d="M256 115 C238 139 239 159 256 174 C273 159 274 139 256 115Z" fill="url(#gold)"/>
+ <path d="M256 181 C234 163 215 165 204 182 M256 181 C278 163 297 165 308 182" stroke="#8FAF9B" stroke-width="7" stroke-linecap="round"/>
+</svg>

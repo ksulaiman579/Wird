@@ -17,10 +17,10 @@ class SearchDoc {
     this.arabic = '',
     this.text = '',
     this.extra = '',
-  })  : normTitle = normalizeForSearch(title),
-        normArabic = normalizeForSearch(arabic),
-        normText = normalizeForSearch(text),
-        normExtra = normalizeForSearch(extra);
+  }) : normTitle = normalizeForSearch(title),
+       normArabic = normalizeForSearch(arabic),
+       normText = normalizeForSearch(text),
+       normExtra = normalizeForSearch(extra);
 
   final SearchKind kind;
 
@@ -69,7 +69,8 @@ class SearchIndex {
 
     final ref = _ayahRef.firstMatch(q);
     if (ref != null) {
-      final route = '/read?surah=${int.parse(ref.group(1)!)}'
+      final route =
+          '/read?surah=${int.parse(ref.group(1)!)}'
           '&ayah=${int.parse(ref.group(2)!)}';
       final exact = docs.where((d) => d.route == route);
       if (exact.isNotEmpty) return [SearchHit(exact.first, 100)];
@@ -95,8 +96,16 @@ class SearchIndex {
 
   /// Space, hyphen and punctuation separate words ("al-ikhlas").
   static bool _isBoundary(int c) =>
-      c == 0x20 || c == 0x2D || c == 0x2E || c == 0x2C || c == 0x3A ||
-      c == 0x2014 || c == 0x28 || c == 0x29 || c == 0x5B || c == 0x5D;
+      c == 0x20 ||
+      c == 0x2D ||
+      c == 0x2E ||
+      c == 0x2C ||
+      c == 0x3A ||
+      c == 0x2014 ||
+      c == 0x28 ||
+      c == 0x29 ||
+      c == 0x5B ||
+      c == 0x5D;
 
   static double _fieldScore(String field, String q) {
     if (field.isEmpty) return 0;

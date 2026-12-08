@@ -2,8 +2,11 @@ import 'dart:io';
 
 import 'package:epub_plus/epub_plus.dart';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:wird/l10n/gen/app_localizations.dart';
 
 import '../../shared/glass/glass.dart';
+import '../../shared/ui/app_icon.dart';
 
 /// Pure-Dart in-app EPUB reader for Knowledge Library books (Item 1.21).
 /// Parses `.epub` files via [epub_plus] and renders chapters with clean typography
@@ -28,10 +31,22 @@ class _EpubReaderScreenState extends State<EpubReaderScreen> {
   late Future<EpubBook> _bookFuture;
   int _currentChapterIndex = 0;
 
+  String get _posKey => 'book.lastChapter.${widget.bookId}';
+
   @override
   void initState() {
     super.initState();
     _bookFuture = _loadBook();
+    // Reopen on the chapter last read.
+    SharedPreferences.getInstance().then((p) {
+      final saved = p.getInt(_posKey);
+      if (saved != null && mounted) setState(() => _currentChapterIndex = saved);
+    });
+  }
+
+  void _goTo(int i) {
+    _goTo(i);
+    SharedPreferences.getInstance().then((p) => p.setInt(_posKey, i));
   }
 
   Future<EpubBook> _loadBook() async {
@@ -56,67 +71,68 @@ class _EpubReaderScreenState extends State<EpubReaderScreen> {
     return FutureBuilder<EpubBook>(
       future: _bookFuture,
       builder: (context, snapshot) {
-          if (snapshot.connectionState != ConnectionState.done) {
-            return const Center(child: CircularProgressIndicator());
-          }
-          if (snapshot.hasError || !snapshot.hasData) {
-            return Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Text(
-                  'Failed to load EPUB: ${snapshot.error ?? "Unknown error"}',
-                  textAlign: TextAlign.center,
-                ),
+        if (snapshot.connectionState != ConnectionState.done) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        if (snapshot.hasError || !snapshot.hasData) {
+          return Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Text(
+                'Failed to load EPUB: ${snapshot.error ?? "Unknown error"}',
+                textAlign: TextAlign.center,
               ),
-            );
-          }
-
-          final book = snapshot.data!;
-          final chapters = _flattenChapters(book.chapters);
-          if (chapters.isEmpty) {
-            return const Center(child: Text('This book has no chapters.'));
-          }
-
-          final idx = _currentChapterIndex.clamp(0, chapters.length - 1);
-          final chapter = chapters[idx];
-          final blocks = _parseHtmlToBlocks(chapter.htmlContent ?? '');
-
-          return Column(
-            children: [
-              _ChapterHeader(
-                title: chapter.title ?? 'Chapter ${idx + 1}',
-                index: idx,
-                total: chapters.length,
-                onSelectChapter: () => _showChapterList(context, chapters),
-              ),
-              Expanded(
-                child: ListView.builder(
-                  padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
-                  itemCount: blocks.length + 1,
-                  itemBuilder: (context, i) {
-                    if (i == blocks.length) {
-                      return _ChapterNavFooter(
-                        index: idx,
-                        total: chapters.length,
-                        onPrev: idx > 0
-                            ? () => setState(() => _currentChapterIndex = idx - 1)
-                            : null,
-                        onNext: idx < chapters.length - 1
-                            ? () => setState(() => _currentChapterIndex = idx + 1)
-                            : null,
-                      );
-                    }
-                    return Padding(
-                      padding: const EdgeInsets.only(bottom: 14),
-                      child: _renderBlock(context, blocks[i]),
-                    );
-                  },
-                ),
-              ),
-            ],
+            ),
           );
-        },
-      );
+        }
+
+        final book = snapshot.data!;
+        final chapters = _flattenChapters(book.chapters);
+        if (chapters.isEmpty) {
+          return Center(child: Text(AppLocalizations.of(context).epubNoChapters));
+        }
+
+        final idx = _currentChapterIndex.clamp(0, chapters.length - 1);
+        final chapter = chapters[idx];
+        final blocks = _parseHtmlToBlocks(chapter.htmlContent ?? '');
+
+        return Column(
+          children: [
+            _ChapterHeader(
+              title: chapter.title ??
+                  AppLocalizations.of(context).epubChapterN('${idx + 1}'),
+              index: idx,
+              total: chapters.length,
+              onSelectChapter: () => _showChapterList(context, chapters),
+            ),
+            Expanded(
+              child: ListView.builder(
+                padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
+                itemCount: blocks.length + 1,
+                itemBuilder: (context, i) {
+                  if (i == blocks.length) {
+                    return _ChapterNavFooter(
+                      index: idx,
+                      total: chapters.length,
+                      onPrev: idx > 0
+                          ? () => _goTo(idx - 1)
+                          : null,
+                      onNext: idx < chapters.length - 1
+                          ? () => _goTo(idx + 1)
+                          : null,
+                    );
+                  }
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 14),
+                    child: _renderBlock(context, blocks[i]),
+                  );
+                },
+              ),
+            ),
+          ],
+        );
+      },
+    );
   }
 
   void _showChapterList(BuildContext context, List<EpubChapter> chapters) {
@@ -146,14 +162,15 @@ class _EpubReaderScreenState extends State<EpubReaderScreen> {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontWeight:
-                              selected ? FontWeight.bold : FontWeight.normal,
+                          fontWeight: selected
+                              ? FontWeight.bold
+                              : FontWeight.normal,
                         ),
                       ),
                       selected: selected,
                       onTap: () {
                         Navigator.of(context).pop();
-                        setState(() => _currentChapterIndex = i);
+                        _goTo(i);
                       },
                     );
                   },
@@ -169,9 +186,9 @@ class _EpubReaderScreenState extends State<EpubReaderScreen> {
   Widget _renderBlock(BuildContext context, _TextContentBlock block) {
     final style = block.isHeading
         ? Theme.of(context).textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.bold,
-              height: 1.4,
-            )
+            fontWeight: FontWeight.bold,
+            height: 1.4,
+          )
         : Theme.of(context).textTheme.bodyMedium?.copyWith(height: 1.6);
 
     return SelectableText(block.text, style: style);
@@ -195,7 +212,9 @@ class _EpubReaderScreenState extends State<EpubReaderScreen> {
         r'<h[1-3][^>]*>',
         caseSensitive: false,
       ).hasMatch(b);
-      final stripped = _decodeHtmlEntities(b.replaceAll(RegExp(r'<[^>]*>'), '').trim());
+      final stripped = _decodeHtmlEntities(
+        b.replaceAll(RegExp(r'<[^>]*>'), '').trim(),
+      );
       if (stripped.isNotEmpty) {
         out.add(_TextContentBlock(text: stripped, isHeading: isHeading));
       }
@@ -253,8 +272,8 @@ class _ChapterHeader extends StatelessWidget {
             style: Theme.of(context).textTheme.bodySmall,
           ),
           IconButton(
-            tooltip: 'Table of Contents',
-            icon: const Icon(Icons.list_rounded),
+            tooltip: AppLocalizations.of(context).epubContents,
+            icon: const AppIcon(WirdSymbol.menu),
             onPressed: onSelectChapter,
           ),
         ],
@@ -286,12 +305,12 @@ class _ChapterNavFooter extends StatelessWidget {
           OutlinedButton.icon(
             onPressed: onPrev,
             icon: const Icon(Icons.arrow_back_rounded, size: 16),
-            label: const Text('Previous'),
+            label: Text(AppLocalizations.of(context).commonPrevious),
           ),
           OutlinedButton.icon(
             onPressed: onNext,
             icon: const Icon(Icons.arrow_forward_rounded, size: 16),
-            label: const Text('Next'),
+            label: Text(AppLocalizations.of(context).commonNext),
           ),
         ],
       ),

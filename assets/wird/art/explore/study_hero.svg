@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640"><defs>
+      <linearGradient id="emerald" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2C7054"/><stop offset=".58" stop-color="#174A3A"/><stop offset="1" stop-color="#0D3027"/></linearGradient>
+      <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0C6"/><stop offset=".5" stop-color="#DDB96F"/><stop offset="1" stop-color="#A87935"/></linearGradient>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9E8DC"/><stop offset="1" stop-color="#F7F6F0"/></linearGradient>
+      <linearGradient id="ivory" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFCF3"/><stop offset="1" stop-color="#E8D9B8"/></linearGradient>
+      <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+    </defs><path d="M120 590V300Q120 130 480 70Q840 130 840 300V590Z" fill="url(#emerald)" stroke="url(#gold)" stroke-width="17"/><path d="M245 380Q360 305 480 380Q600 305 715 380V520Q600 445 480 520Q360 445 245 520Z" fill="#0D3027" stroke="#E7C779" stroke-width="12"/><path d="M480 380V520M285 416Q365 385 438 420M522 420Q595 385 675 416" stroke="#F7F6F0" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M480 135L510 200L580 210L530 260L540 330L480 295L420 330L430 260L380 210L450 200Z" fill="url(#gold)" stroke="#FFF0C6" stroke-width="8"/></svg>

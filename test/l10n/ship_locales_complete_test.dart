@@ -18,6 +18,11 @@ void main() {
   // Intentionally identical to English: brand/Islamic proper nouns,
   // transliterations, pure-placeholder strings, and Tagalog loanwords.
   const allowVerbatim = <String>{
+    'curJuzAmma', // proper name, same in Filipino (Stage 4 review)
+    'lookFeelHaptics', 'lookFeelBlur', 'lookFeelAuto', 'lookFeelFluid', 'lookFeelClassic', 'lookFeelOff', 'lookFeelOn', // Filipino tech loanwords
+    'commonJuzWord', 'recitationStop', 'tasbihGenericDhikr', 'nowPlayingSurahAyah', 'shababTitle', 'shababTopicAqeedah', 'shababTopicQuran', 'shababTopicHadith', // same words in Filipino
+    // Filipino keeps these English loanwords (Gemini review 2026-11-20).
+    'navHome', 'zakahCurrency', 'tasbihCustom', 'paletteMidnightEmerald', 'paletteTeal', 'palettePlum',
     'progressJuz', // "Juz" is the loanword in Filipino too
     'libDiscTafsir', 'libDiscHadith', 'libDiscDawah',
     // Book titles and hadith grade terms are kept as-is in Filipino.

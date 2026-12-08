@@ -1,10 +1,11 @@
+import '../../shared/ui/loading_skeleton.dart';
 import 'dart:async' show unawaited;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import '../quran_reader/quran_language_pack.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wird/l10n/gen/app_localizations.dart';
 
 import '../../core/backup/backup_service.dart';
@@ -18,11 +19,13 @@ import '../../core/prefs/app_language_provider.dart';
 import '../../core/theme/palette_provider.dart';
 import '../../core/theme/theme_mode_provider.dart';
 import '../../shared/glass/glass.dart';
+import '../../shared/ui/app_icon.dart';
 import '../quran_browser/quran_providers.dart';
 import '../quran_reader/reader_prefs.dart';
 import 'onboarding_controller.dart';
 import 'onboarding_state.dart';
 import '../../core/search/arabic_normalizer.dart';
+import '../../shared/ui/wird_art.dart';
 
 const _juzCount = 30;
 const _surahCount = 114;
@@ -70,6 +73,8 @@ const hadithCollectionSizeMb = <String, double>{
   'nasai': 9.3,
   'ibnmajah': 7.2,
   'malik': 3.4,
+  // Largest language pack (Hindi); English is 5.3, Malayalam 4.4.
+  'hadeethenc': 9.9,
 };
 
 /// Onboarding-only, session-scoped — which downloadable Hadith collections
@@ -90,8 +95,8 @@ class SelectedHadithCollectionsNotifier extends Notifier<Set<String>> {
 
 final selectedHadithCollectionsProvider =
     NotifierProvider<SelectedHadithCollectionsNotifier, Set<String>>(
-  SelectedHadithCollectionsNotifier.new,
-);
+      SelectedHadithCollectionsNotifier.new,
+    );
 
 class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});
@@ -106,37 +111,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   bool _completing = false;
 
   static const _stepCount = 3;
-
-  static const _disclaimerSeenKey = 'offline_disclaimer_seen';
-
-  @override
-  void initState() {
-    super.initState();
-    // First-boot disclaimer (M22.6): make it explicit that Wird is
-    // offline-first and any Al-Manhaj sign-in is optional + one-time.
-    WidgetsBinding.instance.addPostFrameCallback((_) => _maybeShowDisclaimer());
-  }
-
-  Future<void> _maybeShowDisclaimer() async {
-    final prefs = await SharedPreferences.getInstance();
-    if (prefs.getBool(_disclaimerSeenKey) ?? false) return;
-    if (!mounted) return;
-    await showDialog<void>(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) => AlertDialog(
-        title: Text(AppLocalizations.of(context).obDisclaimerTitle),
-        content: Text(AppLocalizations.of(context).obDisclaimerBody),
-        actions: [
-          FilledButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: Text(AppLocalizations.of(context).commonGotIt),
-          ),
-        ],
-      ),
-    );
-    await prefs.setBool(_disclaimerSeenKey, true);
-  }
 
   @override
   void dispose() {
@@ -173,7 +147,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       // error isn't swallowed from logs/crash reporting.
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(AppLocalizations.of(context).obFinishError('$e'))),
+          SnackBar(
+            content: Text(AppLocalizations.of(context).obFinishError('$e')),
+          ),
         );
       }
       rethrow;
@@ -200,29 +176,13 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   void Function() _prepareLanguagePackDownload() {
     final lang = ref.read(appLanguageProvider).value ?? 'en';
     if (lang == 'en' || lang == 'ar') return () {};
-    const iso3 = {'hi': 'hin', 'ml': 'mal', 'ur': 'urd', 'bn': 'ben'};
-
     // Read everything we need now: this runs after onboarding finishes,
-    // when this screen (and its `ref`) is already gone — using `ref` after
-    // an await threw, was swallowed, and no translation was ever installed
-    // (audit WQA-025).
+    // when this screen (and its `ref`) is already gone (audit WQA-025).
     final service = ref.read(translationPackServiceProvider);
     final readerPrefs = ref.read(readerPrefsProvider.notifier);
-    return () => unawaited(() async {
-      try {
-        final allowlist = await service.loadAllowlist();
-        final matches = allowlist.editions.where(
-            (e) => e.languageCode == lang || e.languageCode == iso3[lang]);
-        if (matches.isEmpty) return;
-        final entry = matches.first;
-        await readerPrefs
-            .updatePrefs((p) => p.copyWith(
-                extraEditionId: entry.id, showExtraTranslation: true));
-        await service.downloadAndInstall(entry);
-      } catch (_) {
-        // Best-effort — the Library screen offers it again.
-      }
-    }());
+    return () => unawaited(
+      useQuranTranslationFor(service, readerPrefs, lang, download: true),
+    );
   }
 
   /// Fire-and-forget, same rationale as the language-pack download: a
@@ -261,8 +221,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     IconButton(
                       icon: const Icon(Icons.arrow_back),
                       tooltip: AppLocalizations.of(context).commonBack,
-                      onPressed:
-                          _completing ? null : () => _goTo(_pageIndex - 1),
+                      onPressed: _completing
+                          ? null
+                          : () => _goTo(_pageIndex - 1),
                     )
                   else
                     const SizedBox(width: 48),
@@ -311,8 +272,11 @@ class _StepScaffold extends StatelessWidget {
     this.nextLabel,
     this.nextEnabled = true,
     this.busy = false,
+    this.header,
   });
 
+  /// Optional block above the title (the logo on the first step).
+  final Widget? header;
   final String title;
   final List<Widget> children;
   final VoidCallback? onNext;
@@ -327,12 +291,8 @@ class _StepScaffold extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            title,
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.w600,
-                ),
-          ),
+          if (header != null) Center(child: header!),
+          Text(title, style: Theme.of(context).textTheme.headlineSmall),
           const SizedBox(height: 16),
           // Flexible (not Expanded) so a short step's card hugs its content
           // instead of stretching to fill the screen with empty space —
@@ -389,11 +349,28 @@ class _LanguageStep extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final currentCode = ref.watch(appLanguageProvider).value ?? 'en';
 
+    final l = AppLocalizations.of(context);
     return _StepScaffold(
-      title: AppLocalizations.of(context).obLanguageTitle,
+      title: l.obLanguageTitle,
       onNext: onNext,
+      header: Column(
+        children: [
+          WirdLogo(size: 72, wordmark: true, tagline: l.brandTagline),
+          const SizedBox(height: 16),
+          // The offline / no-account promise, shown here instead of a
+          // first-launch popup (WQA-012).
+          Text(
+            l.obDisclaimerBody,
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+          // Returning users: restore first, skip setup.
+          const _RestoreBackupButton(),
+          const SizedBox(height: 12),
+        ],
+      ),
       children: [
-        Text(AppLocalizations.of(context).obLanguageSubtitle),
+        Text(l.obLanguageSubtitle),
         const SizedBox(height: 12),
         ...supportedAppLanguages.map((lang) {
           final isSelected = lang.code == currentCode;
@@ -405,7 +382,10 @@ class _LanguageStep extends ConsumerWidget {
                 ref.read(appLanguageProvider.notifier).setLanguage(lang.code);
               },
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 12,
+                ),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
@@ -415,14 +395,21 @@ class _LanguageStep extends ConsumerWidget {
                     width: isSelected ? 2 : 1,
                   ),
                   color: isSelected
-                      ? Theme.of(context).colorScheme.primaryContainer.withOpacity(0.3)
+                      ? Theme.of(context).colorScheme.primaryContainer
                       : null,
                 ),
                 child: Row(
                   children: [
-                    Text(
-                      lang.flagEmoji,
-                      style: const TextStyle(fontSize: 24),
+                    SizedBox(
+                      width: 34,
+                      child: Text(
+                        lang.marker,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          fontSize: kIsWeb ? 15 : 24,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
@@ -431,8 +418,11 @@ class _LanguageStep extends ConsumerWidget {
                         children: [
                           Text(
                             lang.nativeName,
-                            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                                  fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                            style: Theme.of(context).textTheme.titleMedium
+                                ?.copyWith(
+                                  fontWeight: isSelected
+                                      ? FontWeight.bold
+                                      : FontWeight.normal,
                                 ),
                           ),
                           Text(
@@ -453,8 +443,6 @@ class _LanguageStep extends ConsumerWidget {
             ),
           );
         }),
-        const SizedBox(height: 8),
-        const _RestoreBackupButton(),
       ],
     );
   }
@@ -496,8 +484,8 @@ class _RestoreBackupButtonState extends ConsumerState<_RestoreBackupButton> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-              content:
-                  Text(AppLocalizations.of(context).obRestoreFailed('$e'))),
+            content: Text(AppLocalizations.of(context).obRestoreFailed('$e')),
+          ),
         );
       }
     } finally {
@@ -516,7 +504,7 @@ class _RestoreBackupButtonState extends ConsumerState<_RestoreBackupButton> {
                 height: 16,
                 child: CircularProgressIndicator(strokeWidth: 2),
               )
-            : const Icon(Icons.restore_rounded),
+            : const AppIcon(WirdSymbol.refresh),
         label: Text(AppLocalizations.of(context).obRestoreBackup),
       ),
     );
@@ -536,9 +524,14 @@ class _WhatStep extends ConsumerWidget {
     final l = AppLocalizations.of(context);
 
     return _StepScaffold(
+      header: const Padding(
+        padding: EdgeInsets.only(bottom: 12),
+        child: WirdArt('memorise/learning_path', size: 96),
+      ),
       title: l.obScopeTitle,
       onNext: onNext,
-      nextEnabled: state.hasValidScope &&
+      nextEnabled:
+          state.hasValidScope &&
           (!state.wantsQuran || state.hasValidQuranSelection),
       children: [
         CheckboxListTile(
@@ -567,20 +560,27 @@ class _WhatStep extends ConsumerWidget {
           ),
         if (state.wantsQuran) ...[
           const Divider(height: 24),
-          Text(l.obQuranHowMuch,
-              style: Theme.of(context).textTheme.titleMedium),
+          Text(
+            l.obQuranHowMuch,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
           RadioGroup<String>(
             groupValue: state.quranSelectionType,
-            onChanged: (v) =>
-                controller.updateQuranSelection(selectionType: v),
+            onChanged: (v) => controller.updateQuranSelection(selectionType: v),
             child: Column(
               children: [
                 RadioListTile<String>(
-                    title: Text(l.planWholeQuran), value: 'whole'),
+                  title: Text(l.planWholeQuran),
+                  value: 'whole',
+                ),
                 RadioListTile<String>(
-                    title: Text(l.planSpecificJuz), value: 'juz'),
+                  title: Text(l.planSpecificJuz),
+                  value: 'juz',
+                ),
                 RadioListTile<String>(
-                    title: Text(l.planSpecificSurahs), value: 'surahs'),
+                  title: Text(l.planSpecificSurahs),
+                  value: 'surahs',
+                ),
               ],
             ),
           ),
@@ -608,9 +608,13 @@ class _WhatStep extends ConsumerWidget {
             child: Column(
               children: [
                 RadioListTile<String>(
-                    title: Text(l.planNormalOrder), value: 'normal'),
+                  title: Text(l.planNormalOrder),
+                  value: 'normal',
+                ),
                 RadioListTile<String>(
-                    title: Text(l.planReversedOrder), value: 'reversed'),
+                  title: Text(l.planReversedOrder),
+                  value: 'reversed',
+                ),
               ],
             ),
           ),
@@ -621,10 +625,7 @@ class _WhatStep extends ConsumerWidget {
 }
 
 class _JuzPickerTrigger extends StatelessWidget {
-  const _JuzPickerTrigger({
-    required this.selected,
-    required this.onChanged,
-  });
+  const _JuzPickerTrigger({required this.selected, required this.onChanged});
 
   final List<int> selected;
   final ValueChanged<List<int>> onChanged;
@@ -708,12 +709,16 @@ class _JuzPickerDialogState extends State<_JuzPickerDialog> {
                       if (_selected.length == _juzCount) {
                         _selected.clear();
                       } else {
-                        _selected.addAll(List.generate(_juzCount, (i) => i + 1));
+                        _selected.addAll(
+                          List.generate(_juzCount, (i) => i + 1),
+                        );
                       }
                     }),
-                    child: Text(_selected.length == _juzCount
-                        ? AppLocalizations.of(context).commonClearAll
-                        : AppLocalizations.of(context).commonSelectAll),
+                    child: Text(
+                      _selected.length == _juzCount
+                          ? AppLocalizations.of(context).commonClearAll
+                          : AppLocalizations.of(context).commonSelectAll,
+                    ),
                   ),
                 ],
               ),
@@ -727,7 +732,9 @@ class _JuzPickerDialogState extends State<_JuzPickerDialog> {
                   final isChecked = _selected.contains(juzNumber);
                   return CheckboxListTile(
                     value: isChecked,
-                    title: Text(AppLocalizations.of(context).commonJuzN(juzNumber)),
+                    title: Text(
+                      AppLocalizations.of(context).commonJuzN(juzNumber),
+                    ),
                     onChanged: (val) {
                       setState(() {
                         if (val == true) {
@@ -753,8 +760,13 @@ class _JuzPickerDialogState extends State<_JuzPickerDialog> {
                   ),
                   const SizedBox(width: 8),
                   FilledButton(
-                    onPressed: () => Navigator.of(context).pop(_selected.toList()..sort()),
-                    child: Text(AppLocalizations.of(context).obDoneCount(_selected.length)),
+                    onPressed: () =>
+                        Navigator.of(context).pop(_selected.toList()..sort()),
+                    child: Text(
+                      AppLocalizations.of(
+                        context,
+                      ).obDoneCount(_selected.length),
+                    ),
                   ),
                 ],
               ),
@@ -767,10 +779,7 @@ class _JuzPickerDialogState extends State<_JuzPickerDialog> {
 }
 
 class _SurahPickerTrigger extends StatelessWidget {
-  const _SurahPickerTrigger({
-    required this.selected,
-    required this.onChanged,
-  });
+  const _SurahPickerTrigger({required this.selected, required this.onChanged});
 
   final List<int> selected;
   final ValueChanged<List<int>> onChanged;
@@ -785,15 +794,18 @@ class _SurahPickerTrigger extends StatelessWidget {
           onPressed: () async {
             final result = await showDialog<List<int>>(
               context: context,
-              builder: (context) => _SurahPickerDialog(initialSelected: selected),
+              builder: (context) =>
+                  _SurahPickerDialog(initialSelected: selected),
             );
             if (result != null) onChanged(result);
           },
-          icon: const Icon(Icons.menu_book),
+          icon: const AppIcon(WirdSymbol.quran),
           label: Text(
             selected.isEmpty
                 ? AppLocalizations.of(context).obSelectSurahs
-                : AppLocalizations.of(context).obSelectedSurahs(selected.length),
+                : AppLocalizations.of(
+                    context,
+                  ).obSelectedSurahs(selected.length),
           ),
         ),
         if (selected.isNotEmpty) ...[
@@ -857,12 +869,16 @@ class _SurahPickerDialogState extends ConsumerState<_SurahPickerDialog> {
                       if (_selected.length == _surahCount) {
                         _selected.clear();
                       } else {
-                        _selected.addAll(List.generate(_surahCount, (i) => i + 1));
+                        _selected.addAll(
+                          List.generate(_surahCount, (i) => i + 1),
+                        );
                       }
                     }),
-                    child: Text(_selected.length == _surahCount
-                        ? AppLocalizations.of(context).commonClearAll
-                        : AppLocalizations.of(context).commonSelectAll),
+                    child: Text(
+                      _selected.length == _surahCount
+                          ? AppLocalizations.of(context).commonClearAll
+                          : AppLocalizations.of(context).commonSelectAll,
+                    ),
                   ),
                 ],
               ),
@@ -872,19 +888,23 @@ class _SurahPickerDialogState extends ConsumerState<_SurahPickerDialog> {
               child: TextField(
                 decoration: InputDecoration(
                   hintText: AppLocalizations.of(context).obSearchSurah,
-                  prefixIcon: const Icon(Icons.search),
+                  prefixIcon: const AppIcon(WirdSymbol.search),
                   isDense: true,
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
                 ),
-                onChanged: (val) => setState(() => _search = val.trim().toLowerCase()),
+                onChanged: (val) =>
+                    setState(() => _search = val.trim().toLowerCase()),
               ),
             ),
             const Divider(height: 1),
             Expanded(
               child: metaAsync.when(
-                loading: () => const Center(child: CircularProgressIndicator()),
+                loading: () => const LoadingSkeleton(),
                 error: (e, st) => Center(
-                    child: Text(AppLocalizations.of(context).obErrorSurahs('$e'))),
+                  child: Text(AppLocalizations.of(context).obErrorSurahs('$e')),
+                ),
                 data: (meta) {
                   final filtered = meta.surahs.where((s) {
                     if (_search.isEmpty) return true;
@@ -900,7 +920,9 @@ class _SurahPickerDialogState extends ConsumerState<_SurahPickerDialog> {
                       final isChecked = _selected.contains(surah.number);
                       return CheckboxListTile(
                         value: isChecked,
-                        title: Text('${surah.number}. ${surah.nameTransliterated}'),
+                        title: Text(
+                          '${surah.number}. ${surah.nameTransliterated}',
+                        ),
                         subtitle: Text(surah.nameArabic),
                         onChanged: (val) {
                           setState(() {
@@ -929,8 +951,13 @@ class _SurahPickerDialogState extends ConsumerState<_SurahPickerDialog> {
                   ),
                   const SizedBox(width: 8),
                   FilledButton(
-                    onPressed: () => Navigator.of(context).pop(_selected.toList()..sort()),
-                    child: Text(AppLocalizations.of(context).obDoneCount(_selected.length)),
+                    onPressed: () =>
+                        Navigator.of(context).pop(_selected.toList()..sort()),
+                    child: Text(
+                      AppLocalizations.of(
+                        context,
+                      ).obDoneCount(_selected.length),
+                    ),
                   ),
                 ],
               ),
@@ -990,7 +1017,9 @@ class _DailyStepState extends ConsumerState<_DailyStep> {
     if (mounted) {
       setState(() {
         _estimatedDays = estimateDaysToComplete(
-            totalWords, ref.read(onboardingControllerProvider).dailyMinutes);
+          totalWords,
+          ref.read(onboardingControllerProvider).dailyMinutes,
+        );
       });
     }
   }
@@ -1003,6 +1032,10 @@ class _DailyStepState extends ConsumerState<_DailyStep> {
         ref.watch(notificationPrefsProvider).value ?? const NotificationPrefs();
 
     return _StepScaffold(
+      header: const Padding(
+        padding: EdgeInsets.only(bottom: 12),
+        child: WirdArt('memorise/focus_target', size: 96),
+      ),
       title: l.obTimeTitle,
       onNext: widget.onFinish,
       nextLabel: l.commonFinish,
@@ -1012,9 +1045,9 @@ class _DailyStepState extends ConsumerState<_DailyStep> {
           child: Text(
             _formatMinutesLabel(l, widget.state.dailyMinutes),
             style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: Theme.of(context).colorScheme.primary,
-                ),
+              fontWeight: FontWeight.bold,
+              color: Theme.of(context).colorScheme.primary,
+            ),
           ),
         ),
         const SizedBox(height: 8),
@@ -1083,10 +1116,12 @@ class _DailyStepState extends ConsumerState<_DailyStep> {
                 if (picked != null) {
                   await ref
                       .read(notificationPrefsProvider.notifier)
-                      .updatePrefs((p) => p.copyWith(
-                            dailyReminderHour: picked.hour,
-                            dailyReminderMinute: picked.minute,
-                          ));
+                      .updatePrefs(
+                        (p) => p.copyWith(
+                          dailyReminderHour: picked.hour,
+                          dailyReminderMinute: picked.minute,
+                        ),
+                      );
                 }
               },
             ),

@@ -15,6 +15,12 @@ const List<int> hadithMilestones = [10, 20, 30, 40];
 const List<int> duaMilestones = [5, 15, 30];
 const List<int> streakMilestones = [7, 30, 100, 365];
 
+/// Recall badges (brief v4 Stage 3): earned by items still remembered after
+/// [recallIntervalDays] days, per track, not just by finishing new items.
+const List<int> recallMilestones = [5, 25];
+const int recallIntervalDays = 21;
+const List<String> recallTracks = ['quran', 'hadith', 'dua'];
+
 class AchievementStats {
   const AchievementStats({
     this.totalAyahGroupsMemorized = 0,
@@ -27,7 +33,12 @@ class AchievementStats {
     this.planFullyCompleted = false,
     this.earlyBirdSession = false,
     this.nightOwlSession = false,
+    this.retainedByTrack = const {},
   });
+
+  /// Items per track (quran | hadith | dua) whose review interval has reached
+  /// [recallIntervalDays] — i.e. recalled correctly over several weeks.
+  final Map<String, int> retainedByTrack;
 
   final int totalAyahGroupsMemorized;
   final int completedSurahCount;
@@ -119,6 +130,15 @@ List<AchievementRule> buildAchievementRules() {
         isUnlocked: (s) => s.duaMemorizedCount >= n,
         progressOf: (s) => _clampProgress(s.duaMemorizedCount, n),
       ),
+    for (final t in recallTracks)
+      for (final n in recallMilestones)
+        AchievementRule(
+          id: 'recall_${t}_$n',
+          title: 'Kept $n ($t)',
+          description: 'Still recall $n $t items after three weeks.',
+          isUnlocked: (s) => (s.retainedByTrack[t] ?? 0) >= n,
+          progressOf: (s) => _clampProgress(s.retainedByTrack[t] ?? 0, n),
+        ),
     for (final n in streakMilestones)
       AchievementRule(
         id: 'streak_$n',

@@ -57,6 +57,10 @@ class NotificationService {
 
   final FlutterLocalNotificationsPlugin _plugin;
 
+  /// How many notifications are scheduled (self-test report).
+  Future<int> pendingCount() async =>
+      (await _plugin.pendingNotificationRequests()).length;
+
   /// Called with a notification's `payload` (a router path) when the user
   /// taps it — wire this to `router.go(payload)` at app start.
   void Function(String payload)? onSelectPayload;
@@ -93,7 +97,8 @@ class NotificationService {
     final android = _plugin.resolvePlatformSpecificImplementation<
         AndroidFlutterLocalNotificationsPlugin>();
     if (android != null) {
-      await android.requestNotificationsPermission();
+      // No permission prompt here: it's asked only once there is something
+      // to schedule (see [reschedule]), not on a fresh install (WQA-012).
       // Drop older adhan channels so their locked channel-sound can't linger.
       for (final id in _legacyAdhanChannelIds) {
         await android.deleteNotificationChannel(channelId: id);
@@ -137,9 +142,22 @@ class NotificationService {
       }
     }
 
-    final ios = _plugin.resolvePlatformSpecificImplementation<
-        IOSFlutterLocalNotificationsPlugin>();
-    await ios?.requestPermissions(alert: true, badge: true, sound: true);
+  }
+
+  /// Asks for permission to show notifications. Called only when there are
+  /// reminders to schedule, so a new user isn't prompted before choosing
+  /// any (WQA-012). The system shows the dialog at most once or twice.
+  Future<void> _requestPermission() async {
+    try {
+      await _plugin
+          .resolvePlatformSpecificImplementation<
+              AndroidFlutterLocalNotificationsPlugin>()
+          ?.requestNotificationsPermission();
+      await _plugin
+          .resolvePlatformSpecificImplementation<
+              IOSFlutterLocalNotificationsPlugin>()
+          ?.requestPermissions(alert: true, badge: true, sound: true);
+    } catch (_) {}
   }
 
   /// Cancels everything pending and schedules [plan] fresh — simpler than
@@ -150,6 +168,7 @@ class NotificationService {
   /// an hour late (audit WQA-024); without the permission it falls back.
   Future<void> reschedule(List<PlannedNotification> plan) async {
     await _plugin.cancelAll();
+    if (plan.isNotEmpty) await _requestPermission();
     final android = _plugin.resolvePlatformSpecificImplementation<
         AndroidFlutterLocalNotificationsPlugin>();
     var exactAllowed = false;

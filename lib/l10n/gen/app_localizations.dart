@@ -555,7 +555,7 @@ abstract class AppLocalizations {
   /// Reading hub Start card subtitle when the user has not read before.
   ///
   /// In en, this message translates to:
-  /// **'Begin with Al-Fatiha'**
+  /// **'Begin with Al-Fatihah'**
   String get readingBeginFatiha;
 
   /// Reading hub Continue card button.
@@ -585,7 +585,7 @@ abstract class AppLocalizations {
   /// Reading hub section header + card title for the spaced-repetition session.
   ///
   /// In en, this message translates to:
-  /// **'Memorization'**
+  /// **'Memorisation'**
   String get readingMemorization;
 
   /// Reading hub Memorization card subtitle.
@@ -807,13 +807,13 @@ abstract class AppLocalizations {
   /// Home hero card when nothing remains for today.
   ///
   /// In en, this message translates to:
-  /// **'Today\'s goal: done!'**
+  /// **'Today\'s portions are done'**
   String get todayGoalDone;
 
-  /// Home hero card goal heading with progress.
+  /// Today plan panel: how many of today's portions (new + reviews) are done.
   ///
   /// In en, this message translates to:
-  /// **'Today\'s goal: {done}/{planned}'**
+  /// **'{done} of {planned} portions done today'**
   String todayGoalProgress(Object done, Object planned);
 
   /// Home hero breakdown: new items, reviews, estimated minutes.
@@ -909,8 +909,8 @@ abstract class AppLocalizations {
   /// Streak card day count.
   ///
   /// In en, this message translates to:
-  /// **'{streak} days'**
-  String todayStreakDays(Object streak);
+  /// **'{streak, plural, =1{1 day} other{{streak} days}}'**
+  String todayStreakDays(int streak);
 
   /// Key-insights empty state on a fresh install.
   ///
@@ -963,7 +963,7 @@ abstract class AppLocalizations {
   /// Reader Tajweed subtitle.
   ///
   /// In en, this message translates to:
-  /// **'Color-coded waqf & elongation marks'**
+  /// **'Colour-coded Tajweed rules'**
   String get readerTajweedDesc;
 
   /// Reader translation toggle + inline label.
@@ -1299,7 +1299,7 @@ abstract class AppLocalizations {
   /// Adhkar reader completion.
   ///
   /// In en, this message translates to:
-  /// **'All done! 🎉'**
+  /// **'All done!'**
   String get adhkarAllDone;
 
   /// Adhkar reader complete button.
@@ -1485,7 +1485,7 @@ abstract class AppLocalizations {
   /// Al-Manhaj coming-soon description.
   ///
   /// In en, this message translates to:
-  /// **'A structured Islamic-studies platform — coming soon, in shā’ Allah. It will offer sequenced courses grounded in the Qur’an and Sunnah upon the understanding of the Salaf: guided study tracks, vetted texts and audio, and teacher commentary — all in the same neutral, aqeedah-safe spirit as Wird.'**
+  /// **'A structured Islamic-studies platform — coming soon, in shā’ Allah. It will offer sequenced courses grounded in the Quran and Sunnah upon the understanding of the Salaf: guided study tracks, vetted texts and audio, and teacher commentary — all in the same neutral, aqeedah-safe spirit as Wird.'**
   String get almanhajComingSoon;
 
   /// Al-Manhaj offline reassurance.
@@ -1608,7 +1608,7 @@ abstract class AppLocalizations {
   /// **'Reveal'**
   String get flowReveal;
 
-  /// Self-grade: needs more practice.
+  /// Self-grade button: not memorised yet, bring it back soon.
   ///
   /// In en, this message translates to:
   /// **'Needs work'**
@@ -1752,7 +1752,7 @@ abstract class AppLocalizations {
   /// **'Stop'**
   String get commonStop;
 
-  /// Self-grade: memorized well.
+  /// Self-grade button: memorised, space out the next review.
   ///
   /// In en, this message translates to:
   /// **'I\'ve got it'**
@@ -1929,7 +1929,7 @@ abstract class AppLocalizations {
   /// Reset confirm dialog body (first).
   ///
   /// In en, this message translates to:
-  /// **'This erases your {label} memorization progress and starts it over from scratch. A backup of your current data will be exported first.'**
+  /// **'This erases your {label} memorisation progress and starts it over from scratch. A backup of your current data will be exported first.'**
   String settingsResetFirstBody(Object label);
 
   /// Reset-progress chip per scope.
@@ -1995,7 +1995,7 @@ abstract class AppLocalizations {
   /// Onboarding welcome body.
   ///
   /// In en, this message translates to:
-  /// **'Memorize the Quran, the 40 Hadith of an-Nawawi, and daily duas — at your own pace, fully offline.'**
+  /// **'Memorise the Quran, the 40 Hadith of an-Nawawi, and daily duas — at your own pace, fully offline.'**
   String get obWelcomeBody;
 
   /// Onboarding profile step title.
@@ -2037,7 +2037,7 @@ abstract class AppLocalizations {
   /// Onboarding scope step title.
   ///
   /// In en, this message translates to:
-  /// **'What do you want to memorize?'**
+  /// **'What do you want to memorise?'**
   String get obScopeTitle;
 
   /// Onboarding scope: hadith option.
@@ -2055,7 +2055,7 @@ abstract class AppLocalizations {
   /// Onboarding duas option subtitle.
   ///
   /// In en, this message translates to:
-  /// **'Adds the adhkar set to your memorization queue — you can add or remove individual duas any time from the Duas tab.'**
+  /// **'Adds the adhkar set to your memorisation queue — you can add or remove individual duas any time from the Duas tab.'**
   String get obScopeAlsoDuasDesc;
 
   /// Onboarding scope validation.
@@ -2073,7 +2073,7 @@ abstract class AppLocalizations {
   /// Onboarding when Quran not chosen.
   ///
   /// In en, this message translates to:
-  /// **'You\'ve chosen to skip Quran memorization.'**
+  /// **'You\'ve chosen to skip Quran memorisation.'**
   String get obQuranSkip;
 
   /// Onboarding Quran-scope step title.
@@ -2343,7 +2343,7 @@ abstract class AppLocalizations {
   /// About screen intro.
   ///
   /// In en, this message translates to:
-  /// **'Wird is an offline-first, ad-free companion for memorizing the Quran, the 40 Hadith of an-Nawawi, and daily duas — at your own pace, with no account required.'**
+  /// **'Wird is an offline-first, ad-free companion for memorising the Quran, the 40 Hadith of an-Nawawi, and daily duas — at your own pace, with no account required.'**
   String get aboutIntro;
 
   /// About screen section header.
@@ -2391,7 +2391,7 @@ abstract class AppLocalizations {
   /// Global search empty prompt.
   ///
   /// In en, this message translates to:
-  /// **'Type to search surahs and duas'**
+  /// **'Type to search ayahs, hadith and duas'**
   String get searchTypePrompt;
 
   /// Global search results header.
@@ -2907,7 +2907,7 @@ abstract class AppLocalizations {
   /// Authenticity note for Bukhari/Muslim.
   ///
   /// In en, this message translates to:
-  /// **'One of the two most authentic books after the Qur\'an. Its hadith are accepted as authentic (ṣaḥīḥ).'**
+  /// **'One of the two most authentic books after the Quran. Its hadith are accepted as authentic (ṣaḥīḥ).'**
   String get hadithNoteSahihayn;
 
   /// Authenticity note for Malik's Muwatta.
@@ -2997,13 +2997,13 @@ abstract class AppLocalizations {
   /// First-run tour, step 1 title.
   ///
   /// In en, this message translates to:
-  /// **'Five tabs, and a sixth'**
+  /// **'Four tabs on the bar'**
   String get tourStep1Title;
 
   /// First-run tour, step 1 body.
   ///
   /// In en, this message translates to:
-  /// **'Home, Quran, Explore, Duas, and More sit on the bar below. Press and swipe the bar sideways to reveal Al-Manhaj just past the edge.'**
+  /// **'Today, Read, Explore, and More sit on the bar below.'**
   String get tourStep1Body;
 
   /// First-run tour, step 2 title.
@@ -3018,16 +3018,16 @@ abstract class AppLocalizations {
   /// **'When you play Quran audio, a mini-player docks above the tabs so you can keep listening while you browse Duas, Explore, or anywhere else.'**
   String get tourStep2Body;
 
-  /// First-run tour, step 3 title.
+  /// First-run tip title explaining the Read and Explore tabs.
   ///
   /// In en, this message translates to:
-  /// **'Explore is your toolbox'**
+  /// **'Where things are'**
   String get tourStep3Title;
 
-  /// First-run tour, step 3 body.
+  /// First-run tip body explaining the Read and Explore tabs.
   ///
   /// In en, this message translates to:
-  /// **'Hadith collections, the Qibla compass, the Zakah calculator, and the Tasbih counter all live in the Explore tab.'**
+  /// **'Quran, Hadith and Duas are in the Read tab. Qibla, Zakah, Tasbih and the Knowledge Library are in Explore.'**
   String get tourStep3Body;
 
   /// Bold lead-in before hadith citations.
@@ -3195,19 +3195,19 @@ abstract class AppLocalizations {
   /// App-bar action/tooltip on a surah to mark the whole surah as already memorized.
   ///
   /// In en, this message translates to:
-  /// **'Mark as memorized'**
+  /// **'Mark as memorised'**
   String get quranMarkMemorized;
 
   /// Confirmation dialog body when marking a surah as already memorized.
   ///
   /// In en, this message translates to:
-  /// **'Mark this entire surah as already memorized? It will be scheduled for long-term revision instead of shown as new.'**
+  /// **'Mark this entire surah as already memorised? It will be scheduled for long-term revision instead of shown as new.'**
   String get quranMarkMemorizedBody;
 
   /// Confirm button that marks the surah memorized.
   ///
   /// In en, this message translates to:
-  /// **'Mark memorized'**
+  /// **'Mark memorised'**
   String get quranMarkMemorizedConfirm;
 
   /// Snackbar shown after marking a surah memorized.
@@ -3261,7 +3261,7 @@ abstract class AppLocalizations {
   /// App-bar action opening a picker to mark whole juz as already memorized.
   ///
   /// In en, this message translates to:
-  /// **'Mark a juz as memorized'**
+  /// **'Mark a juz as memorised'**
   String get quranMarkJuzMemorized;
 
   /// Shown when a search finds nothing.
@@ -3297,7 +3297,7 @@ abstract class AppLocalizations {
   /// Notification text (scheduled in the background).
   ///
   /// In en, this message translates to:
-  /// **'Today\'s memorization'**
+  /// **'Today\'s memorisation'**
   String get notifDailyTitle;
 
   /// Notification text (scheduled in the background).
@@ -3929,6 +3929,1380 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No bookmarks yet. Tap the bookmark icon on an ayah or hadith to save it here.'**
   String get bookmarksEmpty;
+
+  /// Bottom tab and hub title holding Quran, Hadith and Duas.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get navRead;
+
+  /// Read hub row under the Quran title.
+  ///
+  /// In en, this message translates to:
+  /// **'114 surahs, reader and recitation'**
+  String get readHubQuranDesc;
+
+  /// Read hub row under the Hadith title.
+  ///
+  /// In en, this message translates to:
+  /// **'Nawawi 40 and seven collections'**
+  String get readHubHadithDesc;
+
+  /// Read hub row under the Duas title.
+  ///
+  /// In en, this message translates to:
+  /// **'Hisn al-Muslim, morning and evening adhkar'**
+  String get readHubDuasDesc;
+
+  /// Session header: first stage (listen, meaning, read in full).
+  ///
+  /// In en, this message translates to:
+  /// **'Learn'**
+  String get sessionStageLearn;
+
+  /// Session header: second stage (hints, hidden, chain recall).
+  ///
+  /// In en, this message translates to:
+  /// **'Recall'**
+  String get sessionStageRecall;
+
+  /// Session header: last stage (self-test and grade).
+  ///
+  /// In en, this message translates to:
+  /// **'Test'**
+  String get sessionStageTest;
+
+  /// Small note above the two self-grade buttons explaining what they do.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs work brings it back sooner. Got it spaces it out.'**
+  String get flowGradeHint;
+
+  /// Small tagline under the Wird logo on the first setup screen. Keep short, uppercase where the script has case.
+  ///
+  /// In en, this message translates to:
+  /// **'LEARN · MEMORISE · GROW'**
+  String get brandTagline;
+
+  /// Intro line on the Data sources screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Wird only shows Quran, hadith and dua text from these sources, unchanged. Tap a source to open its site.'**
+  String get dataSourcesIntro;
+
+  /// Data sources heading for Quran audio.
+  ///
+  /// In en, this message translates to:
+  /// **'Recitation audio'**
+  String get dataSourcesRecitation;
+
+  /// Data sources heading for fonts and the adhan tone.
+  ///
+  /// In en, this message translates to:
+  /// **'Fonts and sounds'**
+  String get dataSourcesFonts;
+
+  /// Colour theme name in Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Evergreen & Ivory'**
+  String get paletteEvergreen;
+
+  /// Colour theme name in Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic Emerald & Gold'**
+  String get paletteClassic;
+
+  /// Colour theme name in Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep Forest & Brass'**
+  String get paletteForest;
+
+  /// Colour theme name in Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Jade & Champagne'**
+  String get paletteJade;
+
+  /// Colour theme name in Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Midnight Emerald'**
+  String get paletteMidnightEmerald;
+
+  /// Colour theme name in Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Sage & Paper'**
+  String get paletteSage;
+
+  /// Colour theme name in Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Ocean Teal'**
+  String get paletteTeal;
+
+  /// Colour theme name in Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Royal Sapphire & Gold'**
+  String get paletteSapphire;
+
+  /// Colour theme name in Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Desert Sand'**
+  String get paletteSand;
+
+  /// Colour theme name in Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Ottoman Ruby & Rose Gold'**
+  String get paletteRuby;
+
+  /// Colour theme name in Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Dusk Plum'**
+  String get palettePlum;
+
+  /// Reader options: slider for space between Arabic lines.
+  ///
+  /// In en, this message translates to:
+  /// **'Line spacing'**
+  String get readerLineSpacing;
+
+  /// Data sources section: bundled and downloaded content with editions.
+  ///
+  /// In en, this message translates to:
+  /// **'On this device'**
+  String get dataSourcesYourContent;
+
+  /// Data sources: app version row.
+  ///
+  /// In en, this message translates to:
+  /// **'App version'**
+  String get dataSourcesAppVersion;
+
+  /// Note under the on-device content list.
+  ///
+  /// In en, this message translates to:
+  /// **'Each edition is shown exactly as published. Hadith grades come from the scholars named in the source.'**
+  String get dataSourcesNoChange;
+
+  /// Button that takes back the last count on a dhikr counter.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get commonUndo;
+
+  /// Screen-reader label for the adhkar tap counter.
+  ///
+  /// In en, this message translates to:
+  /// **'Counted {count} of {total}. Tap to count.'**
+  String adhkarCounterLabel(Object count, Object total);
+
+  /// Button label (screen reader): pause audio or a download.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get commonPause;
+
+  /// Button label (screen reader): play audio or resume a download.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get commonPlay;
+
+  /// Button label (screen reader): previous ayah.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get commonPrevious;
+
+  /// Achievement: first ayah-group memorised.
+  ///
+  /// In en, this message translates to:
+  /// **'First Steps'**
+  String get achFirstAyah;
+
+  /// Achievement: one surah fully memorised.
+  ///
+  /// In en, this message translates to:
+  /// **'A Complete Surah'**
+  String get achFirstSurah;
+
+  /// Achievement: a juz fully memorised.
+  ///
+  /// In en, this message translates to:
+  /// **'Juz {n} Complete'**
+  String achJuz(Object n);
+
+  /// Achievement: n of the Nawawi 40 memorised.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} Hadith'**
+  String achHadith(Object n);
+
+  /// Achievement: n duas memorised.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} Duas'**
+  String achDuas(Object n);
+
+  /// Achievement: n-day streak.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}-Day Streak'**
+  String achStreak(Object n);
+
+  /// Achievement: session before Fajr.
+  ///
+  /// In en, this message translates to:
+  /// **'Early Bird'**
+  String get achEarlyBird;
+
+  /// Achievement: session late at night.
+  ///
+  /// In en, this message translates to:
+  /// **'Night Owl'**
+  String get achNightOwl;
+
+  /// Achievement: morning adhkar 7 days in a row.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhkar Consistency'**
+  String get achAdhkar7;
+
+  /// Achievement: everything in the plan memorised.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan Complete'**
+  String get achPlanComplete;
+
+  /// Hadith reader: the source has no Arabic for this narration.
+  ///
+  /// In en, this message translates to:
+  /// **'The Arabic text of this narration is not in the source.'**
+  String get hadithArabicMissing;
+
+  /// Hadith reader: the source has no translation for this narration.
+  ///
+  /// In en, this message translates to:
+  /// **'No translation of this narration in the source.'**
+  String get hadithTranslationMissing;
+
+  /// Hadith reader: this narration lacks the app-language text, English shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in your language in the source — shown in English.'**
+  String get hadithShownInEnglish;
+
+  /// Book reader opened for a book that isn't on the device.
+  ///
+  /// In en, this message translates to:
+  /// **'This book isn\'t downloaded. Download it from the library first, then open it here.'**
+  String get bookNotDownloaded;
+
+  /// EPUB reader: book has no chapters.
+  ///
+  /// In en, this message translates to:
+  /// **'This book has no chapters.'**
+  String get epubNoChapters;
+
+  /// EPUB reader: table of contents button.
+  ///
+  /// In en, this message translates to:
+  /// **'Contents'**
+  String get epubContents;
+
+  /// Edit plan: save failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the plan: {error}'**
+  String planSaveError(Object error);
+
+  /// Snackbar after choosing a city or using GPS.
+  ///
+  /// In en, this message translates to:
+  /// **'Location set to {name}.'**
+  String locationSetTo(Object name);
+
+  /// Sahih Muslim card: the commonly cited (Fuad Abd al-Baqi) number from the source.
+  ///
+  /// In en, this message translates to:
+  /// **'Cited as {n}'**
+  String hadithCitedAs(Object n);
+
+  /// Achievement description.
+  ///
+  /// In en, this message translates to:
+  /// **'Memorise your first ayah group.'**
+  String get achDescFirstAyah;
+
+  /// Achievement description.
+  ///
+  /// In en, this message translates to:
+  /// **'Fully memorise one surah.'**
+  String get achDescFirstSurah;
+
+  /// Achievement description.
+  ///
+  /// In en, this message translates to:
+  /// **'Fully memorise juz {n}.'**
+  String achDescJuz(Object n);
+
+  /// Achievement description.
+  ///
+  /// In en, this message translates to:
+  /// **'Memorise {n} of the 40 Hadith of an-Nawawi.'**
+  String achDescHadith(Object n);
+
+  /// Achievement description.
+  ///
+  /// In en, this message translates to:
+  /// **'Memorise {n} duas.'**
+  String achDescDuas(Object n);
+
+  /// Achievement description.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep a {n}-day streak.'**
+  String achDescStreak(Object n);
+
+  /// Achievement description.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete a session before Fajr.'**
+  String get achDescEarlyBird;
+
+  /// Achievement description.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete a session late at night.'**
+  String get achDescNightOwl;
+
+  /// Achievement description.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete morning adhkar for 7 days in a row.'**
+  String get achDescAdhkar7;
+
+  /// Achievement description.
+  ///
+  /// In en, this message translates to:
+  /// **'Memorise everything in your plan.'**
+  String get achDescPlanComplete;
+
+  /// EPUB reader: chapter without a title.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter {n}'**
+  String epubChapterN(Object n);
+
+  /// Today plan button after today's goal is met but more material is available.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn a bit more'**
+  String get todayDoMore;
+
+  /// Settings: prayer reminder uses the phone's normal notification sound.
+  ///
+  /// In en, this message translates to:
+  /// **'Default sound'**
+  String get toneDefaultSound;
+
+  /// Settings: prayer reminder plays the adhan recording.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhan (call to prayer)'**
+  String get toneAdhan;
+
+  /// Qibla compass: shown when the phone points at the Qibla (within 3 degrees).
+  ///
+  /// In en, this message translates to:
+  /// **'You are facing the Qibla'**
+  String get qiblaAligned;
+
+  /// Qibla compass: shown when the phone's magnetometer reports low accuracy.
+  ///
+  /// In en, this message translates to:
+  /// **'Compass needs calibrating: move your phone in a figure 8 a few times, away from metal and magnets.'**
+  String get qiblaCalibrate;
+
+  /// Qibla compass: fallback when the phone has no fused orientation sensor.
+  ///
+  /// In en, this message translates to:
+  /// **'Basic compass mode: keep your phone flat. The direction may be a few degrees off.'**
+  String get qiblaBasicCompass;
+
+  /// Review grade button: plain meaning of 'Again'.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t recall it'**
+  String get gradeAgainHint;
+
+  /// Review grade button: plain meaning of 'Hard'.
+  ///
+  /// In en, this message translates to:
+  /// **'Recalled with effort'**
+  String get gradeHardHint;
+
+  /// Review grade button: plain meaning of 'Good'.
+  ///
+  /// In en, this message translates to:
+  /// **'Recalled correctly'**
+  String get gradeGoodHint;
+
+  /// Review grade button: plain meaning of 'Easy'.
+  ///
+  /// In en, this message translates to:
+  /// **'Effortless'**
+  String get gradeEasyHint;
+
+  /// Review grade button: this choice brings the passage back later today.
+  ///
+  /// In en, this message translates to:
+  /// **'Again today'**
+  String get gradeNextToday;
+
+  /// Review grade button: when the passage comes back.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Next in 1 day} other{Next in {n} days}}'**
+  String gradeNextDays(int n);
+
+  /// Tasbih preset: the hadith reference for this wording and count. {ref} stays in English (book name and number).
+  ///
+  /// In en, this message translates to:
+  /// **'Source: {ref}'**
+  String tasbihSource(Object ref);
+
+  /// Tasbih preset with a round number the user chooses for themselves; it is not a count from the Sunnah.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal target, not a narrated count'**
+  String get tasbihPersonalTarget;
+
+  /// Settings switch: small vibrations on taps, counts and completions.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibration feedback'**
+  String get settingsHaptics;
+
+  /// Settings switch: optional gentle sounds (tasbih tick, completion chime). Off by default.
+  ///
+  /// In en, this message translates to:
+  /// **'Soft sounds'**
+  String get settingsSounds;
+
+  /// Settings: explains the soft sounds switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasbih tick and a short chime when you finish. Never plays over Quran recitation.'**
+  String get settingsSoundsDesc;
+
+  /// No description provided for @commonShowAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all ({count})'**
+  String commonShowAll(int count);
+
+  /// No description provided for @commonShowLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get commonShowLess;
+
+  /// No description provided for @commonJuzWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Juz'**
+  String get commonJuzWord;
+
+  /// No description provided for @tasbihGenericDhikr.
+  ///
+  /// In en, this message translates to:
+  /// **'Dhikr'**
+  String get tasbihGenericDhikr;
+
+  /// No description provided for @bookOpenTabFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t open the book. Your browser may have blocked the new tab.'**
+  String get bookOpenTabFailed;
+
+  /// No description provided for @nowPlayingSurahAyah.
+  ///
+  /// In en, this message translates to:
+  /// **'Surah {surah} · Ayah {ayah}'**
+  String nowPlayingSurahAyah(int surah, int ayah);
+
+  /// No description provided for @shababTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shabab Us Sunnah'**
+  String get shababTitle;
+
+  /// No description provided for @shababSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons and series'**
+  String get shababSubtitle;
+
+  /// No description provided for @shababSeries.
+  ///
+  /// In en, this message translates to:
+  /// **'Series'**
+  String get shababSeries;
+
+  /// No description provided for @shababLatest.
+  ///
+  /// In en, this message translates to:
+  /// **'More lessons'**
+  String get shababLatest;
+
+  /// No description provided for @shababWatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch on YouTube'**
+  String get shababWatch;
+
+  /// No description provided for @shababOpenChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the channel'**
+  String get shababOpenChannel;
+
+  /// No description provided for @shababDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview list. Being confirmed with Shabab Us Sunnah.'**
+  String get shababDraft;
+
+  /// No description provided for @shababLessonCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} lessons'**
+  String shababLessonCount(int count);
+
+  /// No description provided for @shababTopicPrayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer'**
+  String get shababTopicPrayer;
+
+  /// No description provided for @shababTopicAqeedah.
+  ///
+  /// In en, this message translates to:
+  /// **'Aqeedah'**
+  String get shababTopicAqeedah;
+
+  /// No description provided for @shababTopicQuran.
+  ///
+  /// In en, this message translates to:
+  /// **'Quran'**
+  String get shababTopicQuran;
+
+  /// No description provided for @shababTopicHadith.
+  ///
+  /// In en, this message translates to:
+  /// **'Hadith'**
+  String get shababTopicHadith;
+
+  /// No description provided for @shababTopicCharacter.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart and character'**
+  String get shababTopicCharacter;
+
+  /// No description provided for @shababTopicRamadan.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan and Zakah'**
+  String get shababTopicRamadan;
+
+  /// No description provided for @shababTopicGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get shababTopicGeneral;
+
+  /// No description provided for @recitationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check my recitation (beta)'**
+  String get recitationTitle;
+
+  /// No description provided for @recitationIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Recite from memory. Wird listens on your phone and marks missed or extra words. It does not check tajweed, and the recording never leaves your phone.'**
+  String get recitationIntro;
+
+  /// No description provided for @recitationDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the speech model (78 MB)'**
+  String get recitationDownload;
+
+  /// No description provided for @recitationStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start reciting'**
+  String get recitationStart;
+
+  /// No description provided for @recitationStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get recitationStop;
+
+  /// No description provided for @recitationListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening…'**
+  String get recitationListening;
+
+  /// No description provided for @recitationWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking…'**
+  String get recitationWorking;
+
+  /// No description provided for @recitationScore.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of words heard'**
+  String recitationScore(int percent);
+
+  /// No description provided for @recitationLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Grey: missed. Red: not in the text.'**
+  String get recitationLegend;
+
+  /// No description provided for @recitationNoMic.
+  ///
+  /// In en, this message translates to:
+  /// **'Wird needs the microphone for this.'**
+  String get recitationNoMic;
+
+  /// No description provided for @recitationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t check that. Please try again.'**
+  String get recitationFailed;
+
+  /// No description provided for @commonTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get commonTryAgain;
+
+  /// Update download stopped (network). The next try continues where it stopped.
+  ///
+  /// In en, this message translates to:
+  /// **'The download stopped. Check your connection and try again; it will continue where it stopped.'**
+  String get updateFailedNetwork;
+
+  /// Update file failed its size/checksum check and was deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'The downloaded update was damaged and has been deleted. Please try again.'**
+  String get updateFailedCorrupt;
+
+  /// Update file is for another app, older, or signed with another key; refused.
+  ///
+  /// In en, this message translates to:
+  /// **'This update file doesn\'t match the installed app, so it wasn\'t installed. Your data is safe.'**
+  String get updateFailedIdentity;
+
+  /// Small note under the mic status: audio is processed on the phone only.
+  ///
+  /// In en, this message translates to:
+  /// **'Stays on this phone. Nothing is recorded or sent.'**
+  String get recitationPrivacy;
+
+  /// Mic is on, waiting for the learner to start reciting.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening… start when you\'re ready'**
+  String get recitationWaiting;
+
+  /// Learner paused; the app is waiting, not finishing yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Take your time — continue when ready'**
+  String get recitationPausedHint;
+
+  /// Button: pause listening.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get recitationPause;
+
+  /// Button: resume listening.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get recitationResume;
+
+  /// Button: finish now (optional; the app also stops by itself).
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get recitationFinish;
+
+  /// Button: try the recitation again.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get recitationRetry;
+
+  /// Button: play the correct recitation audio.
+  ///
+  /// In en, this message translates to:
+  /// **'Hear it recited'**
+  String get recitationHearCorrect;
+
+  /// Setting: how long a pause must be before the app decides the learner has finished.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish after a pause of'**
+  String get recitationWaitLabel;
+
+  /// Short duration label, e.g. '2.5 s'.
+  ///
+  /// In en, this message translates to:
+  /// **'{s} s'**
+  String recitationSeconds(String s);
+
+  /// Result headline: words recited correctly out of the words that could be assessed.
+  ///
+  /// In en, this message translates to:
+  /// **'{correct} of {total} words recited as written'**
+  String recitationResult(int correct, int total);
+
+  /// Count of words the app could not judge reliably (shown, not counted as mistakes).
+  ///
+  /// In en, this message translates to:
+  /// **'{n} could not be assessed reliably'**
+  String recitationUncertain(int n);
+
+  /// No speech was detected.
+  ///
+  /// In en, this message translates to:
+  /// **'Didn\'t hear any recitation. Check the microphone and try again.'**
+  String get recitationNothingHeard;
+
+  /// Legend: word was not heard (high confidence).
+  ///
+  /// In en, this message translates to:
+  /// **'Not heard'**
+  String get recitationKeyMissed;
+
+  /// Legend: possible issue in this word (medium confidence).
+  ///
+  /// In en, this message translates to:
+  /// **'Possible issue — listen and retry'**
+  String get recitationKeyPossible;
+
+  /// Legend: could not assess reliably (low confidence, not a mistake).
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t assess'**
+  String get recitationKeyUnsure;
+
+  /// Legend: an extra or repeated word was heard.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra or repeated'**
+  String get recitationKeyExtra;
+
+  /// Respectful note: the app helps but is not a teacher.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a practice aid. Recite to a qualified teacher to check your tajweed.'**
+  String get recitationTeacherNote;
+
+  /// Title of the sheet listing the Tajweed rules highlighted in one ayah.
+  ///
+  /// In en, this message translates to:
+  /// **'Tajweed in this ayah'**
+  String get tajweedSheetTitle;
+
+  /// Note: the rule explanations have not yet been checked by a qualified teacher.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule notes are awaiting review by a qualified teacher. The colours show the text\'s rules; they don\'t check your recitation.'**
+  String get tajweedPendingReview;
+
+  /// Hub section: videos the user started and didn't finish.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue watching'**
+  String get shababContinueWatching;
+
+  /// Hub section: videos the user bookmarked.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get shababSaved;
+
+  /// Button: bookmark this video.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get shababSave;
+
+  /// Button: remove bookmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved ✓'**
+  String get shababUnsave;
+
+  /// Label for the user's own notes on a video.
+  ///
+  /// In en, this message translates to:
+  /// **'My notes'**
+  String get shababNotes;
+
+  /// Hint in the notes field; the time button adds the current position.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a note. Tap the clock to add the current time.'**
+  String get shababNoteHint;
+
+  /// Tooltip: insert the current video time into the note.
+  ///
+  /// In en, this message translates to:
+  /// **'Add current time'**
+  String get shababAddTime;
+
+  /// The video can't be played (removed, private, offline).
+  ///
+  /// In en, this message translates to:
+  /// **'This video can\'t be played right now. Check your connection, or try again later.'**
+  String get shababUnavailable;
+
+  /// Video is not cleared for playback inside the app.
+  ///
+  /// In en, this message translates to:
+  /// **'This video isn\'t available inside Wird. You can watch it on YouTube.'**
+  String get shababRestricted;
+
+  /// Search field hint in the Shabab hub.
+  ///
+  /// In en, this message translates to:
+  /// **'Search lessons'**
+  String get shababSearchHint;
+
+  /// Button: next lesson in the series.
+  ///
+  /// In en, this message translates to:
+  /// **'Next lesson'**
+  String get shababNext;
+
+  /// Plan screen section: how many new items per day for each track.
+  ///
+  /// In en, this message translates to:
+  /// **'New items per day'**
+  String get planNewPerDay;
+
+  /// Explains the per-track daily amounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Set each track on its own. Auto fits your daily time. Pause stops new learning in that track; its revision continues.'**
+  String get planNewPerDayHint;
+
+  /// Per-track amount: automatic (time budget only).
+  ///
+  /// In en, this message translates to:
+  /// **'Auto'**
+  String get planCapAuto;
+
+  /// Per-track amount: paused (no new items).
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get planCapPaused;
+
+  /// Progress section title: separate tracker per track.
+  ///
+  /// In en, this message translates to:
+  /// **'By track'**
+  String get trackSection;
+
+  /// Items held in long-term memory (3+ week interval).
+  ///
+  /// In en, this message translates to:
+  /// **'Retained'**
+  String get trackMastered;
+
+  /// Items currently being learned/revised.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning'**
+  String get trackLearning;
+
+  /// Items not yet introduced.
+  ///
+  /// In en, this message translates to:
+  /// **'Not started'**
+  String get trackNotStarted;
+
+  /// Revision items due today in this track.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get trackDueToday;
+
+  /// Share of reviews after a gap of a week or more that were recalled well.
+  ///
+  /// In en, this message translates to:
+  /// **'Recalled after a week or more: {percent}%'**
+  String trackRetention(int percent);
+
+  /// No delayed-recall data yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Long-term recall: not measured yet'**
+  String get trackRetentionNone;
+
+  /// Label for the small chart of revisions due over the next 7 days.
+  ///
+  /// In en, this message translates to:
+  /// **'Revision, next 7 days'**
+  String get trackNext7;
+
+  /// Why today's plan: revision is waiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Revision comes first today: more is due than fits your time.'**
+  String get adviceRevisionFirst;
+
+  /// Why today's plan: recent recall was weak.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent recall was shaky, so fewer new items until it settles.'**
+  String get adviceConsolidate;
+
+  /// Why today's plan: returning after a break (no guilt).
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back. Today starts lighter so you can pick up again easily.'**
+  String get adviceWelcomeBack;
+
+  /// Why today's plan: recall is strong.
+  ///
+  /// In en, this message translates to:
+  /// **'Recall has been strong — a good day for new material.'**
+  String get adviceReadyForNew;
+
+  /// Why today's plan: one item keeps being hard and returns sooner.
+  ///
+  /// In en, this message translates to:
+  /// **'One passage has been hard; it comes back sooner, in smaller parts.'**
+  String get adviceTargeted;
+
+  /// Why today's plan: nothing due, nothing new.
+  ///
+  /// In en, this message translates to:
+  /// **'All caught up. Keep what you\'ve memorised fresh, or add something new.'**
+  String get adviceMaintenance;
+
+  /// Small heading above the reason for today's plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Why this plan'**
+  String get adviceWhy;
+
+  /// Plan screen: section with ready-made starting plans (guided curricula).
+  ///
+  /// In en, this message translates to:
+  /// **'Start from a guided plan'**
+  String get curTitle;
+
+  /// Explains that a guided plan only fills in the choices below.
+  ///
+  /// In en, this message translates to:
+  /// **'Fills in the choices below. You can change anything before saving; your history is kept.'**
+  String get curHint;
+
+  /// Guided plan: Juz 30.
+  ///
+  /// In en, this message translates to:
+  /// **'Juz \'Amma'**
+  String get curJuzAmma;
+
+  /// Guided plan: Al-Fatihah and the last short surahs.
+  ///
+  /// In en, this message translates to:
+  /// **'Al-Fatihah and short surahs'**
+  String get curShortSurahs;
+
+  /// Guided plan: Juz 30 plus the Forty Hadith.
+  ///
+  /// In en, this message translates to:
+  /// **'Juz \'Amma + 40 Hadith'**
+  String get curQuranHadith;
+
+  /// Guided plan: daily-life duas first (Quran paused).
+  ///
+  /// In en, this message translates to:
+  /// **'Daily duas first'**
+  String get curDailyDuas;
+
+  /// Guided plan: the whole Quran at a steady pace.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole Quran, steady pace'**
+  String get curWholeQuran;
+
+  /// Plan: open the picker for exact hadith
+  ///
+  /// In en, this message translates to:
+  /// **'Choose hadith'**
+  String get planChooseHadith;
+
+  /// Plan: open the picker for exact duas
+  ///
+  /// In en, this message translates to:
+  /// **'Choose duas'**
+  String get planChooseDuas;
+
+  /// Picker: clear all picks
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get planChooseClear;
+
+  /// Picker: confirm
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get planChooseDone;
+
+  /// Picker search hint
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get planChooseSearch;
+
+  /// Picker: nothing picked means all items in book order
+  ///
+  /// In en, this message translates to:
+  /// **'None picked: all, in book order'**
+  String get planChooseAllHint;
+
+  /// Picker: number chosen
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 chosen} other{{count} chosen}}'**
+  String planChosenCount(int count);
+
+  /// Recall badge title; n = items, track = Quran/Hadith/Duas
+  ///
+  /// In en, this message translates to:
+  /// **'{track}: {n} kept'**
+  String achRecall(String n, String track);
+
+  /// Recall badge description
+  ///
+  /// In en, this message translates to:
+  /// **'Still recall {n} items in {track} after three weeks.'**
+  String achDescRecall(String n, String track);
+
+  /// Today card when the whole plan is learned
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan is learned'**
+  String get planDoneTitle;
+
+  /// Completion card body
+  ///
+  /// In en, this message translates to:
+  /// **'Everything in your plan has been learned. It now runs in keep-up mode: reviews only, so you don\'t forget. Start a new plan whenever you\'re ready; nothing is lost.'**
+  String get planDoneBody;
+
+  /// Completion card: open progress
+  ///
+  /// In en, this message translates to:
+  /// **'See progress'**
+  String get planDoneSummary;
+
+  /// Completion card: start a new plan
+  ///
+  /// In en, this message translates to:
+  /// **'New plan'**
+  String get planDoneNew;
+
+  /// Settings: quiet hours switch
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet hours'**
+  String get settingsQuietHours;
+
+  /// Quiet hours off description
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders wait until quiet hours end. The adhan is never moved.'**
+  String get settingsQuietHoursDesc;
+
+  /// Quiet hours start button prefix
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get settingsQuietFrom;
+
+  /// Quiet hours end button prefix
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get settingsQuietTo;
+
+  /// Settings: Look & feel page title
+  ///
+  /// In en, this message translates to:
+  /// **'Look & feel'**
+  String get lookFeelTitle;
+
+  /// Settings entry subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Page style, vibration, blur, motion, sounds'**
+  String get lookFeelSubtitle;
+
+  /// Look & feel: page transition style
+  ///
+  /// In en, this message translates to:
+  /// **'Page style'**
+  String get lookFeelPageStyle;
+
+  /// Page style explanation
+  ///
+  /// In en, this message translates to:
+  /// **'Fluid slides pages like an iPhone and follows your finger when you go back. Classic uses Android\'s own style.'**
+  String get lookFeelPageStyleDesc;
+
+  /// Look & feel: vibration strength
+  ///
+  /// In en, this message translates to:
+  /// **'Vibration'**
+  String get lookFeelHaptics;
+
+  /// Vibration explanation
+  ///
+  /// In en, this message translates to:
+  /// **'A different feel for taps, counts, finishing a set and mistakes. Your phone\'s own touch-vibration switch still applies.'**
+  String get lookFeelHapticsDesc;
+
+  /// Look & feel: frosted blur
+  ///
+  /// In en, this message translates to:
+  /// **'Blur'**
+  String get lookFeelBlur;
+
+  /// Blur explanation
+  ///
+  /// In en, this message translates to:
+  /// **'A frosted tab bar, and a soft blur behind sheets and previews. Auto turns it off when your phone asks for less motion or more contrast.'**
+  String get lookFeelBlurDesc;
+
+  /// Look & feel: motion
+  ///
+  /// In en, this message translates to:
+  /// **'Motion'**
+  String get lookFeelMotion;
+
+  /// Motion explanation
+  ///
+  /// In en, this message translates to:
+  /// **'Reduced keeps screens changing instantly, without sliding or bouncing. It also follows your phone\'s \"Remove animations\".'**
+  String get lookFeelMotionDesc;
+
+  /// Option: automatic
+  ///
+  /// In en, this message translates to:
+  /// **'Auto'**
+  String get lookFeelAuto;
+
+  /// Option: iOS-like page style
+  ///
+  /// In en, this message translates to:
+  /// **'Fluid'**
+  String get lookFeelFluid;
+
+  /// Option: Android page style
+  ///
+  /// In en, this message translates to:
+  /// **'Classic'**
+  String get lookFeelClassic;
+
+  /// Option: off
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get lookFeelOff;
+
+  /// Option: on
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get lookFeelOn;
+
+  /// Option: light vibration
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get lookFeelLight;
+
+  /// Option: normal vibration
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get lookFeelNormal;
+
+  /// Option: full motion
+  ///
+  /// In en, this message translates to:
+  /// **'Full'**
+  String get lookFeelFull;
+
+  /// Option: reduced motion
+  ///
+  /// In en, this message translates to:
+  /// **'Reduced'**
+  String get lookFeelReduced;
+
+  /// Hint where text size lives
+  ///
+  /// In en, this message translates to:
+  /// **'Text size is set inside each reader (Aa). The Quran reader also has line spacing.'**
+  String get lookFeelTextHint;
+
+  /// Tooltip: open item quick actions
+  ///
+  /// In en, this message translates to:
+  /// **'More actions'**
+  String get itemMoreActions;
+
+  /// Action: add this hadith/dua to my plan
+  ///
+  /// In en, this message translates to:
+  /// **'Add to my plan'**
+  String get itemAddToPlan;
+
+  /// Snackbar: added to plan
+  ///
+  /// In en, this message translates to:
+  /// **'Added to your plan'**
+  String get itemAddedToPlan;
+
+  /// Snackbar: already in plan
+  ///
+  /// In en, this message translates to:
+  /// **'Already in your plan'**
+  String get itemAlreadyInPlan;
+
+  /// Snackbar: copied to clipboard
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get itemCopied;
+
+  /// No description provided for @quranPackPromptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the Quran translation?'**
+  String get quranPackPromptTitle;
+
+  /// No description provided for @quranPackPromptBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Get the Quran translation in {language}? It\'s about 1 MB and works offline.'**
+  String quranPackPromptBody(String language);
+
+  /// No description provided for @quranPackDownloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading the Quran translation…'**
+  String get quranPackDownloading;
+
+  /// No description provided for @hadithNameHadeethenc.
+  ///
+  /// In en, this message translates to:
+  /// **'Encyclopedia of Translated Prophetic Hadiths'**
+  String get hadithNameHadeethenc;
+
+  /// No description provided for @hadithDescHadeethenc.
+  ///
+  /// In en, this message translates to:
+  /// **'Simplified explanations and clear translations of the authentic Prophetic hadiths. From HadeethEnc.'**
+  String get hadithDescHadeethenc;
+
+  /// Downloads screen when My plan has nothing to download.
+  ///
+  /// In en, this message translates to:
+  /// **'No plan yet. Set one up, or pick Full Quran.'**
+  String get downloadsNoPlan;
+
+  /// Qibla screen location line when no city is set.
+  ///
+  /// In en, this message translates to:
+  /// **'No city selected yet.'**
+  String get qiblaNoCity;
+
+  /// Today card title, monthly backup reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up your progress'**
+  String get backupReminderTitle;
+
+  /// Today card body, monthly backup reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Your progress is only on this phone. Save a backup file to Drive, Files or a chat, so you don\'t lose it if the phone is lost.'**
+  String get backupReminderBody;
+
+  /// Button: share a backup file.
+  ///
+  /// In en, this message translates to:
+  /// **'Save backup'**
+  String get backupReminderAction;
+
+  /// Button: hide the backup reminder for a month.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get backupReminderLater;
+
+  /// Settings: heading over today's five prayer times.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s prayer times'**
+  String get prayerTodayTitle;
+
+  /// iPhone Safari hint title.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Wird to your Home Screen'**
+  String get iosInstallTitle;
+
+  /// iPhone Safari hint body.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the Share button in Safari, then \"Add to Home Screen\". Wird then opens full screen, works offline, and Safari won\'t clear your progress after a while of not using it.'**
+  String get iosInstallBody;
+
+  /// Dismiss the iPhone install hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get iosInstallDismiss;
 }
 
 class _AppLocalizationsDelegate

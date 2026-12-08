@@ -13,13 +13,18 @@ class ReferenceLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final gold = theme.colorScheme.secondary;
+    final gold = theme.colorScheme.primary;
     final entries = citations.entries.toList();
 
     return Wrap(
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        Text(AppLocalizations.of(context).referenceLabel, style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w700)),
+        Text(
+          AppLocalizations.of(context).referenceLabel,
+          style: theme.textTheme.bodySmall?.copyWith(
+            fontWeight: FontWeight.w700,
+          ),
+        ),
         for (var i = 0; i < entries.length; i++)
           GestureDetector(
             onTap: entries[i].value,
@@ -27,7 +32,9 @@ class ReferenceLine extends StatelessWidget {
               i == entries.length - 1 ? entries[i].key : '${entries[i].key}, ',
               style: theme.textTheme.bodySmall?.copyWith(
                 color: gold,
-                decoration: entries[i].value == null ? null : TextDecoration.underline,
+                decoration: entries[i].value == null
+                    ? null
+                    : TextDecoration.underline,
               ),
             ),
           ),

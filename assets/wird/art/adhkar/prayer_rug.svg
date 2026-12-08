@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none"><defs>
+      <linearGradient id="green" x1="65" y1="35" x2="430" y2="480" gradientUnits="userSpaceOnUse"><stop stop-color="#24634E"/><stop offset="1" stop-color="#10382D"/></linearGradient>
+      <linearGradient id="gold" x1="80" y1="30" x2="430" y2="480" gradientUnits="userSpaceOnUse"><stop stop-color="#E8D6A9"/><stop offset=".5" stop-color="#C5A66A"/><stop offset="1" stop-color="#987039"/></linearGradient>
+      <linearGradient id="paper" x1="90" y1="80" x2="420" y2="430" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3EBDD"/></linearGradient>
+      <linearGradient id="sage" x1="80" y1="40" x2="430" y2="460" gradientUnits="userSpaceOnUse"><stop stop-color="#E5EEE5"/><stop offset="1" stop-color="#8FAF9B"/></linearGradient>
+      <filter id="shadow" x="-25%" y="-25%" width="150%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+    </defs>
+  <path d="M115 68 H397 V438 H115Z" fill="url(#green)" stroke="url(#gold)" stroke-width="10"/>
+  <path d="M145 98 H367 V407 H145Z" stroke="#E8D6A9" stroke-width="5" fill="none"/>
+  <path d="M256 138 C196 138 169 188 169 252 H343 C343 188 316 138 256 138Z" fill="url(#sage)" stroke="url(#gold)" stroke-width="7"/>
+  <path d="M256 172 L281 218 L333 224 L294 259 L305 310 L256 285 L207 310 L218 259 L179 224 L231 218Z" fill="url(#gold)"/>
+  <path d="M170 357 H342 M182 379 H330" stroke="#E8D6A9" stroke-width="7" stroke-linecap="round"/>
+</svg>

@@ -6,6 +6,7 @@ import 'font_size_chips.dart';
 import 'reference_line.dart';
 import 'verse_roundel.dart';
 import './arabic_prose_text.dart';
+import 'app_icon.dart';
 
 /// The hadith/dua list-card pattern (M23 design spec): a big gold ordinal,
 /// bold title, a 2-line translation teaser, an optional single Arabic
@@ -24,6 +25,7 @@ class NumberedContentCard extends StatelessWidget {
     this.onTap,
     this.onShare,
     this.onBookmark,
+    this.onMore,
     this.bookmarked = false,
     this.onPlay,
     this.onFontIncrease,
@@ -38,6 +40,9 @@ class NumberedContentCard extends StatelessWidget {
   final VoidCallback? onTap;
   final VoidCallback? onShare;
   final VoidCallback? onBookmark;
+
+  /// Opens the item's quick actions (the same card as long-press).
+  final VoidCallback? onMore;
   final bool bookmarked;
   final VoidCallback? onPlay;
   final VoidCallback? onFontIncrease;
@@ -46,7 +51,7 @@ class NumberedContentCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final gold = theme.colorScheme.secondary;
+    final gold = theme.colorScheme.primary;
 
     return GlassCard(
       // No blur: one of these per list row (M27.4).
@@ -67,14 +72,27 @@ class NumberedContentCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(title, style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+                    Text(
+                      title,
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
                     const SizedBox(height: 4),
-                    Text(teaser, maxLines: 2, overflow: TextOverflow.ellipsis, style: theme.textTheme.bodyMedium),
+                    Text(
+                      teaser,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodyMedium,
+                    ),
                   ],
                 ),
               ),
               if (onFontIncrease != null && onFontDecrease != null)
-                FontSizeChips(onIncrease: onFontIncrease!, onDecrease: onFontDecrease!),
+                FontSizeChips(
+                  onIncrease: onFontIncrease!,
+                  onDecrease: onFontDecrease!,
+                ),
             ],
           ),
           if (arabic != null) ...[
@@ -85,7 +103,11 @@ class NumberedContentCard extends StatelessWidget {
               textDirection: TextDirection.rtl,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontFamily: 'UthmanicHafs', fontSize: 20),
+              style: const TextStyle(
+                fontFamily: 'UthmanicHafs',
+                fontFamilyFallback: ['NotoNaskhArabicUI'],
+                fontSize: 20,
+              ),
             ),
           ],
           if (citations.isNotEmpty) ...[
@@ -96,19 +118,34 @@ class NumberedContentCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
               if (onShare != null)
-                IconButton(onPressed: onShare, icon: const Icon(Icons.share_outlined), tooltip: 'Share'),
+                IconButton(
+                  onPressed: onShare,
+                  icon: const AppIcon(WirdSymbol.share),
+                  tooltip: AppLocalizations.of(context).commonShare,
+                ),
               if (onBookmark != null)
                 IconButton(
                   onPressed: onBookmark,
-                  icon: Icon(bookmarked ? Icons.bookmark : Icons.bookmark_border),
+                  icon: Icon(
+                    bookmarked ? Icons.bookmark : Icons.bookmark_border,
+                  ),
                   tooltip: AppLocalizations.of(context).commonBookmark,
+                ),
+              if (onMore != null)
+                IconButton(
+                  onPressed: onMore,
+                  icon: const Icon(Icons.more_horiz_rounded),
+                  tooltip: AppLocalizations.of(context).itemMoreActions,
                 ),
               if (onPlay != null)
                 IconButton.filled(
                   onPressed: onPlay,
-                  icon: const Icon(Icons.play_arrow),
-                  style: IconButton.styleFrom(backgroundColor: gold, foregroundColor: Colors.black),
-                  tooltip: 'Play',
+                  icon: const AppIcon(WirdSymbol.play),
+                  style: IconButton.styleFrom(
+                    backgroundColor: gold,
+                    foregroundColor: Colors.black,
+                  ),
+                  tooltip: AppLocalizations.of(context).commonPlay,
                 ),
             ],
           ),

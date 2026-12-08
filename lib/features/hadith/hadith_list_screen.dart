@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import 'package:wird/l10n/gen/app_localizations.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -9,7 +10,9 @@ import '../../shared/glass/glass.dart';
 import '../../shared/ui/ui.dart';
 import '../../core/prefs/app_language_provider.dart';
 import 'hadith_providers.dart';
+import '../settings/plan_edit_controller.dart' show addItemToPlan;
 import '../../core/search/arabic_normalizer.dart';
+import '../../shared/ui/state_view.dart';
 
 /// Which subset of the collection the list is showing.
 enum _HadithFilter { all, bookmarked }
@@ -47,8 +50,8 @@ class _HadithListScreenState extends ConsumerState<HadithListScreen> {
       appBar: GlassAppBar(title: Text(AppLocalizations.of(context).hadithNawawiTitle)),
       contentPadding: EdgeInsets.zero,
       body: hadithsAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, stack) => Center(child: Text(AppLocalizations.of(context).commonFailedToLoad('$error'))),
+        loading: () => const LoadingSkeleton(),
+        error: (error, stack) => StateView(kind: StateKind.error, message: AppLocalizations.of(context).commonFailedToLoad('$error')),
         data: (hadiths) {
           final q = _query.trim().toLowerCase();
           final filtered = hadiths.where((h) {
@@ -71,7 +74,7 @@ class _HadithListScreenState extends ConsumerState<HadithListScreen> {
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
                 child: TextField(
                   decoration: InputDecoration(
-                    prefixIcon: const Icon(Icons.search_rounded),
+                    prefixIcon: const AppIcon(WirdSymbol.search),
                     hintText: AppLocalizations.of(context).hadithListSearch,
                     border: const OutlineInputBorder(
                       borderRadius: BorderRadius.all(Radius.circular(16)),
@@ -100,16 +103,56 @@ class _HadithListScreenState extends ConsumerState<HadithListScreen> {
               ),
               Expanded(
                 child: filtered.isEmpty
-                    ? Center(child: Text(AppLocalizations.of(context).hadithListNoMatch))
+                    ? StateView(kind: StateKind.noResults, message: AppLocalizations.of(context).hadithListNoMatch, compact: true)
                     : ListView.builder(
                         padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
                         itemCount: filtered.length,
                         itemBuilder: (context, index) {
                           final h = filtered[index];
                           final key = _keyFor(h.id);
-                          return Padding(
+                          final l = AppLocalizations.of(context);
+                          final title = titles['${h.id}']?[lang] ?? h.titleEnglish;
+                          final teaser = trs['${h.id}']?[lang] ?? h.translation;
+                          void toggleBookmark() => ref
+                              .read(bookmarkServiceProvider)
+                              .toggle(contentType: 'hadith', contentKey: key);
+                          final bookmarkAction = PeekAction(
+                              Icon(bookmarkedKeys.contains(key) ? Icons.bookmark : Icons.bookmark_border),
+                              l.commonBookmark,
+                              toggleBookmark);
+                          final addAction = PeekAction(const Icon(Icons.playlist_add_rounded), l.itemAddToPlan, () async {
+                            final added = await addItemToPlan(ref, track: 'hadith', contentKey: key);
+                            if (!context.mounted) return;
+                            ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(content: Text(added ? l.itemAddedToPlan : l.itemAlreadyInPlan)));
+                          });
+                          final actions = [
+                            PeekAction(const Icon(Icons.copy_rounded), l.commonCopy, () {
+                              Clipboard.setData(ClipboardData(text: [title, h.arabic, teaser, h.source].join('\n\n')));
+                              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.itemCopied)));
+                            }),
+                            bookmarkAction,
+                            addAction,
+                          ];
+                          final preview = Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text('${h.id}. $title', style: Theme.of(context).textTheme.titleMedium),
+                              const SizedBox(height: 8),
+                              Text(teaser, maxLines: 6, overflow: TextOverflow.ellipsis),
+                            ],
+                          );
+                          return ItemActions(
+                            preview: preview,
+                            actions: actions,
+                            swipeStart: bookmarkAction,
+                            swipeEnd: addAction,
+                            swipeKey: ValueKey('hadith-swipe-${h.id}'),
+                            child: Padding(
                             padding: const EdgeInsets.only(bottom: 12),
                             child: NumberedContentCard(
+                              onMore: () => showPeekPreview(context, content: preview, actions: actions),
                               number: h.id,
                               title: titles['${h.id}']?[lang] ?? h.titleEnglish,
                               teaser: trs['${h.id}']?[lang] ?? h.translation,
@@ -125,6 +168,7 @@ class _HadithListScreenState extends ConsumerState<HadithListScreen> {
                               onTap: () =>
                                   context.push('/hadith/nawawi/${h.id}'),
                             ),
+                          ),
                           );
                         },
                       ),

@@ -1,0 +1,751 @@
+{
+ "version": 2,
+ "status": "live",
+ "rights": {
+  "embed": true,
+  "approvedBy": "The app owner, a member of the Shabab Us Sunnah team, 2026-11-28.",
+  "download": false,
+  "offline": false,
+  "background": false,
+  "audioOnly": false,
+  "transcripts": false,
+  "subtitlesOrTranslations": false,
+  "clips": false,
+  "note": "Played only through YouTube's official embedded player. No downloading, extraction or background play."
+ },
+ "channels": [
+  {
+   "lang": "en",
+   "handle": "@Shabab-Us-Sunnah",
+   "url": "https://www.youtube.com/@Shabab-Us-Sunnah"
+  },
+  {
+   "lang": "bn",
+   "handle": "@Shotikkpoth",
+   "url": "https://www.youtube.com/@Shotikkpoth"
+  }
+ ],
+ "series": [
+  {
+   "id": "PLgrxFpVgLsrsvBsp6LShQwXfMg-NtMNyw",
+   "lang": "en",
+   "title": "Aqeedah of Salaf / Tawheed & Shirk",
+   "topic": "aqeedah",
+   "ordered": true,
+   "items": [
+    "-Pc97mYogWU",
+    "xNCmuxcouGI",
+    "zBb59Pb9P4A",
+    "ip3gVrHA7-I",
+    "953ikh3dkWA",
+    "JTPz9uzOIJ8",
+    "wjz1Pjqcz9U",
+    "_l3M6Aimf6U",
+    "LOLrDHUKiKI",
+    "y8jUwupdpEY",
+    "upUNG30ngvE",
+    "vRPQbC6IrN8",
+    "2gZubHGgxC0",
+    "8LL_d3LKNNg",
+    "-VNHBiTHwxI"
+   ]
+  },
+  {
+   "id": "PLgrxFpVgLsruLkmyIaBvrpb2l1scZuQYu",
+   "lang": "en",
+   "title": "Prophetic Prayer Series /Umdat Al Ahkam Book",
+   "topic": "prayer",
+   "ordered": true,
+   "items": [
+    "xNCmuxcouGI",
+    "sE3yhKJNpIU",
+    "NUv-yLtIRms",
+    "AWA_sa292Kg",
+    "uhQVIolkzt8",
+    "RCxXEWdyAcc",
+    "dZuFQ7GIiP8",
+    "HAUDjHa5MnY",
+    "9jUG687H3Cw",
+    "pSJPGvGbCSE"
+   ]
+  },
+  {
+   "id": "PLgrxFpVgLsrvmDEAKtOY4eZYwMhPuYDV9",
+   "lang": "en",
+   "title": "10 factors of salvation By Abdur RazzaqAlbadr",
+   "topic": "aqeedah",
+   "ordered": true,
+   "items": [
+    "xNCmuxcouGI",
+    "8cKBwCAJ5kU",
+    "JeBtYd1ExcQ",
+    "W1IQAKqAmkE",
+    "Wwe_Ag1T03g",
+    "np3vtcY-9es"
+   ]
+  },
+  {
+   "id": "PLgrxFpVgLsrt4tOnhI3WetufZRIzhjZrO",
+   "lang": "en",
+   "title": "Sittings of Ramadan 2026",
+   "topic": "ramadan_zakah",
+   "ordered": true,
+   "items": [
+    "egC4z90dSW8",
+    "M7b1X1M2L9Y",
+    "0XGnSuMqwq8",
+    "xVQ1k8cuQdg"
+   ]
+  },
+  {
+   "id": "PLgrxFpVgLsrt2O3zezXu2FVcFpw2oHJ-7",
+   "lang": "en",
+   "title": "Zakah",
+   "topic": "ramadan_zakah",
+   "ordered": false,
+   "items": [
+    "0qac9xZ-f18",
+    "TLMNhBAdxqY"
+   ]
+  },
+  {
+   "id": "PLgrxFpVgLsrvrnoX9PjFp1Xs1mDBMA9Xw",
+   "lang": "en",
+   "title": "Did you know?",
+   "topic": "general",
+   "ordered": false,
+   "items": [
+    "d-eerKvfYrs",
+    "7ev82XPY2vc"
+   ]
+  },
+  {
+   "id": "PLFpun0od8xyD1BUMKb2Erbwt-zLLBjeGT",
+   "lang": "bn",
+   "title": "ওযু এবং গোসল",
+   "topic": "prayer",
+   "ordered": true,
+   "items": [
+    "LcDjS5kKqzU"
+   ]
+  },
+  {
+   "id": "PLFpun0od8xyAfV0ItWR7GPmA1V05ekXiI",
+   "lang": "bn",
+   "title": "সূরা ফাতিহা তাফসীর",
+   "topic": "quran",
+   "ordered": true,
+   "items": [
+    "QGJAFmKUkA4",
+    "RWiJ3DH-NTE",
+    "EhUmhGC7PXw",
+    "G7FCo-mY9zk"
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "d-eerKvfYrs",
+   "lang": "en",
+   "title": "💎 Did you know? Rewards of walking to masjid on Fridays",
+   "published": "2025-11-23",
+   "series": "PLgrxFpVgLsrvrnoX9PjFp1Xs1mDBMA9Xw",
+   "part": null,
+   "topic": "general"
+  },
+  {
+   "id": "7ev82XPY2vc",
+   "lang": "en",
+   "title": "Biggest SIN in islam",
+   "published": "2025-12-06",
+   "series": "PLgrxFpVgLsrvrnoX9PjFp1Xs1mDBMA9Xw",
+   "part": null,
+   "topic": "aqeedah"
+  },
+  {
+   "id": "xVQ1k8cuQdg",
+   "lang": "en",
+   "title": "Sittings of Ramadan -Book By Sheikh Ibn Uthaymeen",
+   "published": "2026-02-02",
+   "series": "PLgrxFpVgLsrt4tOnhI3WetufZRIzhjZrO",
+   "part": null,
+   "topic": "ramadan_zakah"
+  },
+  {
+   "id": "0qac9xZ-f18",
+   "lang": "en",
+   "title": "Zakah - The most neglected Pillar of Islam.",
+   "published": "2026-02-13",
+   "series": "PLgrxFpVgLsrt2O3zezXu2FVcFpw2oHJ-7",
+   "part": null,
+   "topic": "ramadan_zakah"
+  },
+  {
+   "id": "TLMNhBAdxqY",
+   "lang": "en",
+   "title": "How to Calculate Zakah ➕➖➗✖️? Gold ,silver and Cash",
+   "published": "2026-02-18",
+   "series": "PLgrxFpVgLsrt2O3zezXu2FVcFpw2oHJ-7",
+   "part": null,
+   "topic": "ramadan_zakah"
+  },
+  {
+   "id": "egC4z90dSW8",
+   "lang": "en",
+   "title": "(1) Sittings of ramadan By sheikh ibn Uthaymeen",
+   "published": "2026-03-03",
+   "series": "PLgrxFpVgLsrt4tOnhI3WetufZRIzhjZrO",
+   "part": 1,
+   "topic": "ramadan_zakah"
+  },
+  {
+   "id": "M7b1X1M2L9Y",
+   "lang": "en",
+   "title": "(2) Sittings of ramadan By sheikh ibn Uthaymeen",
+   "published": "2026-03-06",
+   "series": "PLgrxFpVgLsrt4tOnhI3WetufZRIzhjZrO",
+   "part": 2,
+   "topic": "ramadan_zakah"
+  },
+  {
+   "id": "0XGnSuMqwq8",
+   "lang": "en",
+   "title": "(3) Sittings of ramadan By sheikh ibn Uthaymeen",
+   "published": "2026-03-13",
+   "series": "PLgrxFpVgLsrt4tOnhI3WetufZRIzhjZrO",
+   "part": 3,
+   "topic": "ramadan_zakah"
+  },
+  {
+   "id": "QGJAFmKUkA4",
+   "lang": "bn",
+   "title": "(1)Surah Fatiha - সূরা ফাতিহা ফজিলত  | শেখ শফিক",
+   "published": "2026-03-14",
+   "series": "PLFpun0od8xyAfV0ItWR7GPmA1V05ekXiI",
+   "part": 1,
+   "topic": "quran"
+  },
+  {
+   "id": "8cKBwCAJ5kU",
+   "lang": "en",
+   "title": "tawheed - 1st factor of salvation from Hellfire",
+   "published": "2026-03-28",
+   "series": "PLgrxFpVgLsrvmDEAKtOY4eZYwMhPuYDV9",
+   "part": null,
+   "topic": "aqeedah"
+  },
+  {
+   "id": "9jUG687H3Cw",
+   "lang": "en",
+   "title": "Book of Prayer (1)",
+   "published": "2026-04-01",
+   "series": "PLgrxFpVgLsruLkmyIaBvrpb2l1scZuQYu",
+   "part": null,
+   "topic": "prayer"
+  },
+  {
+   "id": "pSJPGvGbCSE",
+   "lang": "en",
+   "title": "Book of Prayer (2) with  Demonstrations",
+   "published": "2026-04-01",
+   "series": "PLgrxFpVgLsruLkmyIaBvrpb2l1scZuQYu",
+   "part": null,
+   "topic": "prayer"
+  },
+  {
+   "id": "JeBtYd1ExcQ",
+   "lang": "en",
+   "title": "Online Quiz and Gifts (Salvation Factor 1-3)",
+   "published": "2026-04-04",
+   "series": "PLgrxFpVgLsrvmDEAKtOY4eZYwMhPuYDV9",
+   "part": null,
+   "topic": "general"
+  },
+  {
+   "id": "W1IQAKqAmkE",
+   "lang": "en",
+   "title": "Sticking to Sunnah - Factor (2) of Salvation",
+   "published": "2026-04-06",
+   "series": "PLgrxFpVgLsrvmDEAKtOY4eZYwMhPuYDV9",
+   "part": null,
+   "topic": "general"
+  },
+  {
+   "id": "Wwe_Ag1T03g",
+   "lang": "en",
+   "title": "Taqwa of Allah -Factor (3) of Salvation",
+   "published": "2026-04-06",
+   "series": "PLgrxFpVgLsrvmDEAKtOY4eZYwMhPuYDV9",
+   "part": null,
+   "topic": "general"
+  },
+  {
+   "id": "np3vtcY-9es",
+   "lang": "en",
+   "title": "Control your Tongue- Factor (4) of Salvation",
+   "published": "2026-04-06",
+   "series": "PLgrxFpVgLsrvmDEAKtOY4eZYwMhPuYDV9",
+   "part": null,
+   "topic": "general"
+  },
+  {
+   "id": "sE3yhKJNpIU",
+   "lang": "en",
+   "title": "(3) Sujood As Sahu & Salatul Witr : Umdat Al Ahkam",
+   "published": "2026-04-08",
+   "series": "PLgrxFpVgLsruLkmyIaBvrpb2l1scZuQYu",
+   "part": 3,
+   "topic": "prayer"
+  },
+  {
+   "id": "NUv-yLtIRms",
+   "lang": "en",
+   "title": "(4) Prayer of a Traveler - Combining & Shortening prayers while traveling : Umdat Al Ahkam",
+   "published": "2026-04-08",
+   "series": "PLgrxFpVgLsruLkmyIaBvrpb2l1scZuQYu",
+   "part": 4,
+   "topic": "prayer"
+  },
+  {
+   "id": "AWA_sa292Kg",
+   "lang": "en",
+   "title": "(5)Shortening the prayer & How long one can shorten ?",
+   "published": "2026-04-13",
+   "series": "PLgrxFpVgLsruLkmyIaBvrpb2l1scZuQYu",
+   "part": 5,
+   "topic": "prayer"
+  },
+  {
+   "id": "uhQVIolkzt8",
+   "lang": "en",
+   "title": "(6)Chapter of Jum’ah Prayer & the accepted dua of Prophet | Sheikh Shafiq & Br Nouman",
+   "published": "2026-04-20",
+   "series": "PLgrxFpVgLsruLkmyIaBvrpb2l1scZuQYu",
+   "part": 6,
+   "topic": "prayer"
+  },
+  {
+   "id": "RCxXEWdyAcc",
+   "lang": "en",
+   "title": "(7) Eclipse Prayer with 4 Bowings in 2 rak’ah | Sheikh Shafiq",
+   "published": "2026-05-03",
+   "series": "PLgrxFpVgLsruLkmyIaBvrpb2l1scZuQYu",
+   "part": 7,
+   "topic": "prayer"
+  },
+  {
+   "id": "dZuFQ7GIiP8",
+   "lang": "en",
+   "title": "(8)Funeral prayer- Part (1) | Sheikh Shafiq & Br Mijwad",
+   "published": "2026-05-19",
+   "series": "PLgrxFpVgLsruLkmyIaBvrpb2l1scZuQYu",
+   "part": 8,
+   "topic": "prayer"
+  },
+  {
+   "id": "HAUDjHa5MnY",
+   "lang": "en",
+   "title": "(9)Funeral prayer - part 2 | Sheikh Shafiq",
+   "published": "2026-05-19",
+   "series": "PLgrxFpVgLsruLkmyIaBvrpb2l1scZuQYu",
+   "part": 9,
+   "topic": "prayer"
+  },
+  {
+   "id": "-Pc97mYogWU",
+   "lang": "en",
+   "title": "(1) Why Allah created us | Sheikh  Shafiq & Br Mijwad",
+   "published": "2026-05-23",
+   "series": "PLgrxFpVgLsrsvBsp6LShQwXfMg-NtMNyw",
+   "part": 1,
+   "topic": "general"
+  },
+  {
+   "id": "RWiJ3DH-NTE",
+   "lang": "bn",
+   "title": "(2) সূরা ফাতিহা তাফসীর আয়াত ১-২ | শেখ শফিক",
+   "published": "2026-05-23",
+   "series": "PLFpun0od8xyAfV0ItWR7GPmA1V05ekXiI",
+   "part": 2,
+   "topic": "quran"
+  },
+  {
+   "id": "EhUmhGC7PXw",
+   "lang": "bn",
+   "title": "সূরা ফাতিহা তাফসীর আয়াত ৩-৪ | শেখ শফিক",
+   "published": "2026-05-30",
+   "series": "PLFpun0od8xyAfV0ItWR7GPmA1V05ekXiI",
+   "part": null,
+   "topic": "quran"
+  },
+  {
+   "id": "LcDjS5kKqzU",
+   "lang": "bn",
+   "title": "(১) ওযু কিভাবে করতে হয় - দলিল দিয়ে | শেখ শফিক",
+   "published": "2026-06-04",
+   "series": "PLFpun0od8xyD1BUMKb2Erbwt-zLLBjeGT",
+   "part": 1,
+   "topic": "prayer"
+  },
+  {
+   "id": "xNCmuxcouGI",
+   "lang": "en",
+   "title": "(2) Virtue of Tawheed and expiation of Major sins",
+   "published": "2026-06-20",
+   "series": "PLgrxFpVgLsrvmDEAKtOY4eZYwMhPuYDV9",
+   "part": 2,
+   "topic": "aqeedah"
+  },
+  {
+   "id": "zBb59Pb9P4A",
+   "lang": "en",
+   "title": "(3) 70k People Entering Jannah without Account | Aqeedah",
+   "published": "2026-06-28",
+   "series": "PLgrxFpVgLsrsvBsp6LShQwXfMg-NtMNyw",
+   "part": 3,
+   "topic": "aqeedah"
+  },
+  {
+   "id": "G7FCo-mY9zk",
+   "lang": "bn",
+   "title": "সূরা ফাতিহা তাফসীর আয়াত ৫-৭ | শেখ শফিক",
+   "published": "2026-06-29",
+   "series": "PLFpun0od8xyAfV0ItWR7GPmA1V05ekXiI",
+   "part": null,
+   "topic": "quran"
+  },
+  {
+   "id": "ip3gVrHA7-I",
+   "lang": "en",
+   "title": "(4)Why to Fear Shirk? | Sheikh Shafiq & Br Sadiq",
+   "published": "2026-07-05",
+   "series": "PLgrxFpVgLsrsvBsp6LShQwXfMg-NtMNyw",
+   "part": 4,
+   "topic": "aqeedah"
+  },
+  {
+   "id": "953ikh3dkWA",
+   "lang": "en",
+   "title": "(5)Making dua to other than Allah will enter Fire (Major shirk )",
+   "published": "2026-07-13",
+   "series": "PLgrxFpVgLsrsvBsp6LShQwXfMg-NtMNyw",
+   "part": 5,
+   "topic": "aqeedah"
+  },
+  {
+   "id": "JTPz9uzOIJ8",
+   "lang": "en",
+   "title": "(6) Invitation to Tawheed | Two conditions | Sheikh Shafiq & Br Sadiq",
+   "published": "2026-07-21",
+   "series": "PLgrxFpVgLsrsvBsp6LShQwXfMg-NtMNyw",
+   "part": 6,
+   "topic": "aqeedah"
+  },
+  {
+   "id": "wjz1Pjqcz9U",
+   "lang": "en",
+   "title": "(7)Explanation of Tawheed | Ustadh Shafiq",
+   "published": "2026-08-01",
+   "series": "PLgrxFpVgLsrsvBsp6LShQwXfMg-NtMNyw",
+   "part": 7,
+   "topic": "aqeedah"
+  },
+  {
+   "id": "_l3M6Aimf6U",
+   "lang": "en",
+   "title": "(9) Types of Ruqya & Amulets- Are All types of Amulet shirk ? Ustadh Shafiq",
+   "published": "2026-08-10",
+   "series": "PLgrxFpVgLsrsvBsp6LShQwXfMg-NtMNyw",
+   "part": 9,
+   "topic": "aqeedah"
+  },
+  {
+   "id": "LOLrDHUKiKI",
+   "lang": "en",
+   "title": "(10)Seeking blessing in a tree,stone,or similar is from Shirk? Ustadh Shafiq & Br Salman",
+   "published": "2026-08-17",
+   "series": "PLgrxFpVgLsrsvBsp6LShQwXfMg-NtMNyw",
+   "part": 10,
+   "topic": "aqeedah"
+  },
+  {
+   "id": "y8jUwupdpEY",
+   "lang": "en",
+   "title": "(11) Slaughtering for other than Allah | Shirk | Kitab Tawheed | Ustadh Shafiq & Br Salman",
+   "published": "2026-08-27",
+   "series": "PLgrxFpVgLsrsvBsp6LShQwXfMg-NtMNyw",
+   "part": 11,
+   "topic": "aqeedah"
+  },
+  {
+   "id": "upUNG30ngvE",
+   "lang": "en",
+   "title": "(12)Slaughtering in places of Shirk- Allowed or not allowed ? Br Shafiq & Br Salman",
+   "published": "2026-09-08",
+   "series": "PLgrxFpVgLsrsvBsp6LShQwXfMg-NtMNyw",
+   "part": 12,
+   "topic": "prayer"
+  },
+  {
+   "id": "vRPQbC6IrN8",
+   "lang": "en",
+   "title": "(13) Making vows to other than Allah? Major Shirk | Sheikh Shafiq & Br Mijwad",
+   "published": "2026-09-17",
+   "series": "PLgrxFpVgLsrsvBsp6LShQwXfMg-NtMNyw",
+   "part": 13,
+   "topic": "aqeedah"
+  },
+  {
+   "id": "2gZubHGgxC0",
+   "lang": "en",
+   "title": "(14) Seeking refuge from other than Allah ? Kitab at tawheed | Br Shafiq & Br Mijwad",
+   "published": "2026-10-02",
+   "series": "PLgrxFpVgLsrsvBsp6LShQwXfMg-NtMNyw",
+   "part": 14,
+   "topic": "aqeedah"
+  },
+  {
+   "id": "-VNHBiTHwxI",
+   "lang": "en",
+   "title": "(16) Worshipping those who created nothing and themselves created ? Ustadh Shafiq",
+   "published": "2026-10-07",
+   "series": "PLgrxFpVgLsrsvBsp6LShQwXfMg-NtMNyw",
+   "part": 16,
+   "topic": "general"
+  },
+  {
+   "id": "8LL_d3LKNNg",
+   "lang": "en",
+   "title": "(15) Making dua To other than Allah is Major shirk!! / Kitab at Tawheed | Ustadh Shafiq & Br Fawaz",
+   "published": "2026-10-15",
+   "series": "PLgrxFpVgLsrsvBsp6LShQwXfMg-NtMNyw",
+   "part": 15,
+   "topic": "aqeedah"
+  },
+  {
+   "id": "1ZrbSFXSt9Y",
+   "lang": "en",
+   "title": "(17) The Intercession & Intercessors | Kitab at Tawheed | Ustadh Shafiq & Br Mijwad",
+   "published": "2026-10-27",
+   "series": null,
+   "part": 17,
+   "topic": "aqeedah"
+  },
+  {
+   "id": "VoRm3QZTU0k",
+   "lang": "bn",
+   "title": "তাওহীদ কি??",
+   "published": "2026-10-29",
+   "series": null,
+   "part": null,
+   "topic": "aqeedah"
+  },
+  {
+   "id": "00StsUHRewY",
+   "lang": "bn",
+   "title": "এই একটি আয়াত আপনার জীবন বদলে দেবে। | উস্তাদ শফিক",
+   "published": "2026-10-30",
+   "series": null,
+   "part": null,
+   "topic": "quran"
+  },
+  {
+   "id": "OIhHVMDfjhI",
+   "lang": "bn",
+   "title": "শিরক কি? আল্লাহ কেন শিরক ক্ষমা করেন না? শিরক থাকা অবস্থায় কি জান্নাতে প্রবেশ করা যায়?",
+   "published": "2026-11-03",
+   "series": null,
+   "part": null,
+   "topic": "aqeedah"
+  },
+  {
+   "id": "pdXUHzqQeIM",
+   "lang": "en",
+   "title": "(29) Prayer: Non-regular supererogatory prayer",
+   "published": "2026-11-05",
+   "series": null,
+   "part": 29,
+   "topic": "prayer"
+  },
+  {
+   "id": "wxEsMZaIrow",
+   "lang": "en",
+   "title": "(28) Prayer: Prostration of recitation",
+   "published": "2026-11-05",
+   "series": null,
+   "part": 28,
+   "topic": "prayer"
+  },
+  {
+   "id": "9v3AE2Ii4VM",
+   "lang": "en",
+   "title": "(27) Prayer: Duha (Forenoon) Prayer",
+   "published": "2026-11-05",
+   "series": null,
+   "part": 27,
+   "topic": "prayer"
+  },
+  {
+   "id": "CqvDPVL5Mvw",
+   "lang": "en",
+   "title": "(26) Prayer: Sunnah Ratibah: Prayers Performed along with Obligatory Prayers (Part 2)",
+   "published": "2026-11-05",
+   "series": null,
+   "part": 26,
+   "topic": "prayer"
+  },
+  {
+   "id": "9aMK6MLzl8U",
+   "lang": "en",
+   "title": "(25) Prayer: Sunnah Ratibah: Prayers Performed along with Obligatory Prayers (Part 1)",
+   "published": "2026-11-05",
+   "series": null,
+   "part": 25,
+   "topic": "prayer"
+  },
+  {
+   "id": "obe_Za0oiSQ",
+   "lang": "en",
+   "title": "(24) Prayer: Tarawih prayer",
+   "published": "2026-11-05",
+   "series": null,
+   "part": 24,
+   "topic": "prayer"
+  },
+  {
+   "id": "WWRDh16wSk0",
+   "lang": "en",
+   "title": "\"Truth is Peace of Mind, Falsehood is Doubt\"",
+   "published": "2026-11-06",
+   "series": null,
+   "part": null,
+   "topic": "character"
+  },
+  {
+   "id": "BRjqJMhBOBM",
+   "lang": "bn",
+   "title": "(3) মিসওয়াক এবং প্রাকৃতিক ফিতরা । শেখ শফিক",
+   "published": "2026-11-06",
+   "series": null,
+   "part": 3,
+   "topic": "general"
+  },
+  {
+   "id": "VEJuJAUAi4Y",
+   "lang": "bn",
+   "title": "বিদাত কি?",
+   "published": "2026-11-07",
+   "series": null,
+   "part": null,
+   "topic": "aqeedah"
+  },
+  {
+   "id": "1owrrpUXk6Q",
+   "lang": "en",
+   "title": "Richness of the Heart | Prophetic Wisdom",
+   "published": "2026-11-08",
+   "series": null,
+   "part": null,
+   "topic": "hadith"
+  },
+  {
+   "id": "T1KupIJuzic",
+   "lang": "en",
+   "title": "want rewards of being a Shaheed ?",
+   "published": "2026-11-09",
+   "series": null,
+   "part": null,
+   "topic": "character"
+  },
+  {
+   "id": "uqulYxqozw0",
+   "lang": "en",
+   "title": "Mistakes in Ruku",
+   "published": "2026-11-15",
+   "series": null,
+   "part": null,
+   "topic": "prayer"
+  },
+  {
+   "id": "WWYuWYRqx_U",
+   "lang": "en",
+   "title": "(18) \"You don't guide who you like \" - Guidance is in only with Allah",
+   "published": "2026-11-16",
+   "series": null,
+   "part": 18,
+   "topic": "aqeedah"
+  },
+  {
+   "id": "6jqrEzza6_8",
+   "lang": "en",
+   "title": "Mistakes in sujood !!??",
+   "published": "2026-11-18",
+   "series": null,
+   "part": null,
+   "topic": "prayer"
+  },
+  {
+   "id": "yDl2bqNeiok",
+   "lang": "bn",
+   "title": "পিতামাতা, স্ত্রী ও সন্তানদের জন্য খরচ করা কি ইবাদত? কীভাবে?",
+   "published": "2026-11-18",
+   "series": null,
+   "part": null,
+   "topic": "character"
+  },
+  {
+   "id": "BnWxOJ7cc_8",
+   "lang": "en",
+   "title": "5 things that lead you to Jannah.",
+   "published": "2026-11-20",
+   "series": null,
+   "part": null,
+   "topic": "character"
+  },
+  {
+   "id": "nIvWyQnAC7o",
+   "lang": "bn",
+   "title": "হাদিস বা সুন্নাহ কী?শেখ শফিক",
+   "published": "2026-11-21",
+   "series": null,
+   "part": null,
+   "topic": "hadith"
+  },
+  {
+   "id": "f09VyYK70L8",
+   "lang": "bn",
+   "title": "মসজিদে প্রবেশের পর কি আমাদের অবশ্যই দুই রাকাত নামাজ পড়তে হবে? ডঃ শহিদুল্লাহ খান মাদানী #bangla",
+   "published": "2026-11-21",
+   "series": null,
+   "part": null,
+   "topic": "prayer"
+  },
+  {
+   "id": "SsIWnF4td_A",
+   "lang": "en",
+   "title": "common mistake in sujood - 9 bones instead of 7!!??!!",
+   "published": "2026-11-22",
+   "series": null,
+   "part": null,
+   "topic": "prayer"
+  },
+  {
+   "id": "6zrtyGyIY6U",
+   "lang": "bn",
+   "title": "সালাফি মানহাজ কি? আমরা কেন তা অনুসরণ করব? শেখ শফিক",
+   "published": "2026-11-24",
+   "series": null,
+   "part": null,
+   "topic": "aqeedah"
+  },
+  {
+   "id": "UdvrfAHJn1Q",
+   "lang": "bn",
+   "title": "জীবনে রিযিক ও বরকত কীভাবে বৃদ্ধি করা যায়? নবী মুহাম্মদ (صلى الله عليه وسلم)  বলা একটি কারণ",
+   "published": "2026-11-25",
+   "series": null,
+   "part": null,
+   "topic": "character"
+  }
+ ]
+}

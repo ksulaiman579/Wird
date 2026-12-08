@@ -1,3 +1,4 @@
+import '../../shared/ui/loading_skeleton.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:wird/l10n/gen/app_localizations.dart';
@@ -9,6 +10,8 @@ import '../../core/content/library_download_service.dart';
 import '../../core/content/library_repository.dart';
 import '../../core/content/models/library_book.dart';
 import '../../shared/glass/glass.dart';
+import '../../shared/ui/app_icon.dart';
+import '../../shared/ui/state_view.dart';
 import 'knowledge_library_screen.dart'
     show libraryDisciplineTitle, libraryLanguageProvider;
 
@@ -64,7 +67,7 @@ class _BookListScreenState extends ConsumerState<BookListScreen> {
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
             child: TextField(
               decoration: InputDecoration(
-                prefixIcon: const Icon(Icons.search_rounded),
+                prefixIcon: const AppIcon(WirdSymbol.search),
                 hintText: AppLocalizations.of(context).bookSearchHint,
                 border: const OutlineInputBorder(
                   borderRadius: BorderRadius.all(Radius.circular(16)),
@@ -75,10 +78,13 @@ class _BookListScreenState extends ConsumerState<BookListScreen> {
           ),
           Expanded(
             child: booksAsync.when(
-              loading: () => const Center(child: CircularProgressIndicator()),
-              error: (e, _) => Center(child: Text(AppLocalizations.of(context).commonFailedToLoad('$e'))),
+              loading: () => const LoadingSkeleton(),
+              error: (e, _) => StateView(kind: StateKind.error, message: AppLocalizations.of(context).commonFailedToLoad('$e')),
               data: (books) => books.isEmpty
-                  ? Center(child: Text(AppLocalizations.of(context).bookNoMatch))
+                  ? StateView(
+                      kind: StateKind.noResults,
+                      message: AppLocalizations.of(context).bookNoMatch,
+                      compact: true)
                   : ListView.builder(
                       padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
                       itemCount: books.length,
@@ -155,10 +161,8 @@ Future<void> _openOnWeb(
   final ok = await service.download(book);
   if (!ok && context.mounted) {
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text(
-          "Couldn't open the book — your browser may have blocked the new tab.",
-        ),
+      SnackBar(
+        content: Text(AppLocalizations.of(context).bookOpenTabFailed),
       ),
     );
   }
@@ -181,7 +185,7 @@ class _BookAction extends ConsumerWidget {
       // No in-app reader on web — the action opens the PDF in a new tab.
       return IconButton(
         tooltip: AppLocalizations.of(context).commonOpen,
-        icon: const Icon(Icons.open_in_new_rounded),
+        icon: const AppIcon(WirdSymbol.externalLink),
         onPressed: () => _openOnWeb(context, service, book),
       );
     }
@@ -191,7 +195,7 @@ class _BookAction extends ConsumerWidget {
         children: [
           IconButton(
             tooltip: AppLocalizations.of(context).commonRead,
-            icon: const Icon(Icons.menu_book_rounded),
+            icon: const AppIcon(WirdSymbol.quran),
             onPressed: () => context.push('/knowledge/book/${book.id}'),
           ),
           IconButton(
@@ -207,18 +211,23 @@ class _BookAction extends ConsumerWidget {
     final progress = ref.watch(_progressProvider(book.id)).value;
     if (progress != null &&
         progress.status == LibraryDownloadStatus.downloading) {
-      return SizedBox(
-        width: 36,
-        height: 36,
-        child: CircularProgressIndicator(
-          value: progress.progress > 0 ? progress.progress : null,
-          strokeWidth: 3,
+      // Tap the spinner to cancel.
+      return IconButton(
+        tooltip: AppLocalizations.of(context).commonCancel,
+        onPressed: () => service.cancel(book.id),
+        icon: SizedBox(
+          width: 28,
+          height: 28,
+          child: CircularProgressIndicator(
+            value: progress.progress > 0 ? progress.progress : null,
+            strokeWidth: 3,
+          ),
         ),
       );
     }
     return IconButton(
       tooltip: AppLocalizations.of(context).commonDownload,
-      icon: const Icon(Icons.download_rounded),
+      icon: const AppIcon(WirdSymbol.download),
       onPressed: () => _confirmDownload(context, ref),
     );
   }
@@ -229,10 +238,9 @@ class _BookAction extends ConsumerWidget {
       builder: (context) => AlertDialog(
         title: Text(AppLocalizations.of(context).bookDownloadConfirmTitle),
         content: Text(
-          AppLocalizations.of(context).bookDownloadConfirmBody(
-            book.title,
-            _fmtSize(book.sizeBytes),
-          ),
+          AppLocalizations.of(
+            context,
+          ).bookDownloadConfirmBody(book.title, _fmtSize(book.sizeBytes)),
         ),
         actions: [
           TextButton(
@@ -246,7 +254,13 @@ class _BookAction extends ConsumerWidget {
         ],
       ),
     );
-    if (ok == true) await service.download(book);
+    if (ok != true) return;
+    final done = await service.download(book);
+    if (!done && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context).downloadsFailed)),
+      );
+    }
   }
 }
 

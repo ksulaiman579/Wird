@@ -13,6 +13,7 @@ import '../../core/platform/storage_estimate.dart';
 import '../../core/platform/storage_warning.dart';
 import '../../shared/glass/glass.dart';
 import '../onboarding/onboarding_screen.dart' show hadithCollectionSizeMb;
+import '../../shared/ui/app_icon.dart';
 import '../quran_reader/quran_reader_screen.dart'
     show installedTranslationEditionsProvider;
 
@@ -23,18 +24,21 @@ import '../quran_reader/quran_reader_screen.dart'
 /// quota is already nearly exhausted).
 const _translationPackSizeMb = 2.0;
 
-final _translationAllowlistProvider =
-    FutureProvider<TranslationAllowlist>((ref) {
+final _translationAllowlistProvider = FutureProvider<TranslationAllowlist>((
+  ref,
+) {
   return ref.watch(translationPackServiceProvider).loadAllowlist();
 });
 
 final _translationPackStatusProvider =
     StreamProvider.family<ContentPack?, String>((ref, editionId) {
-  return ref.watch(translationPackServiceProvider).watchPack(editionId);
-});
+      return ref.watch(translationPackServiceProvider).watchPack(editionId);
+    });
 
-final _hadithPackStatusProvider =
-    StreamProvider.family<ContentPack?, String>((ref, collection) {
+final _hadithPackStatusProvider = StreamProvider.family<ContentPack?, String>((
+  ref,
+  collection,
+) {
   return ref.watch(hadithPackRepositoryProvider).watchPack(collection);
 });
 
@@ -67,13 +71,17 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     final allowlistAsync = ref.watch(_translationAllowlistProvider);
 
     return GlassScaffold(
-      appBar: GlassAppBar(title: Text(AppLocalizations.of(context).libraryTitle)),
+      appBar: GlassAppBar(
+        title: Text(AppLocalizations.of(context).libraryTitle),
+      ),
       contentPadding: EdgeInsets.zero,
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Text(AppLocalizations.of(context).libraryQuranAudio,
-              style: Theme.of(context).textTheme.titleMedium),
+          Text(
+            AppLocalizations.of(context).libraryQuranAudio,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
           const SizedBox(height: 8),
           GlassCard(
             enableBlur: false,
@@ -87,21 +95,24 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                     AppLocalizations.of(context).libraryRecitationDownloads,
                   ),
                 ),
-                const Icon(Icons.chevron_right_rounded),
+                const AppIcon(WirdSymbol.chevronRight),
               ],
             ),
           ),
           const SizedBox(height: 20),
-          Text(AppLocalizations.of(context).libraryQuranTranslations,
-              style: Theme.of(context).textTheme.titleMedium),
+          Text(
+            AppLocalizations.of(context).libraryQuranTranslations,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
           const SizedBox(height: 8),
           TextField(
             decoration: InputDecoration(
               hintText: AppLocalizations.of(context).librarySearchLanguages,
-              prefixIcon: const Icon(Icons.search_rounded),
+              prefixIcon: const AppIcon(WirdSymbol.search),
               isDense: true,
-              border:
-                  OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
             ),
             onChanged: (v) => setState(() => _query = v.trim().toLowerCase()),
           ),
@@ -111,15 +122,19 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
               padding: EdgeInsets.all(16),
               child: Center(child: CircularProgressIndicator()),
             ),
-            error: (error, stack) => Text(AppLocalizations.of(context).commonFailedToLoad('$error')),
+            error: (error, stack) =>
+                Text(AppLocalizations.of(context).commonFailedToLoad('$error')),
             data: (allowlist) {
-              final editions = allowlist.editions
-                  .where((e) =>
-                      _query.isEmpty ||
-                      e.language.toLowerCase().contains(_query) ||
-                      e.author.toLowerCase().contains(_query))
-                  .toList()
-                ..sort((a, b) => a.language.compareTo(b.language));
+              final editions =
+                  allowlist.editions
+                      .where(
+                        (e) =>
+                            _query.isEmpty ||
+                            e.language.toLowerCase().contains(_query) ||
+                            e.author.toLowerCase().contains(_query),
+                      )
+                      .toList()
+                    ..sort((a, b) => a.language.compareTo(b.language));
               return Column(
                 children: [
                   for (final edition in editions)
@@ -132,15 +147,18 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
             },
           ),
           const SizedBox(height: 20),
-          Text(AppLocalizations.of(context).libraryHadithCollections,
-              style: Theme.of(context).textTheme.titleMedium),
+          Text(
+            AppLocalizations.of(context).libraryHadithCollections,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
           const SizedBox(height: 8),
           for (final entry in hadithCollections.entries)
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
               child: _HadithPackRow(
-                  collection: entry.key,
-                  name: hadithCollectionName(context, entry.key)),
+                collection: entry.key,
+                name: hadithCollectionName(context, entry.key),
+              ),
             ),
         ],
       ),
@@ -169,55 +187,58 @@ class _TranslationPackRow extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('${edition.language} — ${edition.author}',
-                    overflow: TextOverflow.ellipsis),
+                Text(
+                  '${edition.language} — ${edition.author}',
+                  overflow: TextOverflow.ellipsis,
+                ),
                 const SizedBox(height: 4),
                 if (status == 'downloading')
                   LinearProgressIndicator(value: progress)
                 else
-                  Text(
-                    switch (status) {
-                      'downloaded' =>
-                        AppLocalizations.of(context).libraryDownloaded,
-                      'failed' =>
-                        AppLocalizations.of(context).libraryDownloadFailed,
-                      _ => AppLocalizations.of(context).libraryNotDownloaded,
-                    },
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
+                  Text(switch (status) {
+                    'downloaded' => AppLocalizations.of(
+                      context,
+                    ).libraryDownloaded,
+                    'failed' => AppLocalizations.of(
+                      context,
+                    ).libraryDownloadFailed,
+                    _ => AppLocalizations.of(context).libraryNotDownloaded,
+                  }, style: Theme.of(context).textTheme.bodySmall),
               ],
             ),
           ),
           switch (status) {
             'downloaded' => IconButton(
-                icon: const Icon(Icons.delete_outline_rounded),
-                onPressed: () => ref
-                    .read(translationPackServiceProvider)
-                    .removePack(edition.id),
-              ),
+              tooltip: AppLocalizations.of(context).commonDelete,
+              icon: const Icon(Icons.delete_outline_rounded),
+              onPressed: () => ref
+                  .read(translationPackServiceProvider)
+                  .removePack(edition.id),
+            ),
             'downloading' => const SizedBox(
-                width: 24,
-                height: 24,
-                child: CircularProgressIndicator(strokeWidth: 2),
-              ),
+              width: 24,
+              height: 24,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            ),
             _ => IconButton(
-                icon: const Icon(Icons.download_rounded),
-                onPressed: () async {
-                  final ok = await confirmStorageBudget(
-                    context,
-                    estimatedMb: _translationPackSizeMb,
-                  );
-                  if (ok) {
-                    await ref
-                        .read(translationPackServiceProvider)
-                        .downloadAndInstall(edition);
-                    // Refresh the reader's picker so the just-downloaded
-                    // edition is selectable immediately — no app restart
-                    // (U3). The provider is a cached FutureProvider.
-                    ref.invalidate(installedTranslationEditionsProvider);
-                  }
-                },
-              ),
+              tooltip: AppLocalizations.of(context).commonDownload,
+              icon: const AppIcon(WirdSymbol.download),
+              onPressed: () async {
+                final ok = await confirmStorageBudget(
+                  context,
+                  estimatedMb: _translationPackSizeMb,
+                );
+                if (ok) {
+                  await ref
+                      .read(translationPackServiceProvider)
+                      .downloadAndInstall(edition);
+                  // Refresh the reader's picker so the just-downloaded
+                  // edition is selectable immediately — no app restart
+                  // (U3). The provider is a cached FutureProvider.
+                  ref.invalidate(installedTranslationEditionsProvider);
+                }
+              },
+            ),
           },
         ],
       ),
@@ -253,51 +274,51 @@ class _HadithPackRow extends ConsumerWidget {
                 if (status == 'downloading')
                   LinearProgressIndicator(value: progress)
                 else
-                  Text(
-                    switch (status) {
-                      'downloaded' => 'Downloaded',
-                      'failed' => 'Download failed — tap to retry',
-                      _ => sizeMb == null
+                  Text(switch (status) {
+                    'downloaded' => 'Downloaded',
+                    'failed' => 'Download failed — tap to retry',
+                    _ =>
+                      sizeMb == null
                           ? 'Not downloaded'
                           : 'Not downloaded (~${sizeMb.toStringAsFixed(0)} MB)',
-                    },
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
+                  }, style: Theme.of(context).textTheme.bodySmall),
               ],
             ),
           ),
           switch (status) {
             'downloaded' => IconButton(
-                icon: const Icon(Icons.delete_outline_rounded),
-                onPressed: () => ref
-                    .read(hadithPackRepositoryProvider)
-                    .removePack(collection),
-              ),
+              tooltip: AppLocalizations.of(context).commonDelete,
+              icon: const Icon(Icons.delete_outline_rounded),
+              onPressed: () =>
+                  ref.read(hadithPackRepositoryProvider).removePack(collection),
+            ),
             'downloading' => const SizedBox(
-                width: 24,
-                height: 24,
-                child: CircularProgressIndicator(strokeWidth: 2),
-              ),
+              width: 24,
+              height: 24,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            ),
             _ => IconButton(
-                icon: const Icon(Icons.download_rounded),
-                onPressed: () async {
-                  final ok = await confirmStorageBudget(
-                    context,
-                    estimatedMb: sizeMb ?? 10,
-                  );
-                  if (!ok || !context.mounted) return;
-                  final messenger = ScaffoldMessenger.of(context);
-                  final failed =
-                      AppLocalizations.of(context).hadithDownloadFailed;
-                  try {
-                    await ref
-                        .read(hadithPackRepositoryProvider)
-                        .downloadAndInstall(collection);
-                  } catch (_) {
-                    messenger.showSnackBar(SnackBar(content: Text(failed)));
-                  }
-                },
-              ),
+              tooltip: AppLocalizations.of(context).commonDownload,
+              icon: const AppIcon(WirdSymbol.download),
+              onPressed: () async {
+                final ok = await confirmStorageBudget(
+                  context,
+                  estimatedMb: sizeMb ?? 10,
+                );
+                if (!ok || !context.mounted) return;
+                final messenger = ScaffoldMessenger.of(context);
+                final failed = AppLocalizations.of(
+                  context,
+                ).hadithDownloadFailed;
+                try {
+                  await ref
+                      .read(hadithPackRepositoryProvider)
+                      .downloadAndInstall(collection);
+                } catch (_) {
+                  messenger.showSnackBar(SnackBar(content: Text(failed)));
+                }
+              },
+            ),
           },
         ],
       ),

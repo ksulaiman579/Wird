@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wird/l10n/gen/app_localizations.dart';
 
 import '../../core/update/app_update_service.dart';
+import '../../shared/ui/app_icon.dart';
 
 /// Shows the update details; on confirm, downloads the APK (with a progress
 /// dialog) and hands it to the system installer.
@@ -68,10 +70,18 @@ Future<void> promptAndInstallUpdate(
           info.apkUrl,
           onProgress: (p) => progress.value = p,
           expectedSha256: info.sha256,
+          expectedVersionCode: info.versionCode,
         );
-  } catch (_) {
-    // swallow — the installer either launched or the download failed; either
-    // way we just close the progress dialog below.
+  } catch (e) {
+    // Tell the user why, in their language; the installer never opens.
+    if (!context.mounted) return;
+    final l = AppLocalizations.of(context);
+    final msg = switch (e is UpdateDownloadException ? e.kind : UpdateFailure.network) {
+      UpdateFailure.network => l.updateFailedNetwork,
+      UpdateFailure.corrupt => l.updateFailedCorrupt,
+      UpdateFailure.identity => l.updateFailedIdentity,
+    };
+    ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(content: Text(msg)));
   } finally {
     if (context.mounted) {
       Navigator.of(context, rootNavigator: true).pop();
@@ -90,13 +100,34 @@ class UpdateBanner extends ConsumerStatefulWidget {
 }
 
 class _UpdateBannerState extends ConsumerState<UpdateBanner> {
+  static const _snoozeKey = 'update_snooze';
   bool _dismissed = false;
+  String? _snooze; // "<versionCode>:<epoch ms>" from the last "Later"
+
+  @override
+  void initState() {
+    super.initState();
+    SharedPreferences.getInstance().then((p) {
+      if (mounted) setState(() => _snooze = p.getString(_snoozeKey));
+    }).catchError((_) {});
+  }
+
+  Future<void> _later(int versionCode) async {
+    setState(() => _dismissed = true);
+    final v = '$versionCode:${DateTime.now().millisecondsSinceEpoch}';
+    try {
+      (await SharedPreferences.getInstance()).setString(_snoozeKey, v);
+    } catch (_) {}
+  }
 
   @override
   Widget build(BuildContext context) {
     if (_dismissed) return const SizedBox.shrink();
     final info = ref.watch(updateCheckProvider).value;
     if (info == null) return const SizedBox.shrink();
+    if (isUpdateSnoozed(_snooze, info.versionCode, DateTime.now())) {
+      return const SizedBox.shrink();
+    }
     final l = AppLocalizations.of(context);
     final scheme = Theme.of(context).colorScheme;
 
@@ -109,7 +140,7 @@ class _UpdateBannerState extends ConsumerState<UpdateBanner> {
           padding: const EdgeInsets.fromLTRB(16, 10, 8, 10),
           child: Row(
             children: [
-              Icon(Icons.system_update_rounded, color: scheme.onSecondaryContainer),
+              AppIcon(WirdSymbol.download, color: scheme.onSecondaryContainer),
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
@@ -124,7 +155,7 @@ class _UpdateBannerState extends ConsumerState<UpdateBanner> {
               IconButton(
                 tooltip: l.updateLater,
                 icon: const Icon(Icons.close_rounded),
-                onPressed: () => setState(() => _dismissed = true),
+                onPressed: () => _later(info.versionCode),
               ),
             ],
           ),
@@ -132,4 +163,16 @@ class _UpdateBannerState extends ConsumerState<UpdateBanner> {
       ),
     );
   }
+}
+
+/// "Later" hides the banner for the same version for 3 days; a newer
+/// version shows again at once. Pure for tests.
+bool isUpdateSnoozed(String? snooze, int versionCode, DateTime now) {
+  final parts = snooze?.split(':');
+  if (parts == null || parts.length != 2) return false;
+  if (int.tryParse(parts[0]) != versionCode) return false;
+  final at = int.tryParse(parts[1]);
+  if (at == null) return false;
+  return now.difference(DateTime.fromMillisecondsSinceEpoch(at)) <
+      const Duration(days: 3);
 }

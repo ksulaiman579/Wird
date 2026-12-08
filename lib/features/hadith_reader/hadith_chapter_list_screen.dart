@@ -1,3 +1,4 @@
+import '../../shared/ui/loading_skeleton.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -6,6 +7,8 @@ import 'package:wird/l10n/gen/app_localizations.dart';
 import '../../shared/glass/glass.dart';
 import 'hadith_l10n.dart';
 import 'hadith_reader_providers.dart';
+import '../../shared/ui/app_icon.dart';
+import '../../shared/ui/state_view.dart';
 
 class HadithChapterListScreen extends ConsumerWidget {
   const HadithChapterListScreen({super.key, required this.collection});
@@ -21,8 +24,8 @@ class HadithChapterListScreen extends ConsumerWidget {
       appBar: GlassAppBar(title: Text(title)),
       contentPadding: EdgeInsets.zero,
       body: chaptersAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, stack) => Center(child: Text(AppLocalizations.of(context).commonFailedToLoad('$error'))),
+        loading: () => const LoadingSkeleton(),
+        error: (error, stack) => StateView(kind: StateKind.error, message: AppLocalizations.of(context).commonFailedToLoad('$error')),
         data: (chapters) => ListView.builder(
           padding: const EdgeInsets.all(16),
           itemCount: chapters.length,
@@ -47,7 +50,7 @@ class HadithChapterListScreen extends ConsumerWidget {
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
                     const SizedBox(width: 8),
-                    const Icon(Icons.chevron_right_rounded),
+                    const AppIcon(WirdSymbol.chevronRight),
                   ],
                 ),
               ),

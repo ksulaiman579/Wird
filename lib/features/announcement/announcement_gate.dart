@@ -17,7 +17,14 @@ Future<void> maybeShowAnnouncement(BuildContext context) async {
   if (ann == null) return;
 
   final prefs = await SharedPreferences.getInstance();
-  final lastSeen = prefs.getInt(prefLastSeenAnnouncementId) ?? 0;
+  // A new install has never seen one: count whatever is current as seen,
+  // so news from before the install isn't shown (WQA-038).
+  final seen = prefs.getInt(prefLastSeenAnnouncementId);
+  if (seen == null) {
+    await prefs.setInt(prefLastSeenAnnouncementId, ann.id);
+    return;
+  }
+  final lastSeen = seen;
   if (!shouldNotifyAnnouncement(latestId: ann.id, lastSeenId: lastSeen)) return;
   await prefs.setInt(prefLastSeenAnnouncementId, ann.id);
 

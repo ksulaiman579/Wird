@@ -9,15 +9,33 @@ import 'palette.dart';
 /// only knows light/dark/system.
 enum AppThemeMode { system, light, dark, amoled }
 
-/// Glassmorphism design tokens, threaded through [ThemeData.extensions] so
-/// every glass widget (`lib/shared/glass/`) reads the same blur/fill/border
-/// values instead of hardcoding them per-screen.
-///
-/// AMOLED gets its own instance with `blurSigma: 0` and a near-opaque fill:
-/// blurring over a pure-black background has nothing to refract (it's
-/// visually indistinguishable from a flat fill) and still costs a full-frame
-/// backdrop pass on every device, so glass widgets must branch on
-/// [blurSigma] and skip [BackdropFilter] entirely when it's zero.
+/// Spacing scale (Wird 2.0 design tokens).
+abstract final class WirdSpace {
+  static const xs = 4.0;
+  static const sm = 8.0;
+  static const md = 12.0;
+  static const lg = 16.0;
+  static const xl = 24.0;
+  static const xxl = 32.0;
+  static const xxxl = 48.0;
+}
+
+/// Corner radii (Wird 2.0 design tokens).
+abstract final class WirdRadius {
+  static const control = 12.0;
+  static const card = 16.0;
+  static const sheet = 24.0;
+
+  /// Hero cards and feature panels (pack token `lg` 22).
+  static const hero = 22.0;
+
+  /// Pills and chips.
+  static const pill = 999.0;
+}
+
+/// Surface tokens shared by the widgets in `lib/shared/glass/`. The name is
+/// kept from the earlier glass look so the ~40 screens using the kit don't
+/// change; since Wird 2.0 the surfaces are flat and tonal (no blur).
 class GlassTheme extends ThemeExtension<GlassTheme> {
   const GlassTheme({
     required this.blurSigma,
@@ -29,142 +47,98 @@ class GlassTheme extends ThemeExtension<GlassTheme> {
     required this.chromeColor,
     required this.chromeForeground,
     required this.cardShadow,
+    required this.barColor,
+    required this.barForeground,
+    required this.barSelected,
+    required this.accent,
   });
 
-  /// Gaussian blur sigma for [BackdropFilter]. Zero means "skip the filter
-  /// and use [fillColor] as a flat background" (the AMOLED case).
+  /// Blur for [BackdropFilter]. Zero (the Wird 2.0 default) skips it.
   final double blurSigma;
 
-  /// Translucent (or, for AMOLED, near-opaque) fill painted over the blur.
+  /// Card fill.
   final Color fillColor;
 
-  /// Hairline border color for glass surfaces — low-alpha gold or white.
+  /// Card hairline.
   final Color borderColor;
-
   final double borderWidth;
-
-  /// Corner radius for [GlassCard]-style containers. Pillbox components
-  /// (`GlassPill`, `GlassNavBar`) use a [StadiumBorder] instead, independent
-  /// of this value.
   final double cardRadius;
 
-  /// Full-bleed scaffold background gradient that gives the blur something
-  /// to refract. AMOLED intentionally stays flat black (no gradient) —
-  /// see the class doc.
+  /// Page background (two stops; equal for a flat page).
   final List<Color> backgroundGradient;
 
-  /// App-bar / bottom-nav chrome fill — the deep-emerald band from the
-  /// M21.5 "Royal Emerald" renders, distinct from card [fillColor].
+  /// Solid emphasis band — audio player bars and similar.
   final Color chromeColor;
 
-  /// Title/icon/label color on [chromeColor]. #E3C05C gold: 5.6:1 on the
-  /// emerald chrome (WCAG AA needs 4.5:1; the brand gold #C9A227 only
-  /// reaches 4.1:1, so it's reserved for accents on light surfaces).
+  /// Text/icons on [chromeColor].
   final Color chromeForeground;
 
-  /// Soft drop shadow under floating cards — the depth that separates the
-  /// M21 renders' white cards from the cream page. Empty on dark/AMOLED,
-  /// where a shadow reads as muddy against a dark background.
   final List<BoxShadow> cardShadow;
 
-  // M21.5 "Royal Emerald" (per inspiration/ renders): warm cream page,
-  // pure-white floating cards, deep-emerald chrome with gold foreground.
-  // (Supersedes M20.1's mint pastel, which the renders moved away from.)
-  static const light = GlassTheme(
-    blurSigma: 16,
-    fillColor: Color(0xFFFFFFFF), // pure white card
-    borderColor: Color(0x33C9A227), // soft gold hairline @ 20%
-    borderWidth: 1,
-    cardRadius: 28,
-    backgroundGradient: [
-      Color(0xFFF3ECD9), // warm cream
-      Color(0xFFFBF7EC), // lighter ivory
-    ],
-    chromeColor: Color(0xFF0B4D36), // deep emerald
-    chromeForeground: Color(0xFFE3C05C), // light gold
-    cardShadow: [
-      BoxShadow(
-        color: Color(0x14000000), // black @ 8%
-        blurRadius: 20,
-        offset: Offset(0, 8),
-      ),
-      BoxShadow(
-        color: Color(0x0A000000), // black @ 4%
-        blurRadius: 3,
-        offset: Offset(0, 1),
-      ),
-    ],
-  );
+  /// App bar and bottom tab bar.
+  final Color barColor;
 
-  static const dark = GlassTheme(
-    blurSigma: 16,
-    fillColor: Color(0x1FFFFFFF), // white @ 12%
-    borderColor: Color(0x40C9A227), // gold @ 25%
-    borderWidth: 1,
-    cardRadius: 28,
-    backgroundGradient: [
-      Color(0xFF23352B), // green slate
-      Color(0xFF182720), // deeper green slate
-    ],
-    chromeColor: Color(0xFF0A3D2C), // deep emerald, a step darker
-    chromeForeground: Color(0xFFE3C05C),
-    cardShadow: [], // shadows read as mud on a dark background
-  );
+  /// Titles, icons and unselected tab labels on [barColor].
+  final Color barForeground;
 
-  static const amoled = GlassTheme(
-    blurSigma: 0,
-    fillColor: Color(0xFF121212), // near-opaque dark card, no blur
-    borderColor: Color(0x30C9A227), // gold @ 19%, subtler on pure black
-    borderWidth: 1,
-    cardRadius: 28,
-    backgroundGradient: [Colors.black, Colors.black],
-    chromeColor: Color(0xFF0A0A0A), // near-black chrome, no green glow
-    chromeForeground: Color(0xFFE3C05C),
-    cardShadow: [],
-  );
+  /// Selected tab colour on [barColor].
+  final Color barSelected;
 
-  /// Build the light/dark/amoled glass tokens from a chosen [WirdPalette]
-  /// (M22.2). The const `light`/`dark`/`amoled` above stay as the Classic
-  /// palette — used as the `?? GlassTheme.light` fallback in glass widgets
-  /// and by older tests.
+  /// Decorative highlight (champagne). Not for small text.
+  final Color accent;
+
   static GlassTheme lightFor(WirdPalette p) => GlassTheme(
-        blurSigma: 16,
-        fillColor: p.cardLight,
-        borderColor: p.gold.withValues(alpha: 0.14),
-        borderWidth: 1,
-        cardRadius: 28,
-        backgroundGradient: p.lightGradient,
-        chromeColor: p.chromeLight,
-        chromeForeground: p.chromeForeground,
-        cardShadow: const [
-          BoxShadow(color: Color(0x14000000), blurRadius: 20, offset: Offset(0, 8)),
-          BoxShadow(color: Color(0x0A000000), blurRadius: 3, offset: Offset(0, 1)),
-        ],
-      );
+    blurSigma: 0,
+    fillColor: p.surface,
+    borderColor: p.line,
+    borderWidth: 1,
+    cardRadius: WirdRadius.card,
+    backgroundGradient: [p.background, p.background],
+    chromeColor: p.primary,
+    chromeForeground: const Color(0xFFF7F6F0),
+    cardShadow: const [],
+    barColor: p.background,
+    barForeground: p.ink,
+    barSelected: p.primary,
+    accent: p.accent,
+  );
 
   static GlassTheme darkFor(WirdPalette p) => GlassTheme(
-        blurSigma: 16,
-        fillColor: const Color(0x1FFFFFFF),
-        borderColor: p.gold.withValues(alpha: 0.25),
-        borderWidth: 1,
-        cardRadius: 28,
-        backgroundGradient: p.darkGradient,
-        chromeColor: p.chromeDark,
-        chromeForeground: p.chromeForeground,
-        cardShadow: const [],
-      );
+    blurSigma: 0,
+    fillColor: p.darkSurface,
+    borderColor: p.darkLine,
+    borderWidth: 1,
+    cardRadius: WirdRadius.card,
+    backgroundGradient: [p.darkBackground, p.darkBackground],
+    chromeColor: p.darkSurfaceAlt,
+    chromeForeground: WirdPalette.darkInk,
+    cardShadow: const [],
+    barColor: p.darkBackground,
+    barForeground: WirdPalette.darkInk,
+    barSelected: p.darkPrimary,
+    accent: p.darkAccent,
+  );
 
   static GlassTheme amoledFor(WirdPalette p) => GlassTheme(
-        blurSigma: 0,
-        fillColor: const Color(0xFF121212),
-        borderColor: p.gold.withValues(alpha: 0.19),
-        borderWidth: 1,
-        cardRadius: 28,
-        backgroundGradient: const [Colors.black, Colors.black],
-        chromeColor: const Color(0xFF0A0A0A),
-        chromeForeground: p.chromeForeground,
-        cardShadow: const [],
-      );
+    blurSigma: 0,
+    fillColor: const Color(0xFF111412),
+    borderColor: const Color(0xFF262B28),
+    borderWidth: 1,
+    cardRadius: WirdRadius.card,
+    backgroundGradient: const [Colors.black, Colors.black],
+    chromeColor: const Color(0xFF151A17),
+    chromeForeground: WirdPalette.darkInk,
+    cardShadow: const [],
+    barColor: Colors.black,
+    barForeground: WirdPalette.darkInk,
+    barSelected: p.darkPrimary,
+    accent: p.darkAccent,
+  );
+
+  /// Fallbacks for widgets built outside a themed tree (tests).
+  static final light = lightFor(defaultPalette);
+  static final dark = darkFor(defaultPalette);
+  static final amoled = amoledFor(defaultPalette);
 
   @override
   GlassTheme copyWith({
@@ -177,6 +151,10 @@ class GlassTheme extends ThemeExtension<GlassTheme> {
     Color? chromeColor,
     Color? chromeForeground,
     List<BoxShadow>? cardShadow,
+    Color? barColor,
+    Color? barForeground,
+    Color? barSelected,
+    Color? accent,
   }) {
     return GlassTheme(
       blurSigma: blurSigma ?? this.blurSigma,
@@ -188,28 +166,34 @@ class GlassTheme extends ThemeExtension<GlassTheme> {
       chromeColor: chromeColor ?? this.chromeColor,
       chromeForeground: chromeForeground ?? this.chromeForeground,
       cardShadow: cardShadow ?? this.cardShadow,
+      barColor: barColor ?? this.barColor,
+      barForeground: barForeground ?? this.barForeground,
+      barSelected: barSelected ?? this.barSelected,
+      accent: accent ?? this.accent,
     );
   }
 
   @override
   GlassTheme lerp(ThemeExtension<GlassTheme>? other, double t) {
     if (other is! GlassTheme) return this;
+    Color c(Color a, Color b) => Color.lerp(a, b, t) ?? a;
     return GlassTheme(
       blurSigma: lerpDouble(blurSigma, other.blurSigma, t) ?? blurSigma,
-      fillColor: Color.lerp(fillColor, other.fillColor, t) ?? fillColor,
-      borderColor:
-          Color.lerp(borderColor, other.borderColor, t) ?? borderColor,
-      borderWidth:
-          lerpDouble(borderWidth, other.borderWidth, t) ?? borderWidth,
+      fillColor: c(fillColor, other.fillColor),
+      borderColor: c(borderColor, other.borderColor),
+      borderWidth: lerpDouble(borderWidth, other.borderWidth, t) ?? borderWidth,
       cardRadius: lerpDouble(cardRadius, other.cardRadius, t) ?? cardRadius,
-      backgroundGradient: t < 0.5 ? backgroundGradient : other.backgroundGradient,
-      chromeColor:
-          Color.lerp(chromeColor, other.chromeColor, t) ?? chromeColor,
-      chromeForeground:
-          Color.lerp(chromeForeground, other.chromeForeground, t) ??
-              chromeForeground,
+      backgroundGradient: t < 0.5
+          ? backgroundGradient
+          : other.backgroundGradient,
+      chromeColor: c(chromeColor, other.chromeColor),
+      chromeForeground: c(chromeForeground, other.chromeForeground),
       cardShadow:
           BoxShadow.lerpList(cardShadow, other.cardShadow, t) ?? cardShadow,
+      barColor: c(barColor, other.barColor),
+      barForeground: c(barForeground, other.barForeground),
+      barSelected: c(barSelected, other.barSelected),
+      accent: c(accent, other.accent),
     );
   }
 }
@@ -219,112 +203,296 @@ class GlassTheme extends ThemeExtension<GlassTheme> {
 /// set at the widget level (not here).
 const quranTextStyle = TextStyle(
   fontFamily: 'UthmanicHafs',
+  fontFamilyFallback: ['NotoNaskhArabicUI'],
   fontSize: 28,
   height: 2.2,
 );
+
+/// UI font (Wird 2.0, bundled, SIL OFL).
+const wirdUiFont = 'Inter';
 
 class AppTheme {
   AppTheme._();
 
   static ThemeData light([WirdPalette palette = defaultPalette]) =>
-      _build(Brightness.light, palette)
-          .copyWith(extensions: [GlassTheme.lightFor(palette)]);
+      _build(Brightness.light, palette, amoled: false);
 
   static ThemeData dark([WirdPalette palette = defaultPalette]) =>
-      _build(Brightness.dark, palette)
-          .copyWith(extensions: [GlassTheme.darkFor(palette)]);
+      _build(Brightness.dark, palette, amoled: false);
 
   static ThemeData amoled([WirdPalette palette = defaultPalette]) =>
-      _build(Brightness.dark, palette).copyWith(
-        scaffoldBackgroundColor: Colors.black,
-        colorScheme: _build(Brightness.dark, palette).colorScheme.copyWith(
-              surface: Colors.black,
-            ),
-        extensions: [GlassTheme.amoledFor(palette)],
-      );
+      _build(Brightness.dark, palette, amoled: true);
 
-  static ThemeData _build(Brightness brightness, WirdPalette palette) {
-    // `ColorScheme.fromSeed`'s auto-generated `onSecondary` (white) fails
-    // WCAG contrast against gold in light mode (2.4:1, needs 4.5:1) — gold
-    // is too light a tone for white text. Black passes in both modes
-    // (verified 7.6:1 light / 8.7:1 dark), so it's overridden explicitly
-    // rather than trusted to the algorithm. `onSecondaryContainer`/
-    // `secondaryContainer` are left alone — those already pass (~7.2:1).
-    // Gold is meant for icon/badge tinting and container-style
-    // backgrounds (paired with `onSecondaryContainer`); avoid using
-    // `colorScheme.secondary` directly as small text color on `surface` —
-    // that specific pairing fails contrast (2.3:1) in light mode.
-    final scheme = ColorScheme.fromSeed(
-      seedColor: palette.seed,
-      brightness: brightness,
-      secondary: palette.gold,
-    ).copyWith(
-      onSecondary: Colors.black,
-      surface: brightness == Brightness.light
-          ? palette.lightSurface
-          : palette.darkSurface,
-    );
+  static ThemeData _build(
+    Brightness brightness,
+    WirdPalette p, {
+    required bool amoled,
+  }) {
+    final isLight = brightness == Brightness.light;
+    final glass = isLight
+        ? GlassTheme.lightFor(p)
+        : amoled
+        ? GlassTheme.amoledFor(p)
+        : GlassTheme.darkFor(p);
+
+    final primary = isLight ? p.primary : p.darkPrimary;
+    final onPrimary = isLight ? Colors.white : const Color(0xFF0B1A14);
+    final background = glass.backgroundGradient.first;
+    final surface = glass.fillColor;
+    final surfaceAlt = isLight
+        ? p.surfaceAlt
+        : (amoled ? const Color(0xFF1A201C) : p.darkSurfaceAlt);
+    final ink = isLight ? p.ink : WirdPalette.darkInk;
+    final muted = isLight ? p.muted : WirdPalette.darkMuted;
+    final line = glass.borderColor;
+    final accent = isLight ? p.accent : p.darkAccent;
+
+    final scheme =
+        ColorScheme.fromSeed(
+          seedColor: p.primary,
+          brightness: brightness,
+        ).copyWith(
+          primary: primary,
+          onPrimary: onPrimary,
+          primaryContainer: surfaceAlt,
+          onPrimaryContainer: ink,
+          secondary: accent,
+          onSecondary: Colors.black,
+          secondaryContainer: isLight
+              ? Color.lerp(p.accent, Colors.white, 0.72)!
+              : Color.lerp(p.accent, const Color(0xFF0A0F0C), 0.7)!,
+          onSecondaryContainer: ink,
+          tertiary: primary,
+          onTertiary: onPrimary,
+          surface: background,
+          onSurface: ink,
+          onSurfaceVariant: muted,
+          surfaceContainerLowest: surface,
+          surfaceContainerLow: surface,
+          surfaceContainer: surface,
+          surfaceContainerHigh: surfaceAlt,
+          surfaceContainerHighest: surfaceAlt,
+          outline: muted,
+          outlineVariant: line,
+          error: isLight ? const Color(0xFFA94E49) : const Color(0xFFF0A49F),
+          onError: isLight ? Colors.white : const Color(0xFF3A0E0B),
+        );
 
     final base = ThemeData(
       useMaterial3: true,
       brightness: brightness,
       colorScheme: scheme,
-      scaffoldBackgroundColor: scheme.surface,
-      appBarTheme: AppBarTheme(
-        backgroundColor: scheme.surface,
-        foregroundColor: scheme.onSurface,
-        elevation: 0,
-      ),
+      fontFamily: wirdUiFont,
+      scaffoldBackgroundColor: background,
+      extensions: [glass],
     );
 
-    // M21.7: a bolder, more deliberate type scale — the flat default
-    // weights read as "dull". Headlines/titles get weight + tighter
-    // tracking so screen headers ("My Progress", "Sahih Bukhari") carry
-    // the presence they have in the reference renders.
-    final display = brightness == Brightness.light
-        ? palette.chromeLight // emerald headings on cream
-        : scheme.onSurface;
-    // Marcellus (SIL OFL) is a refined classical-serif display face —
-    // it gives headings the elegant, "carved" feel of the reference
-    // renders that flat Roboto weights can't. Display/headline/title
-    // roles only; body stays the system face for legibility.
-    final textTheme = base.textTheme.copyWith(
-      displaySmall: base.textTheme.displaySmall?.copyWith(
-        fontFamily: 'Marcellus',
-        color: display,
-      ),
-      headlineMedium: base.textTheme.headlineMedium?.copyWith(
-        fontFamily: 'Marcellus',
-        color: display,
-      ),
-      headlineSmall: base.textTheme.headlineSmall?.copyWith(
-        fontFamily: 'Marcellus',
-        letterSpacing: -0.2,
-        color: display,
-      ),
-      titleLarge: base.textTheme.titleLarge?.copyWith(
-        fontFamily: 'Marcellus',
-        color: display,
-      ),
-      titleMedium: base.textTheme.titleMedium?.copyWith(
-        fontWeight: FontWeight.w600,
-        color: display,
-      ),
+    final t = base.textTheme;
+    TextStyle? s(
+      TextStyle? x,
+      double size,
+      FontWeight w, {
+      double? height,
+      Color? color,
+      double spacing = 0,
+    }) => x?.copyWith(
+      fontSize: size,
+      fontWeight: w,
+      height: height,
+      letterSpacing: spacing,
+      color: color ?? ink,
     );
+    // Type scale 12–34 (design tokens).
+    final textTheme = t.copyWith(
+      displaySmall: s(t.displaySmall, 34, FontWeight.w600, spacing: -0.5),
+      headlineMedium: s(t.headlineMedium, 28, FontWeight.w600, spacing: -0.3),
+      headlineSmall: s(t.headlineSmall, 24, FontWeight.w600, spacing: -0.2),
+      titleLarge: s(t.titleLarge, 22, FontWeight.w600, spacing: -0.2),
+      titleMedium: s(t.titleMedium, 17, FontWeight.w600),
+      titleSmall: s(t.titleSmall, 15, FontWeight.w600),
+      bodyLarge: s(t.bodyLarge, 17, FontWeight.w400, height: 1.5),
+      bodyMedium: s(t.bodyMedium, 15, FontWeight.w400, height: 1.45),
+      bodySmall: s(t.bodySmall, 13, FontWeight.w400, height: 1.4, color: muted),
+      labelLarge: s(t.labelLarge, 15, FontWeight.w600),
+      labelMedium: s(t.labelMedium, 13, FontWeight.w500, color: muted),
+      labelSmall: s(t.labelSmall, 12, FontWeight.w500, color: muted),
+    );
+
+    final controlShape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(WirdRadius.control),
+    );
+    const minTap = Size(48, 48);
 
     return base.copyWith(
       textTheme: textTheme,
-      // Gold pill buttons with dark text — the render's primary CTA
-      // ("Resume", "Get the App"). Palette gold + black text passes AA.
+      appBarTheme: AppBarTheme(
+        backgroundColor: glass.barColor,
+        foregroundColor: glass.barForeground,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        centerTitle: false,
+        titleTextStyle: textTheme.titleLarge,
+      ),
+      dividerTheme: DividerThemeData(color: line, thickness: 1, space: 1),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: palette.gold,
-          foregroundColor: Colors.black,
-          textStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
-          padding: const EdgeInsets.symmetric(vertical: 16),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(18),
+          backgroundColor: primary,
+          foregroundColor: onPrimary,
+          minimumSize: const Size(64, 52),
+          textStyle: textTheme.labelLarge,
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+          shape: controlShape,
+        ),
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: primary,
+          foregroundColor: onPrimary,
+          elevation: 0,
+          minimumSize: const Size(64, 52),
+          textStyle: textTheme.labelLarge,
+          shape: controlShape,
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: primary,
+          minimumSize: const Size(64, 48),
+          side: BorderSide(color: line, width: 1.2),
+          textStyle: textTheme.labelLarge,
+          shape: controlShape,
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: primary,
+          minimumSize: minTap,
+          textStyle: textTheme.labelLarge,
+          shape: controlShape,
+        ),
+      ),
+      iconButtonTheme: IconButtonThemeData(
+        style: IconButton.styleFrom(minimumSize: minTap),
+      ),
+      chipTheme: ChipThemeData(
+        backgroundColor: surface,
+        selectedColor: surfaceAlt,
+        side: BorderSide(color: line),
+        labelStyle: textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w500),
+        checkmarkColor: primary,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(WirdRadius.control),
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: surface,
+        hintStyle: textTheme.bodyMedium?.copyWith(color: muted),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 14,
+        ),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(WirdRadius.control),
+          borderSide: BorderSide(color: line),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(WirdRadius.control),
+          borderSide: BorderSide(color: line),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(WirdRadius.control),
+          borderSide: BorderSide(color: primary, width: 1.6),
+        ),
+      ),
+      cardTheme: CardThemeData(
+        color: surface,
+        elevation: 0,
+        margin: EdgeInsets.zero,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(WirdRadius.card),
+          side: BorderSide(color: line),
+        ),
+      ),
+      listTileTheme: ListTileThemeData(
+        iconColor: primary,
+        textColor: ink,
+        minVerticalPadding: 12,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(WirdRadius.control),
+        ),
+      ),
+      switchTheme: SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? onPrimary : muted,
+        ),
+        trackColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? primary : surfaceAlt,
+        ),
+        trackOutlineColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? primary : line,
+        ),
+      ),
+      checkboxTheme: CheckboxThemeData(
+        fillColor: WidgetStateProperty.resolveWith(
+          (s) =>
+              s.contains(WidgetState.selected) ? primary : Colors.transparent,
+        ),
+        checkColor: WidgetStatePropertyAll(onPrimary),
+        side: BorderSide(color: muted, width: 1.5),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+      ),
+      radioTheme: RadioThemeData(
+        fillColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? primary : muted,
+        ),
+      ),
+      sliderTheme: SliderThemeData(
+        activeTrackColor: primary,
+        inactiveTrackColor: surfaceAlt,
+        thumbColor: primary,
+      ),
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: primary,
+        linearTrackColor: surfaceAlt,
+        circularTrackColor: surfaceAlt,
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: surface,
+        surfaceTintColor: Colors.transparent,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(WirdRadius.sheet),
           ),
+        ),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: surface,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(WirdRadius.sheet),
+        ),
+        titleTextStyle: textTheme.titleLarge,
+        contentTextStyle: textTheme.bodyMedium,
+      ),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: isLight ? p.ink : surfaceAlt,
+        contentTextStyle: textTheme.bodyMedium?.copyWith(
+          color: isLight ? Colors.white : WirdPalette.darkInk,
+        ),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(WirdRadius.control),
+        ),
+      ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: SegmentedButton.styleFrom(
+          selectedBackgroundColor: surfaceAlt,
+          selectedForegroundColor: ink,
+          side: BorderSide(color: line),
+          shape: controlShape,
         ),
       ),
     );

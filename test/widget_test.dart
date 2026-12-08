@@ -28,13 +28,12 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Home'), findsOneWidget);
-    expect(find.text('Quran'), findsOneWidget);
+    // Wird 2.0: four tabs — Today, Read, Explore, More.
+    expect(find.text('Today'), findsOneWidget);
+    expect(find.text('Read'), findsOneWidget);
     expect(find.text('Explore'), findsOneWidget);
-    expect(find.text('Duas'), findsOneWidget);
     expect(find.text('More'), findsOneWidget);
-    // Al-Manhaj is no longer a bottom-nav tab (moved to the Explore hub);
-    // the bar shows exactly five fixed destinations.
+    expect(find.text('Duas'), findsNothing);
     expect(find.text('Al-Manhaj'), findsNothing);
 
     // TodayScreen holds live Drift .watch() stream subscriptions; dispose

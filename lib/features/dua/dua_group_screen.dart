@@ -1,3 +1,4 @@
+import '../../shared/ui/loading_skeleton.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -8,6 +9,8 @@ import 'dua_category_titles.dart';
 import 'dua_group_titles.dart';
 import 'dua_providers.dart';
 import 'dua_theme_groups.dart';
+import '../../shared/ui/app_icon.dart';
+import '../../shared/ui/state_view.dart';
 
 /// Lists the Hisnul Muslim categories belonging to one theme group (M20.4).
 class DuaGroupScreen extends ConsumerWidget {
@@ -22,21 +25,25 @@ class DuaGroupScreen extends ConsumerWidget {
 
     return GlassScaffold(
       appBar: GlassAppBar(
-        title: Text(group == null
-            ? AppLocalizations.of(context).duasTitle
-            : duaGroupTitle(context, group.id)),
+        title: Text(
+          group == null
+              ? AppLocalizations.of(context).duasTitle
+              : duaGroupTitle(context, group.id),
+        ),
       ),
       contentPadding: EdgeInsets.zero,
       body: group == null
           ? Center(child: Text(AppLocalizations.of(context).duaUnknownGroup))
           : categoriesAsync.when(
-              loading: () => const Center(child: CircularProgressIndicator()),
-              error: (error, stack) =>
-                  Center(child: Text(AppLocalizations.of(context).commonFailedToLoad('$error'))),
+              loading: () => const LoadingSkeleton(),
+              error: (error, stack) => StateView(
+                kind: StateKind.error,
+                message: AppLocalizations.of(
+                  context,
+                ).commonFailedToLoad('$error'),
+              ),
               data: (hisnulMuslim) {
-                final byId = {
-                  for (final c in hisnulMuslim.categories) c.id: c,
-                };
+                final byId = {for (final c in hisnulMuslim.categories) c.id: c};
                 final categories = [
                   for (final id in group.categoryIds)
                     if (byId[id] != null) byId[id]!,
@@ -62,15 +69,17 @@ class DuaGroupScreen extends ConsumerWidget {
                                     overflow: TextOverflow.ellipsis,
                                   ),
                                   Text(
-                                    AppLocalizations.of(context)
-                                        .duasDuaCount(category.duas.length),
-                                    style:
-                                        Theme.of(context).textTheme.bodySmall,
+                                    AppLocalizations.of(
+                                      context,
+                                    ).duasDuaCount(category.duas.length),
+                                    style: Theme.of(
+                                      context,
+                                    ).textTheme.bodySmall,
                                   ),
                                 ],
                               ),
                             ),
-                            const Icon(Icons.chevron_right_rounded),
+                            const AppIcon(WirdSymbol.chevronRight),
                           ],
                         ),
                       ),

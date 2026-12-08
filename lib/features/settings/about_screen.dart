@@ -5,13 +5,15 @@ import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/credits.dart';
+import '../almanhaj/almanhaj_screen.dart' show SupportCard;
+import '../../shared/ui/app_icon.dart';
 
 /// A short, essentials-only About screen (M23 feedback: don't serve up
 /// detail nobody asked for). Full data provenance/licensing detail moved
 /// to a separate `/settings/data-sources` screen — one tap further, not
 /// gone. Credits collapse behind an expander instead of always listing
-/// all of them. The "Support this project" donation card lives on the
-/// Al-Manhaj tab (M16.1) — see `lib/features/almanhaj/almanhaj_screen.dart`.
+/// all of them. The "Support this project" card sits at the end (moved
+/// here while the Al-Manhaj page is hidden until it launches).
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
 
@@ -57,9 +59,11 @@ class AboutScreen extends StatelessWidget {
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.description_outlined),
               title: Text(AppLocalizations.of(context).aboutDataSourcesLink),
-              trailing: const Icon(Icons.chevron_right_rounded),
+              trailing: const AppIcon(WirdSymbol.chevronRight),
               onTap: () => context.push('/settings/data-sources'),
             ),
+            const Divider(height: 32),
+            const SupportCard(),
           ],
         ),
       ),
@@ -88,7 +92,7 @@ class _CreditsExpander extends StatelessWidget {
               contentPadding: EdgeInsets.zero,
               dense: true,
               title: Text(credit.name),
-              trailing: const Icon(Icons.open_in_new, size: 16),
+              trailing: const AppIcon(WirdSymbol.externalLink, size: 16),
               onTap: () => _open(credit.url),
             ),
         ],

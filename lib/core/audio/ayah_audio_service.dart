@@ -137,6 +137,14 @@ class AyahAudioService extends AyahPlayback {
   int? _loadedSurah;
   List<int>? _loadedAyahs;
 
+  /// Surah and ayah list currently loaded (for the media notification).
+  int? get loadedSurah => _loadedSurah;
+  List<int>? get loadedAyahs => _loadedAyahs;
+
+  /// Raw player events, so the background-audio handler can mirror them.
+  Stream<PlaybackEvent> get playbackEventStream => _player.playbackEventStream;
+  AudioPlayer get player => _player;
+
   /// Configures the platform audio session for spoken-word playback.
   /// No-op on web, where `audio_session` has nothing to configure.
   @override

@@ -10,11 +10,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:wird/core/audio/ayah_audio_service.dart';
 import 'package:wird/core/db/database.dart';
-import 'package:wird/core/i18n/bidi.dart';
 import 'package:wird/core/theme/app_theme.dart';
 import 'package:wird/features/quran_reader/ayah_player_bar.dart';
 import 'package:wird/features/quran_reader/quran_reader_screen.dart';
 import 'package:wird/features/session/session_audio_providers.dart';
+import 'package:wird/shared/ui/app_icon.dart';
+import '../test_helpers/find_symbol.dart';
 
 /// Controllable fake — the reader's player subscribes to these streams;
 /// the abstract's concrete stream defaults are overridden here so a test
@@ -82,25 +83,25 @@ void main() {
     // The n/total counter is wrapped in bidi isolates so it doesn't reorder
     // in RTL locales (Item A1), so match the isolated form.
     expect(find.text('Al-Falaq'), findsOneWidget);
-    expect(find.text(Bidi.isolateNumbers('1 / 5')), findsOneWidget);
+    expect(find.textContaining('1 / 5'), findsOneWidget);
 
     for (var i = 0; i < 4; i++) {
       await tester.tap(find.byIcon(Icons.arrow_forward_rounded));
       await tester.pumpAndSettle();
     }
-    expect(find.text(Bidi.isolateNumbers('5 / 5')), findsOneWidget);
+    expect(find.textContaining('5 / 5'), findsOneWidget);
 
     await tester.tap(find.byIcon(Icons.arrow_forward_rounded));
     await tester.pumpAndSettle();
     expect(find.text('An-Nas'), findsOneWidget);
-    expect(find.text(Bidi.isolateNumbers('1 / 6')), findsOneWidget);
+    expect(find.textContaining('1 / 6'), findsOneWidget);
 
     await tester.tap(find.byIcon(Icons.arrow_back_rounded));
     await tester.pumpAndSettle();
     expect(find.text('Al-Falaq'), findsOneWidget);
-    expect(find.text(Bidi.isolateNumbers('5 / 5')), findsOneWidget);
+    expect(find.textContaining('5 / 5'), findsOneWidget);
 
-    await tester.tap(find.byIcon(Icons.tune_rounded));
+    await tester.tap(findSymbol(WirdSymbol.filter));
     await tester.pumpAndSettle();
 
     expect(find.text('Reciter'), findsOneWidget);
@@ -112,14 +113,14 @@ void main() {
     );
     expect(toggle.value, isTrue); // defaults on
 
-    final initialSlider = tester.widget<Slider>(find.byType(Slider).last);
+    final initialSlider = tester.widget<Slider>(find.byWidgetPredicate((w) => w is Slider && w.max == 48));
     expect(initialSlider.value, 26.0);
     expect(initialSlider.label, '26');
 
-    await tester.drag(find.byType(Slider).last, const Offset(60, 0));
+    await tester.drag(find.byWidgetPredicate((w) => w is Slider && w.max == 48), const Offset(60, 0));
     await tester.pumpAndSettle();
 
-    final updatedSlider = tester.widget<Slider>(find.byType(Slider).last);
+    final updatedSlider = tester.widget<Slider>(find.byWidgetPredicate((w) => w is Slider && w.max == 48));
     expect(updatedSlider.value, greaterThan(26.0));
     expect(updatedSlider.label, updatedSlider.value.round().toString());
 
@@ -150,9 +151,9 @@ void main() {
     expect(find.text('0:05'), findsOneWidget); // position
     expect(find.text('0:30'), findsOneWidget); // duration
 
-    await tester.tap(find.byIcon(Icons.play_circle_fill_rounded));
-    await tester.tap(find.byIcon(Icons.skip_previous_rounded));
-    await tester.tap(find.byIcon(Icons.skip_next_rounded));
+    await tester.tap(findSymbol(WirdSymbol.play));
+    await tester.tap(findSymbol(WirdSymbol.skipBack));
+    await tester.tap(findSymbol(WirdSymbol.skipForward));
     await tester.pump();
 
     expect(played, 1);

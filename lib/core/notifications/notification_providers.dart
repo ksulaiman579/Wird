@@ -46,6 +46,32 @@ final prayerTimesPreviewProvider = FutureProvider<DailyPrayerTimes?>((
       );
 });
 
+/// Today's five prayer times exactly as the adhan reminders use them:
+/// the shown (online or offline) Fajr/Asr plus the offline others, same
+/// method. Null when no city is set. Manual times are shown by Settings
+/// itself, so they are not handled here.
+final todayPrayerTimesProvider = FutureProvider<Map<Salah, DateTime>?>((
+  ref,
+) async {
+  final location = await ref.watch(locationProvider.future);
+  final shown = await ref.watch(prayerTimesPreviewProvider.future);
+  if (location == null || shown == null) return null;
+  final methodOverride = await ref.watch(prayerMethodOverrideProvider.future);
+  return {
+    ...calculateAllPrayersOffline(
+      date: DateTime.now(),
+      latitude: location.lat,
+      longitude: location.lng,
+      method: calculationMethodFor(
+        location.countryCode,
+        override: methodOverride,
+      ),
+    ),
+    Salah.fajr: shown.fajr,
+    Salah.asr: shown.asr,
+  };
+});
+
 /// Recomputes the rolling notification window and reschedules it — call
 /// this at app launch and whenever notification prefs or the selected
 /// location change (native only; the plan gates the whole feature behind
@@ -70,6 +96,10 @@ Future<void> rescheduleNotifications(dynamic ref) async {
   );
   final AppDatabase db = ref.read(appDatabaseProvider);
   final PrayerTimesService prayerService = ref.read(prayerTimesServiceProvider);
+
+  // Nothing is scheduled (and no permission is asked) until setup is
+  // finished — a fresh install shouldn't open with a prompt (WQA-012).
+  if ((await db.select(db.userProfiles).get()).isEmpty) return;
 
   final now = DateTime.now();
   final today = dateOnly(now);
@@ -150,6 +180,8 @@ Future<void> rescheduleNotifications(dynamic ref) async {
     streakAtRiskEnabled: prefs.streakAtRiskEnabled,
     todayPortionCompleted: session?.completed ?? false,
     currentStreak: liveStreakOf(streakRow),
+    quietStartMinutes: prefs.quietHoursEnabled ? prefs.quietStartMinutes : null,
+    quietEndMinutes: prefs.quietHoursEnabled ? prefs.quietEndMinutes : null,
   );
 
   // Adhan reminders (5H): only when a location is set (real prayer times

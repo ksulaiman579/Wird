@@ -138,6 +138,8 @@ Future<void> applyContentPlanEdit(
   dynamic ref, {
   required bool wantsHadith,
   required bool wantsDua,
+  List<String>? hadithKeys,
+  List<String>? duaKeys,
 }) async {
   final AppDatabase db = ref.read(appDatabaseProvider);
   final existing = await db.select(db.srsItems).get();
@@ -158,10 +160,23 @@ Future<void> applyContentPlanEdit(
   // Each optional track: keep existing items (preserving progress) if the
   // track is on and already seeded, otherwise seed it fresh from the same
   // sources onboarding uses. Off → empty queue → items fall into toRemove.
+  final byKey = {for (final i in existing) i.contentKey: i};
+
   final hadithQueue = <SeedItem>[];
-  if (wantsHadith) {
+  if (wantsHadith && hadithKeys != null && hadithKeys.isNotEmpty) {
+    // The user picked exact hadith (Stage 3): keep progress on ones already
+    // in the plan, add the rest, drop the unpicked.
+    final List<Hadith> allHadith = await ref.read(hadithRepositoryProvider).loadAll();
+    final words = {for (final h in allHadith) 'h:nawawi:${h.id}': h.wordCount};
+    for (final k in hadithKeys) {
+      final e = byKey[k];
+      hadithQueue.add(e != null
+          ? seedOf(e)
+          : SeedItem(contentType: 'hadith', contentKey: k, wordCount: words[k] ?? 20));
+    }
+  } else if (wantsHadith) {
     final current = ofType('hadith');
-    if (current.isNotEmpty) {
+    if (current.isNotEmpty && hadithKeys == null) {
       hadithQueue.addAll(current.map(seedOf));
     } else {
       final List<Hadith> allHadith =
@@ -177,9 +192,21 @@ Future<void> applyContentPlanEdit(
   }
 
   final duaQueue = <SeedItem>[];
-  if (wantsDua) {
+  if (wantsDua && duaKeys != null && duaKeys.isNotEmpty) {
+    final HisnulMuslim hisn = await ref.read(duaRepositoryProvider).loadCategories();
+    final words = {
+      for (final c in hisn.categories)
+        for (final d in c.duas) 'd:${d.id}': d.wordCount,
+    };
+    for (final k in duaKeys) {
+      final e = byKey[k];
+      duaQueue.add(e != null
+          ? seedOf(e)
+          : SeedItem(contentType: 'dua', contentKey: k, wordCount: words[k] ?? 10));
+    }
+  } else if (wantsDua) {
     final current = ofType('dua');
-    if (current.isNotEmpty) {
+    if (current.isNotEmpty && duaKeys == null) {
       duaQueue.addAll(current.map(seedOf));
     } else {
       final AdhkarSet adhkar = await ref.read(duaRepositoryProvider).loadAdhkar();
@@ -247,4 +274,29 @@ Future<void> applyContentPlanEdit(
       UserPlansCompanion(scope: Value(wantsHadith ? 'both' : 'quran')),
     );
   });
+}
+
+/// Adds one hadith or dua to the user's plan (long-press menu / swipe
+/// action), keeping every item already there and its progress. Returns
+/// false if it was already in the plan.
+Future<bool> addItemToPlan(dynamic ref, {required String track, required String contentKey}) async {
+  final AppDatabase db = ref.read(appDatabaseProvider);
+  final items = await db.select(db.srsItems).get();
+  if (items.any((i) => i.contentKey == contentKey)) return false;
+  List<String> keysOf(String t) => (items.where((i) => i.contentType == t).toList()
+        ..sort((a, b) => a.orderIndex.compareTo(b.orderIndex)))
+      .map((i) => i.contentKey)
+      .toList();
+  final hadith = keysOf('hadith');
+  final duas = keysOf('dua');
+  if (track == 'hadith') hadith.add(contentKey);
+  if (track == 'dua') duas.add(contentKey);
+  await applyContentPlanEdit(
+    ref,
+    wantsHadith: hadith.isNotEmpty,
+    wantsDua: duas.isNotEmpty,
+    hadithKeys: hadith,
+    duaKeys: duas,
+  );
+  return true;
 }
